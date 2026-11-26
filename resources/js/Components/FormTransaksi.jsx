@@ -44,7 +44,7 @@ export default function FormTransaksi({ proyekId, komponen = [], transaksi = nul
                 error={errors.bukti_transaksi}
             />
             <div className="flex gap-2">
-                <Button type="submit" disabled={processing}>{ubah ? 'Perbarui' : 'Catat pengeluaran'}</Button>
+                <Button type="submit" disabled={processing} loading={processing}>{ubah ? 'Perbarui' : 'Catat pengeluaran'}</Button>
                 {ubah && <Button variant="secondary" onClick={onSelesai}>Batal</Button>}
             </div>
         </form>

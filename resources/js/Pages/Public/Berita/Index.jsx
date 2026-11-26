@@ -1,4 +1,4 @@
-import { BentoCard, BentoGrid, Button, EmptyState, FormInput, PageHeader, Pagination, StatusBadge, formatTanggal } from '@/Components/UI';
+import { BentoCard, BentoGrid, Button, EmptyState, formatTanggal, FormInput, PageHeader, Pagination, StatusBadge, Tabs } from '@/Components/UI';
 import PublicLayout from '@/Layouts/PublicLayout';
 import { Link, router } from '@inertiajs/react';
 import { ArrowRight, Megaphone, Newspaper } from 'lucide-react';
@@ -37,25 +37,14 @@ export default function Index({ berita, pengumumanTerbaru = [], filter = {} }) {
             <PageHeader eyebrow="Kabar desa" title="Berita dan pengumuman" />
 
             <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                <div className="inline-flex self-start rounded-xl bg-slate-100 p-1" role="tablist">
-                    {KATEGORI.map((k) => (
-                        <button
-                            key={k}
-                            type="button"
-                            role="tab"
-                            aria-selected={kategoriAktif === k}
-                            onClick={() => cari({ kategori: k === 'Semua' ? undefined : k })}
-                            className={`rounded-lg px-3.5 py-1.5 text-[13px] font-medium transition-colors ${kategoriAktif === k ? 'bg-white text-slate-900 shadow-card' : 'text-slate-500 hover:text-slate-900'}`}
-                        >{k}</button>
-                    ))}
-                </div>
+                <Tabs label="Kategori" items={KATEGORI} value={kategoriAktif} onChange={(k) => cari({ kategori: k === 'Semua' ? undefined : k })} className="self-start" />
                 <form onSubmit={(e) => { e.preventDefault(); cari(); }} className="flex gap-2">
                     <FormInput aria-label="Cari judul" placeholder="Cari judul" value={q} onChange={(e) => setQ(e.target.value)} className="flex-1 sm:w-64 sm:flex-none" />
                     <Button type="submit" variant="secondary">Cari</Button>
                 </form>
             </div>
 
-            <BentoGrid>
+            <BentoGrid stagger>
                 {sorotan && (
                     <BentoCard span="hero" flush>
                         <Link href={route('berita.show', sorotan.slug)} className="group block">
@@ -86,7 +75,7 @@ export default function Index({ berita, pengumumanTerbaru = [], filter = {} }) {
                 )}
 
                 {kartu.map((b) => (
-                    <BentoCard key={b.id} flush className="md:col-span-3 lg:col-span-4">
+                    <BentoCard key={b.id} flush interactive className="md:col-span-3 lg:col-span-4">
                         <Link href={route('berita.show', b.slug)} className="group flex h-full flex-col">
                             <Cover berita={b} className="aspect-[4/3] !rounded-none" />
                             <div className="flex flex-1 flex-col p-5">

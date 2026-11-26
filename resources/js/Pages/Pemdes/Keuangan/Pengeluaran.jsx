@@ -37,7 +37,7 @@ export default function Pengeluaran({ transaksi, filter = {}, proyekPilihan = []
         <AuthenticatedLayout title="Keuangan — Pengeluaran" hideTitle>
             <PageHeader title="Pengeluaran" description="Catat dan telusuri transaksi pengeluaran seluruh proyek." />
 
-            <BentoGrid>
+            <BentoGrid stagger>
                 <DataTable
                     span="hero"
                     columns={kolom}

@@ -1,6 +1,7 @@
-import { BentoCard, BentoGrid, Button, ChartCard, EmptyState, KpiCard, PageHeader } from '@/Components/UI';
+import { AnimatedNumber, BentoCard, BentoGrid, Button, ChartCard, EmptyState, KpiCard, PageHeader } from '@/Components/UI';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { WARNA_CHART, potongLabel } from '@/chartSetup';
+import { FileWarning, FolderKanban, HardHat } from 'lucide-react';
 import { Bar, Doughnut } from 'react-chartjs-2';
 
 const WARNA = { Menunggu: WARNA_CHART.muda, Disetujui: WARNA_CHART.gelap, Ditolak: WARNA_CHART.merah };
@@ -13,12 +14,12 @@ export default function Dashboard({ proyek = [], statusLaporan = [], perluRevisi
 
     return (
         <AuthenticatedLayout title="Dashboard Pelaksana" hideTitle>
-            <PageHeader title="Dashboard" description="Progres proyek yang ditugaskan dan status laporan Anda." />
+            <PageHeader eyebrow="Pelaksana proyek" title="Dashboard" description="Progres proyek yang ditugaskan dan status laporan Anda." />
 
-            <BentoGrid>
-                <KpiCard span="kpi3" label="Proyek ditugaskan" value={proyek.length} />
-                <KpiCard span="kpi3" label="Proyek aktif" value={aktif} />
-                <KpiCard span="kpi3" label="Perlu revisi" value={perluRevisi.length} tone={perluRevisi.length ? 'critical' : 'default'} />
+            <BentoGrid stagger>
+                <KpiCard span="kpi3" label="Proyek ditugaskan" icon={FolderKanban} value={proyek.length} />
+                <KpiCard span="kpi3" label="Proyek aktif" icon={HardHat} value={aktif} />
+                <KpiCard span="kpi3" label="Perlu revisi" icon={FileWarning} value={perluRevisi.length} tone={perluRevisi.length ? 'critical' : 'default'} />
 
                 <BentoCard span="chart" title="Progres fisik per proyek" description="Aktual dibanding target (%)">
                     {proyek.length === 0 ? (
@@ -48,7 +49,7 @@ export default function Dashboard({ proyek = [], statusLaporan = [], perluRevisi
                     span="list"
                     title="Status laporan"
                     label={`Status ${totalLaporan} laporan`}
-                    center={totalLaporan > 0 && <span className="text-center"><span className="block font-display text-3xl font-semibold tabular-nums tracking-tight text-slate-900">{totalLaporan}</span><span className="text-xs text-slate-500">laporan</span></span>}
+                    center={totalLaporan > 0 && <span className="text-center"><AnimatedNumber value={totalLaporan} className="block font-display text-3xl font-semibold tracking-tight text-slate-900" /><span className="text-[13px] text-slate-500">laporan</span></span>}
                 >
                     {totalLaporan === 0 ? <EmptyState title="Belum ada laporan" /> : (
                         <Doughnut data={{ labels: statusLaporan.map((s) => s.status), datasets: [{ data: statusLaporan.map((s) => s.jumlah), backgroundColor: statusLaporan.map((s) => WARNA[s.status] ?? WARNA_CHART.tengah) }] }} />

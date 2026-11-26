@@ -38,12 +38,12 @@ export default function Anggaran({ anggaran, ringkasan }) {
         <AuthenticatedLayout title="Keuangan — Anggaran" hideTitle>
             <PageHeader title="Anggaran" description="Pagu dan realisasi setiap proyek beserta rincian komponen rencananya." />
 
-            <BentoGrid>
+            <BentoGrid stagger>
                 <div className="grid grid-cols-2 gap-5 md:col-span-6 lg:col-span-12 lg:grid-cols-4">
                     <KpiCard label="Total pagu" icon={Wallet}><Money value={ringkasan.pagu} ringkas /></KpiCard>
                     <KpiCard label="Total realisasi" icon={Banknote}><Money value={ringkasan.realisasi} ringkas /></KpiCard>
                     <KpiCard label="Sisa anggaran" icon={PiggyBank}><Money value={ringkasan.sisa} ringkas /></KpiCard>
-                    <KpiCard label="Serapan" icon={Percent} value={formatPersen(serapan)} />
+                    <KpiCard label="Serapan" icon={Percent} value={serapan} format={formatPersen} />
                 </div>
 
                 <DataTable

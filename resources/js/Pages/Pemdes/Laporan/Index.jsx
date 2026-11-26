@@ -16,7 +16,7 @@ function ModalTolak({ laporan, onClose }) {
                 <FormTextarea id="catatan_revisi" label="Catatan revisi" hint="Minimal 10 karakter. Pelaksana akan melihat catatan ini." rows={4} value={data.catatan_revisi} onChange={(e) => setData('catatan_revisi', e.target.value)} error={errors.catatan_revisi} />
                 <div className="flex justify-end gap-2">
                     <Button variant="secondary" onClick={onClose}>Batal</Button>
-                    <Button type="submit" disabled={processing}>Tolak laporan</Button>
+                    <Button type="submit" disabled={processing} loading={processing}>Tolak laporan</Button>
                 </div>
             </form>
         </Modal>
@@ -44,7 +44,7 @@ export default function Index({ laporan, filter }) {
                 )}
             />
 
-            <BentoGrid>
+            <BentoGrid stagger>
                 {laporan.data.length === 0 && <BentoCard span="full"><EmptyState title="Tidak ada laporan" description="Ubah filter status untuk melihat laporan lain." /></BentoCard>}
 
                 {laporan.data.map((l) => (

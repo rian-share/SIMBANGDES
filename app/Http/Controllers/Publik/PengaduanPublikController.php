@@ -37,7 +37,7 @@ class PengaduanPublikController extends Controller
     /** Hanya kolom aman yang dikirim (V-17): tanpa kontak/nama pelapor maupun penanggap internal. */
     public function cek(Request $request): Response
     {
-        $kode = strtoupper(trim((string) $request->query('kode')));
+        $kode = strtoupper(trim($request->validate(['kode' => ['nullable', 'string', 'max:20']])['kode'] ?? ''));
         $hasil = $kode === '' ? null : PengaduanMasyarakat::where('kode_tiket', $kode)
             ->first(['kode_tiket', 'status_pengaduan', 'tanggapan_pemdes', 'created_at', 'updated_at']);
 

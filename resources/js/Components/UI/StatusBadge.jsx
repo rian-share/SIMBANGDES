@@ -27,8 +27,8 @@ export default function StatusBadge({ status, label }) {
     const [jenis, titik] = TITIK[status] ?? ['lain', null];
 
     return (
-        <span className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-medium ${PILL[jenis]}`}>
-            {titik && <span className={`h-1.5 w-1.5 rounded-full ${titik}`} aria-hidden="true" />}
+        <span className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-medium leading-none ${PILL[jenis]}`}>
+            {titik && <span className={`size-1.5 rounded-full ${titik}`} aria-hidden="true" />}
             {label ?? status}
         </span>
     );

@@ -15,3 +15,8 @@ export { default as Pagination } from './Pagination';
 export { default as ProgressBar } from './ProgressBar';
 export { default as StatusBadge } from './StatusBadge';
 export * from './format';
+export { default as AnimatedNumber } from './AnimatedNumber';
+export { default as Reveal } from './Reveal';
+export { default as Stagger } from './Stagger';
+export { default as Tabs } from './Tabs';
+export * from './motion';

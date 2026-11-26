@@ -20,7 +20,7 @@ export default function Index({ proyek, filter = {}, opsi = { kategori: [], tahu
         <PublicLayout title="Katalog Proyek">
             <PageHeader eyebrow="Proyek desa" title="Katalog proyek pembangunan" description={`${proyek.total} proyek ditemukan`} />
 
-            <BentoGrid>
+            <BentoGrid stagger>
                 <BentoCard span="full" className="!p-5">
                     <FilterBar activeCount={aktif} onSubmit={() => cari()} onReset={() => router.get(route('proyek.publik'))}>
                         <FormInput aria-label="Cari proyek" placeholder="Cari nama atau lokasi" value={data.q} onChange={ubah('q')} className="lg:w-72" />
@@ -46,7 +46,7 @@ export default function Index({ proyek, filter = {}, opsi = { kategori: [], tahu
                 )}
 
                 {proyek.data.map((p) => (
-                    <BentoCard key={p.id} className="flex flex-col md:col-span-3 lg:col-span-4">
+                    <BentoCard key={p.id} interactive className="flex flex-col md:col-span-3 lg:col-span-4">
                         <div className="flex items-start justify-between gap-3">
                             <Link href={route('proyek.publik.show', p.id)} className="break-words font-display text-base font-semibold leading-snug tracking-tight text-slate-900 hover:text-red-600">{p.nama_proyek}</Link>
                             <StatusBadge status={p.status_proyek} />

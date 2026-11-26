@@ -1,5 +1,5 @@
 import Lightbox from '@/Components/Lightbox';
-import { BentoCard, BentoGrid, EmptyState, KpiCard, Money, PageHeader, ProgressBar, StatusBadge, formatPersen, formatTanggal } from '@/Components/UI';
+import { BentoCard, BentoGrid, EmptyState, formatPersen, formatTanggal, KpiCard, Money, PageHeader, ProgressBar, StatusBadge, Tabs } from '@/Components/UI';
 import PublicLayout from '@/Layouts/PublicLayout';
 import { Image as IkonGambar } from 'lucide-react';
 import { useState } from 'react';
@@ -24,7 +24,7 @@ export default function Show({ proyek, riwayat = [], galeri = {} }) {
                 actions={<StatusBadge status={proyek.status_proyek} />}
             />
 
-            <BentoGrid>
+            <BentoGrid stagger>
                 <BentoCard span="hero" title="Tentang proyek">
                     {proyek.deskripsi
                         ? <p className="max-w-[68ch] whitespace-pre-line text-[15px] leading-7 text-slate-600">{proyek.deskripsi}</p>
@@ -46,20 +46,13 @@ export default function Show({ proyek, riwayat = [], galeri = {} }) {
                 )}
 
                 <BentoCard span="chart" title="Galeri dokumentasi" description="Dari laporan yang telah disetujui">
-                    <div className="mb-4 inline-flex rounded-xl bg-slate-100 p-1" role="tablist">
-                        {TAHAP.map((t) => (
-                            <button
-                                key={t}
-                                type="button"
-                                role="tab"
-                                aria-selected={tahap === t}
-                                onClick={() => setTahap(t)}
-                                className={`rounded-lg px-3.5 py-1.5 text-[13px] font-medium transition-colors ${tahap === t ? 'bg-white text-slate-900 shadow-card' : 'text-slate-500 hover:text-slate-900'}`}
-                            >
-                                {t} <span className="tabular-nums text-slate-500">{(galeri[t] ?? []).length}</span>
-                            </button>
-                        ))}
-                    </div>
+                    <Tabs
+                        label="Tahap dokumentasi"
+                        items={TAHAP.map((t) => ({ value: t, label: <>{t} <span className="tabular-nums text-slate-500">{(galeri[t] ?? []).length}</span></> }))}
+                        value={tahap}
+                        onChange={setTahap}
+                        className="mb-4"
+                    />
                     {foto.length === 0 ? (
                         <EmptyState icon={IkonGambar} title={`Belum ada foto tahap ${tahap}`} />
                     ) : (

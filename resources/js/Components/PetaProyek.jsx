@@ -42,7 +42,9 @@ function PasDenganData({ titik, fokus, proyek }) {
     useEffect(() => {
         const p = proyek.find((x) => x.id === fokus);
         if (p) {
-            map.flyTo([Number(p.latitude), Number(p.longitude)], 16);
+            // Kamera melompat (bukan terbang) bila OS meminta kurangi gerak (DESIGN-SYSTEM §5.3).
+            const kurangiGerak = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+            map[kurangiGerak ? 'setView' : 'flyTo']([Number(p.latitude), Number(p.longitude)], 16);
         }
     }, [map, fokus, proyek]);
 

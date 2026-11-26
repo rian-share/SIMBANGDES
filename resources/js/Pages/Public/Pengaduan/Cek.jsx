@@ -59,7 +59,7 @@ export default function Cek({ kode, hasil }) {
         <PublicLayout title="Cek Tiket Pengaduan">
             <PageHeader eyebrow="Layanan masyarakat" title="Cek status pengaduan" description="Masukkan kode tiket yang Anda terima, contoh ADU-2026-AB12." />
 
-            <BentoGrid>
+            <BentoGrid stagger>
                 <BentoCard span="list" title="Kode tiket">
                     <form onSubmit={cari} className="space-y-4">
                         <FormInput

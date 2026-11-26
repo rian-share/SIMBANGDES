@@ -42,12 +42,13 @@ Route::get('/berita', [BeritaPublikController::class, 'index'])->name('berita.in
 Route::get('/berita/{berita:slug}', [BeritaPublikController::class, 'show'])->name('berita.show');
 Route::get('/galeri', GaleriController::class)->name('galeri');
 Route::get('/pengaduan', [PengaduanPublikController::class, 'create'])->name('pengaduan.create');
-Route::post('/pengaduan', [PengaduanPublikController::class, 'store'])->middleware('throttle:3,1')->name('pengaduan.store');
-Route::get('/pengaduan/cek', [PengaduanPublikController::class, 'cek'])->middleware('throttle:20,1')->name('pengaduan.cek');
+Route::post('/pengaduan', [PengaduanPublikController::class, 'store'])->middleware('throttle:3,1,pengaduan')->name('pengaduan.store');
+// Parameter ke-3 = prefix kunci; tanpa itu semua throttle tamu berbagi satu counter per IP.
+Route::get('/pengaduan/cek', [PengaduanPublikController::class, 'cek'])->middleware('throttle:20,1,cek-tiket')->name('pengaduan.cek');
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [LoginController::class, 'create'])->name('login');
-    Route::post('/login', [LoginController::class, 'store'])->middleware('throttle:5,1');
+    Route::post('/login', [LoginController::class, 'store'])->middleware('throttle:5,1,login');
 });
 
 Route::middleware(['auth', 'active'])->group(function () {

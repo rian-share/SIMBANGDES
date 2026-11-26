@@ -1,4 +1,4 @@
-import { BentoGrid, ChartCard, DataTable, KpiCard, Money, PageHeader, ProgressBar, formatPersen, formatRupiah } from '@/Components/UI';
+import { BentoGrid, ChartCard, DataTable, KpiCard, PageHeader, ProgressBar, formatPersen, formatRupiah } from '@/Components/UI';
 import PublicLayout from '@/Layouts/PublicLayout';
 import { WARNA_CHART, potongLabel, tickRupiah } from '@/chartSetup';
 import { Link } from '@inertiajs/react';
@@ -33,10 +33,10 @@ export default function Transparansi({ total, rincian = [] }) {
         <PublicLayout title="Transparansi Anggaran">
             <PageHeader eyebrow="Anggaran" title="Transparansi anggaran" description="Pagu dan realisasi seluruh proyek yang dipublikasikan." />
 
-            <BentoGrid>
-                <KpiCard span="kpi3" label="Total pagu"><Money value={total.pagu} /></KpiCard>
-                <KpiCard span="kpi3" label="Realisasi" hint={`Serapan ${formatPersen(serapan)}`}><Money value={total.realisasi} /></KpiCard>
-                <KpiCard span="kpi3" label="Sisa anggaran"><Money value={total.sisa} /></KpiCard>
+            <BentoGrid stagger>
+                <KpiCard span="kpi3" label="Total pagu" value={Number(total.pagu) || 0} format={formatRupiah} />
+                <KpiCard span="kpi3" label="Realisasi" hint={`Serapan ${formatPersen(serapan)}`} value={Number(total.realisasi) || 0} format={formatRupiah} />
+                <KpiCard span="kpi3" label="Sisa anggaran" value={Number(total.sisa) || 0} format={formatRupiah} />
 
                 <ChartCard span="chart" title="Pagu vs realisasi" description={`${teratas.length} proyek dengan pagu terbesar`} label="Grafik batang pagu dan realisasi per proyek">
                     <Bar

@@ -26,6 +26,8 @@ class ProyekController extends Controller
 
     public function index(Request $request): Response
     {
+        $request->validate(['status' => ['nullable', 'string'], 'q' => ['nullable', 'string', 'max:100']]);
+
         $proyek = Proyek::with('pelaksana:id,nama_lengkap', 'anggaran')
             ->when($request->query('status'), fn ($q, $s) => $q->where('status_proyek', $s))
             ->when($request->query('q'), fn ($q, $kata) => $q->where('nama_proyek', 'like', "%$kata%"))

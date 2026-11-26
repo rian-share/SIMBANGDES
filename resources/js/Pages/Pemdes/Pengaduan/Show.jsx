@@ -18,7 +18,7 @@ export default function Show({ pengaduan }) {
                 actions={<StatusBadge status={pengaduan.status_pengaduan} />}
             />
 
-            <BentoGrid>
+            <BentoGrid stagger>
                 <BentoCard span="chart" title="Isi pengaduan" description={`${pengaduan.nama_pelapor}${pengaduan.kontak_pelapor ? ` · ${pengaduan.kontak_pelapor}` : ''}`}>
                     <dl className="mb-5 grid gap-4 text-sm sm:grid-cols-2">
                         <div><dt className="text-xs text-slate-500">Lokasi kejadian</dt><dd className="mt-0.5 font-medium text-slate-900">{pengaduan.lokasi_kejadian}</dd></div>
@@ -39,7 +39,7 @@ export default function Show({ pengaduan }) {
                         </FormSelect>
                         <FormTextarea id="tanggapan_pemdes" label="Tanggapan" rows={6} value={data.tanggapan_pemdes} onChange={(e) => setData('tanggapan_pemdes', e.target.value)} error={errors.tanggapan_pemdes} />
                         <div className="flex gap-2">
-                            <Button type="submit" disabled={processing}>Simpan tanggapan</Button>
+                            <Button type="submit" disabled={processing} loading={processing}>Simpan tanggapan</Button>
                             <Button variant="secondary" href={route('pemdes.pengaduan.index')}>Kembali</Button>
                         </div>
                     </form>

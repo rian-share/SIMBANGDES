@@ -29,7 +29,7 @@ export default function Index({ berita, filter }) {
         <AuthenticatedLayout title="Berita & Pengumuman" hideTitle>
             <PageHeader title="Berita dan pengumuman" description="Konten yang tampil di portal publik." actions={<Button href={route('pemdes.berita.create')} icon={Plus}>Tulis berita</Button>} />
 
-            <BentoGrid>
+            <BentoGrid stagger>
                 <DataTable
                     columns={kolom}
                     rows={berita.data}

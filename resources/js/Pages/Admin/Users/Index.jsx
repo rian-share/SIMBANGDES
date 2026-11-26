@@ -23,7 +23,7 @@ export default function Index({ users, filter }) {
         <AuthenticatedLayout title="Manajemen User" hideTitle>
             <PageHeader title="Manajemen user" description="Kelola akun admin, Pemdes, dan pelaksana." actions={<Button href={route('admin.users.create')} icon={Plus}>Tambah user</Button>} />
 
-            <BentoGrid>
+            <BentoGrid stagger>
                 <DataTable
                     columns={kolom}
                     rows={users.data}

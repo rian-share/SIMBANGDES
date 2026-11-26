@@ -39,7 +39,7 @@ export default function Index({ proyek, filter }) {
                 )}
             />
 
-            <BentoGrid>
+            <BentoGrid stagger>
                 <DataTable
                     columns={kolom}
                     rows={proyek.data}

@@ -1,4 +1,4 @@
-import { BentoCard, BentoGrid, Button, ChartCard, EmptyState, KpiCard, Money, PageHeader, ProgressBar, formatPersen, formatRupiah } from '@/Components/UI';
+import { BentoCard, BentoGrid, Button, ChartCard, EmptyState, KpiCard, PageHeader, ProgressBar, formatPersen, formatRupiah } from '@/Components/UI';
 import PublicLayout from '@/Layouts/PublicLayout';
 import { WARNA_CHART, potongLabel, tickRupiah } from '@/chartSetup';
 import { Bar, Doughnut } from 'react-chartjs-2';
@@ -9,6 +9,8 @@ const WARNA_STATUS = {
     Terlambat: WARNA_CHART.merah,
     Selesai: WARNA_CHART.muda,
 };
+
+const rupiahRingkas = (n) => formatRupiah(n, { ringkas: true });
 
 export default function Statistik({ ringkasan, uang, kategori = [], tren = [], status = {}, pengaduan }) {
     const pagu = Number(uang.pagu);
@@ -21,12 +23,12 @@ export default function Statistik({ ringkasan, uang, kategori = [], tren = [], s
         <PublicLayout title="Statistik Pembangunan">
             <PageHeader eyebrow="Statistik" title="Angka pembangunan desa" description="Ringkasan proyek, serapan anggaran, dan penanganan pengaduan. Hanya proyek yang dipublikasikan yang dihitung." />
 
-            <BentoGrid>
-                <div className="grid grid-cols-2 gap-5 md:col-span-6 lg:col-span-12 lg:grid-cols-4">
+            <BentoGrid stagger>
+                <div className="grid grid-cols-2 gap-6 md:col-span-6 lg:col-span-12 lg:grid-cols-4">
                     <KpiCard label="Proyek publik" value={ringkasan.jumlah_proyek} />
-                    <KpiCard label="Total pagu" title={formatRupiah(uang.pagu)}><Money value={uang.pagu} ringkas /></KpiCard>
-                    <KpiCard label="Serapan total" hint={formatRupiah(uang.realisasi, { ringkas: true })} value={formatPersen(serapan)} />
-                    <KpiCard label="Rata-rata progres fisik" value={formatPersen(ringkasan.rata_progres)} />
+                    <KpiCard label="Total pagu" title={formatRupiah(uang.pagu)} value={Number(uang.pagu) || 0} format={rupiahRingkas} />
+                    <KpiCard label="Serapan total" hint={formatRupiah(uang.realisasi, { ringkas: true })} value={serapan} format={formatPersen} />
+                    <KpiCard label="Rata-rata progres fisik" value={Number(ringkasan.rata_progres) || 0} format={formatPersen} />
                 </div>
 
                 <ChartCard span="chart" title="Tren serapan per tahun anggaran" description={tren.length === 1 ? 'Data 1 tahun anggaran' : 'Pagu, realisasi, dan persentase serapan'} label="Grafik tren pagu, realisasi, dan serapan per tahun anggaran">

@@ -96,4 +96,26 @@ class KeamananTest extends TestCase
         $this->actingAs($pemdes)->get(route('pemdes.pengaduan.show', $aduan))
             ->assertOk()->assertDontSee('<script>alert(1)</script>', false);
     }
+
+    public function test_filter_panel_berbentuk_array_ditolak_tanpa_error_server(): void
+    {
+        $admin = User::factory()->role('admin')->create();
+        $pemdes = User::factory()->role('pemdes')->create();
+        $kasus = [
+            [$admin, '/admin/users?q[]=x', 'q'],
+            [$admin, '/admin/users?role[]=x', 'role'],
+            [$admin, '/admin/audit?q[]=x', 'q'],
+            [$pemdes, '/pemdes/proyek?q[]=x', 'q'],
+            [$pemdes, '/pemdes/proyek?status[]=x', 'status'],
+            [$pemdes, '/pemdes/berita?q[]=x', 'q'],
+            [$pemdes, '/pemdes/berita?kategori[]=x', 'kategori'],
+            [$pemdes, '/pemdes/berita?status[]=x', 'status'],
+            [$pemdes, '/pemdes/laporan?status[]=x', 'status'],
+            [$pemdes, '/pemdes/pengaduan?status[]=x', 'status'],
+        ];
+
+        foreach ($kasus as [$user, $url, $kolom]) {
+            $this->actingAs($user)->get($url)->assertRedirect()->assertSessionHasErrors($kolom);
+        }
+    }
 }

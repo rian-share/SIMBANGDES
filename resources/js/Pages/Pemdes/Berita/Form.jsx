@@ -23,7 +23,7 @@ export default function Form({ berita = null }) {
             <PageHeader back={{ href: route('pemdes.berita.index'), label: 'Berita dan pengumuman' }} title={ubah ? 'Ubah berita' : 'Tulis berita'} description={ubah ? berita.judul : 'Konten tampil di portal publik setelah diterbitkan.'} />
 
             <form onSubmit={submit}>
-                <BentoGrid>
+                <BentoGrid stagger>
                     <BentoCard span="hero" title="Isi berita">
                         <div className="space-y-5">
                             <FormInput id="judul" label="Judul" required value={data.judul} onChange={set('judul')} error={errors.judul} />
@@ -36,7 +36,7 @@ export default function Form({ berita = null }) {
                         </div>
                         <div className="mt-6 flex justify-end gap-2 border-t border-slate-100 pt-5">
                             <Button variant="secondary" href={route('pemdes.berita.index')}>Batal</Button>
-                            <Button type="submit" disabled={processing}>Simpan</Button>
+                            <Button type="submit" disabled={processing} loading={processing}>Simpan</Button>
                         </div>
                     </BentoCard>
 

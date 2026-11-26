@@ -14,7 +14,7 @@ export default function Show({ proyek, laporan = [], bisaLapor }) {
                 actions={bisaLapor ? <Button href={route('pelaksana.laporan.create', proyek.id)}>Buat laporan progres</Button> : <StatusBadge status={proyek.status_proyek} />}
             />
 
-            <BentoGrid>
+            <BentoGrid stagger>
                 <BentoCard span="hero" title="Informasi proyek" description="Data master bersifat read-only" action={<StatusBadge status={proyek.status_proyek} />}>
                     <p className={`font-display text-4xl font-semibold tracking-tight tabular-nums ${terlambat ? 'text-red-600' : 'text-slate-900'}`}>{formatPersen(proyek.progres_aktual)}</p>
                     <ProgressBar value={proyek.progres_aktual} danger={terlambat} className="mt-4 !h-2.5" />

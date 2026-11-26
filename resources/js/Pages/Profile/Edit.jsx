@@ -23,10 +23,10 @@ export default function Edit() {
 
     return (
         <AuthenticatedLayout title="Profil Saya" hideTitle>
-            <PageHeader title="Profil saya" description={`Masuk sebagai ${user.username}`} />
+            <PageHeader eyebrow="Akun" title="Profil saya" description={`Masuk sebagai ${user.username}`} />
 
             <form onSubmit={submit}>
-                <BentoGrid>
+                <BentoGrid stagger>
                     <BentoCard span="half" title="Data akun" description={`Username: ${user.username}`}>
                         <div className="space-y-5">
                             <FormInput id="nama_lengkap" label="Nama lengkap" value={data.nama_lengkap} error={errors.nama_lengkap} onChange={isi('nama_lengkap')} />
@@ -43,7 +43,7 @@ export default function Edit() {
                     </BentoCard>
 
                     <div className="flex justify-end md:col-span-6 lg:col-span-12">
-                        <Button type="submit" disabled={processing} className="w-full sm:w-auto">Simpan perubahan</Button>
+                        <Button type="submit" disabled={processing} loading={processing} className="w-full sm:w-auto">Simpan perubahan</Button>
                     </div>
                 </BentoGrid>
             </form>

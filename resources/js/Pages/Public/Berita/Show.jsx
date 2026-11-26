@@ -26,7 +26,7 @@ export default function Show({ berita, lainnya = [] }) {
                 description={`${berita.penulis} · ${formatTanggal(berita.published_at)}`}
             />
 
-            <BentoGrid>
+            <BentoGrid stagger>
                 <BentoCard span="hero" flush>
                     {berita.gambar_cover && (
                         <button type="button" onClick={() => setLihat(0)} className="block w-full" aria-label="Perbesar gambar sampul">

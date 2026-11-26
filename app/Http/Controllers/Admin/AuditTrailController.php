@@ -14,6 +14,7 @@ class AuditTrailController extends Controller
     public function index(Request $request): Response
     {
         $request->validate([
+            'q' => ['nullable', 'string', 'max:100'],
             'jenis' => ['nullable', 'in:Login,Logout,Create,Update,Delete'],
             'dari' => ['nullable', 'date'],
             'sampai' => ['nullable', 'date'],

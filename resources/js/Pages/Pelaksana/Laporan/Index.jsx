@@ -24,7 +24,7 @@ export default function Index({ laporan }) {
         <AuthenticatedLayout title="Riwayat Laporan" hideTitle>
             <PageHeader title="Riwayat laporan" description="Seluruh laporan progres yang pernah Anda kirim." />
 
-            <BentoGrid>
+            <BentoGrid stagger>
                 <DataTable
                     columns={kolom}
                     rows={laporan.data}

@@ -7,11 +7,14 @@
 @source '../js/**/*.jsx';
 
 @theme {
-    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
-    --font-display: 'Plus Jakarta Sans', 'Inter', ui-sans-serif, sans-serif;
+    --font-sans: 'Source Sans 3', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Lexend', 'Source Sans 3', ui-sans-serif, sans-serif;
     --shadow-card: 0 1px 3px rgb(15 23 42 / 0.04), 0 1px 2px rgb(15 23 42 / 0.02);
     --shadow-pop: 0 12px 32px -12px rgb(15 23 42 / 0.18);
 }
+
+/* Panel internal lebih padat (DESIGN-SYSTEM v3 §3): AuthenticatedLayout menandai akarnya dengan data-surface="panel". */
+@custom-variant panel (&:where([data-surface="panel"], [data-surface="panel"] *));
 
 @layer base {
     html {

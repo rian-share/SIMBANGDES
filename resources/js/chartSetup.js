@@ -6,14 +6,19 @@ import { formatRupiah } from '@/Components/UI/format';
 ChartJS.register(ArcElement, BarController, BarElement, DoughnutController, CategoryScale, LinearScale, LineController, LineElement, PointElement, Tooltip, Legend);
 
 const d = ChartJS.defaults;
-d.font.family = "'Inter', ui-sans-serif, system-ui, sans-serif";
+d.font.family = "'Source Sans 3', ui-sans-serif, system-ui, sans-serif";
 d.font.size = 12;
 d.color = '#64748b';
 d.borderColor = '#f1f5f9';
 d.responsive = true;
 d.maintainAspectRatio = false;
 d.layout.padding = 4;
-d.animation.duration = 400;
+// Animasi bawaan canvas; dimatikan bila OS meminta kurangi gerak (DESIGN-SYSTEM §5.3).
+if (typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+    d.animation = false;
+} else {
+    Object.assign(d.animation, { duration: 800, easing: 'easeOutQuart' });
+}
 
 d.plugins.legend.position = 'bottom';
 d.plugins.legend.align = 'start';

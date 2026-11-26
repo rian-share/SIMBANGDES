@@ -1,4 +1,5 @@
 import EmptyState from '@/Components/UI/EmptyState';
+import Stagger from '@/Components/UI/Stagger';
 import { History } from 'lucide-react';
 
 const WARNA_TITIK = {
@@ -40,22 +41,22 @@ export default function TimelineRiwayat({ items = [] }) {
             {kelompok.map((g) => (
                 <div key={g.kunci}>
                     <p className="mb-3 text-xs font-medium text-slate-500">{g.label}</p>
-                    <ol className="relative ml-2 border-l border-slate-200">
+                    <Stagger as="ol" className="relative ml-2 border-l border-slate-200">
                         {g.items.map((l) => (
-                            <li key={l.id} className="relative ml-6 pb-5 last:pb-0">
+                            <Stagger.Item as="li" key={l.id} className="relative ml-6 pb-5 last:pb-0">
                                 <span className={`absolute -left-[31px] top-1 h-3.5 w-3.5 rounded-full ring-4 ring-white ${WARNA_TITIK[l.uraian.aksi] ?? 'bg-slate-300'}`} aria-hidden="true" />
                                 <div className="flex flex-wrap items-center gap-x-2 text-xs text-slate-500">
                                     <time dateTime={l.created_at} className="font-semibold tabular-nums text-slate-700">
                                         {l.waktu.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })}
                                     </time>
                                     <span>{l.user?.nama_lengkap ?? 'Sistem'}</span>
-                                    {l.user && <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600">{NAMA_ROLE[l.user.role] ?? l.user.role}</span>}
+                                    {l.user && <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600">{NAMA_ROLE[l.user.role] ?? l.user.role}</span>}
                                 </div>
                                 <p className="mt-0.5 text-sm font-semibold text-slate-900 first-letter:uppercase">{l.uraian.judul}</p>
                                 {l.uraian.detail && <p className="text-sm text-slate-600">{l.uraian.detail}</p>}
-                            </li>
+                            </Stagger.Item>
                         ))}
-                    </ol>
+                    </Stagger>
                 </div>
             ))}
         </div>

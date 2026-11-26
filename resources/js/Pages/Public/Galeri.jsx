@@ -1,5 +1,5 @@
 import Lightbox from '@/Components/Lightbox';
-import { BentoCard, BentoGrid, Button, EmptyState, FormSelect, KpiCard, PageHeader, Pagination, formatTanggal } from '@/Components/UI';
+import { BentoCard, BentoGrid, Button, EmptyState, formatTanggal, FormSelect, KpiCard, PageHeader, Pagination, Tabs } from '@/Components/UI';
 import PublicLayout from '@/Layouts/PublicLayout';
 import { router } from '@inertiajs/react';
 import { Image as IkonGambar } from 'lucide-react';
@@ -21,8 +21,8 @@ export default function Galeri({ foto, filter = {}, perTahap = {}, opsi = { proy
         <PublicLayout title="Galeri & Dokumentasi">
             <PageHeader eyebrow="Dokumentasi lapangan" title="Galeri dan dokumentasi" description="Foto dari laporan progres yang telah diverifikasi dan disetujui pemerintah desa." />
 
-            <BentoGrid>
-                <div className="grid grid-cols-3 gap-5 md:col-span-6 lg:col-span-12">
+            <BentoGrid stagger>
+                <div className="grid grid-cols-3 gap-6 md:col-span-6 lg:col-span-12">
                     {TAHAP.map((t) => <KpiCard key={t} label={`Foto ${t.toLowerCase()}`} value={perTahap[t]} />)}
                 </div>
 
@@ -37,18 +37,7 @@ export default function Galeri({ foto, filter = {}, perTahap = {}, opsi = { proy
                             {opsi.tahun.map((t) => <option key={t} value={t}>TA {t}</option>)}
                         </FormSelect>
                         <div className="overflow-x-auto">
-                            <div className="inline-flex rounded-xl bg-slate-100 p-1" role="tablist">
-                                {['Semua', ...TAHAP].map((t) => (
-                                    <button
-                                        key={t}
-                                        type="button"
-                                        role="tab"
-                                        aria-selected={tahapAktif === t}
-                                        onClick={() => terapkan({ tahap: t === 'Semua' ? undefined : t })}
-                                        className={`whitespace-nowrap rounded-lg px-3.5 py-1.5 text-[13px] font-medium transition-colors ${tahapAktif === t ? 'bg-white text-slate-900 shadow-card' : 'text-slate-500 hover:text-slate-900'}`}
-                                    >{t}</button>
-                                ))}
-                            </div>
+                            <Tabs label="Tahap dokumentasi" items={['Semua', ...TAHAP]} value={tahapAktif} onChange={(t) => terapkan({ tahap: t === 'Semua' ? undefined : t })} />
                         </div>
                         <div className="flex items-center gap-3 lg:ml-auto">
                             <span className="text-[13px] tabular-nums text-slate-500">{foto.total} foto</span>

@@ -16,6 +16,8 @@ class UserManagementController extends Controller
 {
     public function index(Request $request): Response
     {
+        $request->validate(['q' => ['nullable', 'string', 'max:100'], 'role' => ['nullable', 'string']]);
+
         $users = User::query()
             ->when($request->query('q'), fn ($q, $k) => $q->where(fn ($w) => $w->where('nama_lengkap', 'like', "%$k%")->orWhere('username', 'like', "%$k%")->orWhere('email', 'like', "%$k%")))
             ->when($request->query('role'), fn ($q, $r) => $q->where('role', $r))

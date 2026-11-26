@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\LogAktivitas;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Process;
 use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
@@ -35,7 +36,8 @@ class BackupController extends Controller
         $disk = Storage::disk('local');
         $disk->makeDirectory('backups');
 
-        $hasil = Process::env(['MYSQL_PWD' => (string) $db['password']])->run([
+        // Windows: di bawah web server, env anak tidak membawa SystemRoot sehingga Winsock gagal (error 10106).
+        $hasil = Process::env(['MYSQL_PWD' => (string) $db['password'], 'SystemRoot' => getenv('SystemRoot')])->run([
             config('database.mysqldump_path'), '--single-transaction', '--routines',
             '--host='.$db['host'], '--port='.$db['port'], '--user='.$db['username'],
             '--result-file='.$disk->path("backups/$nama"), $db['database'],
@@ -43,6 +45,7 @@ class BackupController extends Controller
 
         if ($hasil->failed()) {
             $disk->delete("backups/$nama");
+            Log::warning('Backup database gagal', ['error' => $hasil->errorOutput()]);
 
             return back()->with('error', 'Backup gagal. Periksa MYSQLDUMP_PATH di .env.');
         }

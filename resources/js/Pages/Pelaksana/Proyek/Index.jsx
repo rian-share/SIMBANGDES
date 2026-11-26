@@ -8,9 +8,9 @@ export default function Index({ proyek = [] }) {
         <AuthenticatedLayout title="Proyek Saya" hideTitle>
             <PageHeader title="Proyek saya" description="Proyek yang ditugaskan kepada Anda. Kirim laporan progres dari halaman detail." />
 
-            <BentoGrid>
+            <BentoGrid stagger>
                 {proyek.map((p) => (
-                    <BentoCard key={p.id} className="flex flex-col md:col-span-3 lg:col-span-4">
+                    <BentoCard key={p.id} interactive className="flex flex-col md:col-span-3 lg:col-span-4">
                         <div className="flex items-start justify-between gap-3">
                             <Link href={route('pelaksana.proyek.show', p.id)} className="break-words font-display text-base font-semibold leading-snug tracking-tight text-slate-900 hover:text-red-600">{p.nama_proyek}</Link>
                             <StatusBadge status={p.status_proyek} />

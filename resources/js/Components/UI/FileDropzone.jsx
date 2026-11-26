@@ -38,7 +38,7 @@ export default function FileDropzone({ id, label, accept = '.jpg,.jpeg,.png,.web
     return (
         <div className={className}>
             {label && (
-                <label htmlFor={kunci} className="mb-1.5 block text-[13px] font-medium text-slate-700">
+                <label htmlFor={kunci} className="mb-1.5 block text-sm font-medium text-slate-900">
                     {label}
                     {required && <span className="ml-0.5 text-red-600" aria-hidden="true">*</span>}
                 </label>
@@ -64,7 +64,7 @@ export default function FileDropzone({ id, label, accept = '.jpg,.jpeg,.png,.web
                 onDragOver={(e) => { e.preventDefault(); setSeret(true); }}
                 onDragLeave={() => setSeret(false)}
                 onDrop={(e) => { e.preventDefault(); setSeret(false); terima(e.dataTransfer.files[0]); }}
-                className={`${value || existingUrl ? 'mt-2' : ''} block cursor-pointer rounded-xl border border-dashed px-4 py-6 text-center transition focus-within:ring-4 focus-within:ring-red-600/10 ${
+                className={`${value || existingUrl ? 'mt-2' : ''} block cursor-pointer rounded-xl border border-dashed px-4 py-8 text-center transition-colors focus-within:ring-4 focus-within:ring-red-600/10 ${
                     seret ? 'border-red-600 bg-red-50/40' : pesan ? 'border-red-600' : 'border-slate-300 bg-slate-50/50 hover:bg-slate-50'
                 }`}
             >

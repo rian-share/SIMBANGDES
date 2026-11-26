@@ -45,7 +45,7 @@ export default function Show({ proyek, anggaran, rencana = { baris: [], total: {
                 )}
             />
 
-            <BentoGrid>
+            <BentoGrid stagger>
                 <BentoCard span="hero" title="Ringkasan proyek" action={<StatusBadge status={proyek.status_proyek} />}>
                     <dl className="grid gap-4 text-sm sm:grid-cols-3">
                         <div><dt className="text-xs text-slate-500">Pelaksana</dt><dd className="mt-0.5 font-medium text-slate-900">{proyek.pelaksana?.nama_lengkap ?? '-'}</dd></div>
@@ -71,7 +71,7 @@ export default function Show({ proyek, anggaran, rencana = { baris: [], total: {
                     <KpiCard label="Pagu" icon={Wallet}><Money value={anggaran.pagu_anggaran} ringkas /></KpiCard>
                     <KpiCard label="Realisasi" icon={Banknote} hint={`Serapan ${formatPersen(anggaran.persentase_serapan)}`}><Money value={anggaran.total_realisasi} ringkas /></KpiCard>
                     <KpiCard label="Sisa" icon={PiggyBank}><Money value={anggaran.sisa_anggaran} ringkas /></KpiCard>
-                    <KpiCard label="Progres fisik" icon={Gauge} tone={terlambat ? 'critical' : 'default'} value={formatPersen(proyek.progres_aktual)} />
+                    <KpiCard label="Progres fisik" icon={Gauge} tone={terlambat ? 'critical' : 'default'} value={Number(proyek.progres_aktual) || 0} format={formatPersen} />
                 </div>
 
                 <BentoCard span="chart" title="Rencana vs realisasi" action={<Link href={route('pemdes.keuangan.rencana-realisasi', { proyek: proyek.id })} className={tautan}>Detail</Link>}>

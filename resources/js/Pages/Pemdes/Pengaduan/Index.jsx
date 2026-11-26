@@ -15,7 +15,7 @@ export default function Index({ pengaduan, filter }) {
         <AuthenticatedLayout title="Pengaduan Masyarakat" hideTitle>
             <PageHeader title="Pengaduan masyarakat" description="Pengaduan yang masuk dari portal publik." />
 
-            <BentoGrid>
+            <BentoGrid stagger>
                 <DataTable
                     columns={kolom}
                     rows={pengaduan.data}

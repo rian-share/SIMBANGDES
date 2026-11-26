@@ -4,10 +4,10 @@
 
 | Atribut | Isi |
 | :--- | :--- |
-| **Tanggal / Sesi** | 2026-11-22 — Sesi 13 (Perombakan UI, Gelombang 3: Login, Profil, panel Pemdes/Pelaksana/Admin) |
-| **Selesai** | Seluruh perombakan UI (Gelombang 1–3 `DESIGN-SYSTEM.md`); adaptor komponen lama dihapus |
-| **Verifikasi** | `php artisan test` 86/86; `npm run build` sukses; smoke render SSR 27 halaman panel + 10 halaman publik OK. **Belum** dicek visual di browser (375/768/1280px), termasuk Peta (Leaflet tidak bisa di-SSR) |
-| **Langkah Selanjutnya (*Next Step*)** | Uji visual di browser semua halaman, `.env` produksi dari `.env.example`, lalu rilis |
+| **Tanggal / Sesi** | 2026-11-26 — Sesi 16 + 16b (Pengujian menyeluruh + perbaikan bug) |
+| **Selesai** | Smoke & E2E browser semua peran; uji CAPTCHA asli, navigasi klien, drawer mobile, mode kurangi gerak; 9 bug diperbaiki (lihat Log Sesi 16 & 16b) |
+| **Verifikasi** | `php artisan test` 91/91; `npm run build` tanpa warning; smoke Chrome headless 72 URL × 1280/375px; E2E 40+ langkah form; CAPTCHA asli (kode dibaca dari cache DB uji); navigasi klien 25 menu panel + publik, Back, drawer 375px, `prefers-reduced-motion` — 0 elemen macet, 0 error JS |
+| **Langkah Selanjutnya (*Next Step*)** | Uji di perangkat fisik (HP Android/iOS: sentuh, animasi, upload kamera), commit perubahan, `.env` produksi dari `.env.example`, lalu rilis |
 
 ---
 
@@ -232,6 +232,24 @@ Pertahankan `WithoutModelEvents` agar seeding tidak mengisi audit trail.
 - [x] QA: black-box per FR-01..FR-07; uji keamanan (CSRF, XSS di field teks, upload `.php` yang di-*rename*, SSRF dompdf, akses lintas role); cek responsif 375px/768px/1280px; `APP_DEBUG=false` + `SESSION_ENCRYPT=true` + `SESSION_SECURE_COOKIE=true` untuk produksi
 - [x] Uji performa ringan: muat dashboard & beranda < 3 dtk, PDF < 5 dtk (eager loading, cegah N+1)
 
+### Fase 6 — Perombakan UI v3 (`DESIGN-SYSTEM.md` v3, hanya UI)
+- [x] G0 — Fondasi: font Lexend + Source Sans 3, `MotionConfig`/`LazyMotion` (fitur async), token `motion.js`, `Reveal`, `Stagger`, `AnimatedNumber`, `Tabs`, animasi Chart.js + reduced-motion
+- [x] G1 — Komponen `Components/UI/*`, `FlashToast`, `TimelineRiwayat`, `<Tabs>` di Berita/Galeri/Proyek Show
+- [x] G2 — `AuthenticatedLayout` (sidebar gelap + drawer + `layoutId`), `PublicLayout`, transisi halaman
+- [x] G3 — Dashboard Admin/Pemdes/Pelaksana, Login, Profil
+- [x] G4 — Halaman panel `Pages/{Admin,Pemdes,Pelaksana}/**`
+- [x] G5 — Portal publik `Pages/Public/**` + uji visual 375/768/1280px
+
+### Fase 7 — Pengujian Menyeluruh (Sesi 16)
+- [x] Smoke browser semua rute GET per peran (guest/admin/pemdes/pelaksana) di 1280px & 375px
+- [x] E2E form nyata via UI di DB terpisah `pplproject_e2e`
+- [x] Perbaikan bug temuan + test regresi
+- [x] Validasi query array di panel internal (Sesi 16b)
+- [x] CAPTCHA asli end-to-end, throttle & sesi kedaluwarsa via UI (Sesi 16b)
+- [x] Navigasi klien, drawer mobile, tombol Back, `prefers-reduced-motion` (Sesi 16b)
+- [x] Pesan validasi Bahasa Indonesia `lang/id/validation.php` (Sesi 16b, disetujui pemilik proyek)
+- [ ] Uji di perangkat fisik (tidak bisa diotomasi dari lingkungan pengembangan)
+
 ---
 
 ## 3. Daftar File Utama yang Dibuat/Diubah
@@ -407,3 +425,65 @@ Hanya `resources/js/**` dan `resources/css/app.css`; props Inertia, rute, dan va
 - **Diperbaiki:** props array/objek diberi nilai default aman di 21 halaman dan komponen (`DataTable`, `TimelineRiwayat`); ikon marker Leaflet dimemoize
 - **Catatan:** Peta (Leaflet) tidak bisa di-SSR sehingga hanya terverifikasi lewat build
 
+### Log Sesi 15 — Perombakan UI v3, Gelombang G0 (2026-11-25)
+
+- **Keputusan:** v2 dihentikan; perubahan v2 yang belum di-commit (16 file UI/layout/halaman, hanya kelas) di-reset ke commit `d569985`. Palet tetap terkunci. Pemilik proyek: **hanya UI yang diubah, logika tidak boleh berubah**.
+- **Dependensi baru (disetujui):** `framer-motion@^14.14.0`.
+- **Dibuat:** `resources/js/Components/UI/{motion.js, Reveal.jsx, Stagger.jsx, AnimatedNumber.jsx, Tabs.jsx}`, `resources/js/motionFeatures.js` (fitur `domMax` dimuat async, chunk ±34 KB gzip).
+- **Diubah:** `resources/views/app.blade.php` (link font), `resources/css/app.css` (`--font-sans`/`--font-display`), `resources/js/app.jsx` (`MotionConfig reducedMotion="user"` + `LazyMotion strict`), `resources/js/chartSetup.js` (font, animasi 800ms, mati saat reduced-motion), `Components/UI/index.js` (ekspor baru), `DESIGN-SYSTEM.md` (v3).
+- **Catatan:** `LazyMotion strict` → komponen wajib memakai `m.*`, bukan `motion.*` (`motion.div` akan error di runtime).
+
+### Log Sesi 15b — Perombakan UI v3, Gelombang G1 (2026-11-25)
+
+- **Diubah (hanya UI, API props tetap kompatibel):** `Components/UI/{BentoCard, Button, KpiCard, ProgressBar, ChartCard, PageHeader, StatusBadge, Modal, DataTable, Form, FileDropzone, Callout, EmptyState, Pagination, Tabs}.jsx`, `Components/{FlashToast, TimelineRiwayat}.jsx`, `resources/css/app.css` (`@custom-variant panel`), `Pages/Public/{Berita/Index, Galeri, Proyek/Show}.jsx` (tab manual → `<Tabs>`, handler sama).
+- **Prop baru opsional:** `BentoGrid stagger`, `BentoCard reveal | interactive`, `Button loading`, `KpiCard format`. Belum dipakai halaman; dipasang di G3–G5.
+- **Perilaku:** `KpiCard` dengan `value` number bulat otomatis dihitung naik; `Modal` menutup `<dialog>` setelah animasi keluar selesai; `ProgressBar` pakai `scaleX`; tombol & input `h-11` (publik) / `h-10` (panel).
+- **Tidak dianimasikan:** `FilterBar` (lihat `DESIGN-SYSTEM.md §6.3`).
+
+### Log Sesi 15c — Perombakan UI v3, Gelombang G2 (2026-11-25)
+
+- **Diubah (hanya UI; menu, breadcrumb, Esc, klik-luar, `inert`, logout tetap):** `Layouts/AuthenticatedLayout.jsx`, `Layouts/PublicLayout.jsx`.
+- **Panel:** akar `data-surface="panel"` → varian `panel:` aktif (tombol/input `h-10`, kartu `p-5`, grid `gap-4`). Sidebar `slate-900`, pil aktif `bg-red-600` (`layoutId` beda untuk desktop & drawer), submenu fade, topbar `h-16`, menu avatar `AnimatePresence`, `m.main` masuk.
+- **Publik:** garis aktif `layoutId="public-nav-active"`, dropdown & slide-over beranimasi, tombol header "Ajukan pengaduan", footer `slate-900`.
+- **Catatan:** variabel loop `m` di `PublicLayout` diganti `it` karena bentrok dengan impor `m` dari framer-motion.
+
+### Log Sesi 15d — Perombakan UI v3, Gelombang G3 (2026-11-25)
+
+- **Diubah (hanya UI; props, form, rute, data chart tetap):** `Pages/Admin/Dashboard.jsx`, `Pages/Pemdes/Dashboard.jsx`, `Pages/Pelaksana/Dashboard.jsx`, `Pages/Auth/Login.jsx`, `Pages/Profile/Edit.jsx`, `resources/js/chartSetup.js` (akses `window` dijaga agar aman di SSR).
+- **Dashboard:** `BentoGrid stagger`, eyebrow peran, ikon KPI, counter angka di KPI & tengah doughnut; Pemdes "Total pagu" & "Serapan" kini ikut dihitung naik (`format` rupiah ringkas / persen). Chart wajib tetap (Pagu vs Realisasi + Status; Login harian + Role; Progres per proyek + Status laporan).
+- **Login:** bento 2 kartu (identitas `slate-900` + 3 kartu fitur stagger, form putih), `data-surface="panel"`, tombol mata 36px, `Button loading`.
+- **Profil:** `BentoGrid stagger`, `Button loading`.
+
+### Log Sesi 15e — Perombakan UI v3, Gelombang G4 (2026-11-25)
+
+- **Diubah (hanya UI; tidak ada perubahan props, form, handler, atau rute):** 23 halaman `Pages/{Admin,Pemdes,Pelaksana}/**` (selain dashboard) mendapat `BentoGrid stagger`; 9 tombol submit mendapat `loading={…processing}` (termasuk `Components/FormTransaksi.jsx`); KPI persen di `Pemdes/Keuangan/Anggaran` & `Pemdes/Proyek/Show` kini dihitung naik (`format={formatPersen}`); kartu proyek `Pelaksana/Proyek/Index` `interactive`.
+- **Perbaikan fondasi:** `VIEWPORT` di `Components/UI/motion.js` diganti dari `amount: 0.2` ke `'some'`; dengan ambang 20%, grid yang lebih tinggi 5× layar tidak pernah memicu animasi dan isinya tetap tak terlihat.
+
+### Log Sesi 15f — Perombakan UI v3, Gelombang G5 + Uji Visual (2026-11-25)
+
+- **Diubah (hanya UI):** `Pages/Public/Home.jsx` (hero jadi kartu gelap tunggal, kartu pengaduan putih, ikon KPI, counter serapan, kartu berita), 10 halaman publik lain (`BentoGrid stagger`; `loading` di form pengaduan; KPI rupiah/persen di `Statistik` & `Transparansi` dihitung naik; kartu proyek & berita `interactive`), `Components/PetaProyek.jsx` (`flyTo` → `setView` saat OS meminta kurangi gerak).
+- **Uji visual:** Chrome headless via CDP, login akun demo lokal (admin/pemdes/pelaksana; menambah entri `Login` di `log_aktivitas` lokal). 39 rute × 3 lebar: 0 overflow horizontal, 0 reveal macet, 0 error konsol. Screenshot halaman penuh membuat sidebar tampak terpotong & chart setengah jadi karena viewport di-resize saat capture; dicek ulang dengan viewport tinggi tanpa resize: normal.
+- **Catatan tampilan:** di `Pemdes/Proyek/Show` (≥ lg), kartu "Rencana vs realisasi" ikut setinggi kartu "Riwayat terbaru" sehingga ada ruang kosong di bawah chart. Tata letak ini sudah ada sebelum v3.
+
+
+### Log Sesi 16 — Pengujian Menyeluruh & Perbaikan Bug (2026-11-26)
+
+- **Metode:** (1) `php artisan test`; (2) smoke Chrome headless via CDP ke semua rute GET per peran, mencatat exception JS, error konsol, HTTP ≥ 400, overflow horizontal; (3) E2E mengisi & mengirim form lewat UI terhadap DB terpisah `pplproject_e2e` (server `php -S` port 8001, `CAPTCHA_DISABLE=true` hanya di proses itu) agar data dev tidak tersentuh; (4) probe parameter query rusak di rute publik.
+- **Bug 1 — throttle berbagi counter:** `throttle:X,Y` tanpa prefix memakai kunci `sha1(domain|ip)` yang sama untuk semua rute tamu, jadi login, kirim pengaduan, dan cek tiket saling menghabiskan jatah (5× cek tiket → login 429; 3 login → pengaduan 429). Perbaikan: prefix ke-3 di `routes/web.php` (`login`, `pengaduan`, `cek-tiket`). Test: `AuthTest::test_batas_percobaan_tiap_rute_publik_tidak_saling_berbagi`.
+- **Bug 2 — backup gagal di Windows:** di bawah web server (`php artisan serve`/`php -S`), Symfony Process tidak meneruskan `SystemRoot` ke proses anak → `mysqldump` error 2004 "Can't create TCP/IP socket (10106)". Perbaikan: `BackupController` meneruskan `SystemRoot` + `Log::warning` berisi stderr saat gagal.
+- **Bug 3 — 500 pada query array publik:** `/pengaduan/cek?kode[]=x` dan `/proyek?q[]=x` melempar "Array to string conversion". Perbaikan: validasi query di `PengaduanPublikController::cek` dan `ProyekPublikController::index` (pola `BeritaPublikController`). Test: `PublikTest::test_parameter_query_berbentuk_array_ditolak_tanpa_error_server`.
+- **Ditutup di Sesi 16b:** `?q[]=`/`?status[]=` di `Admin/UserManagement`, `Admin/AuditTrail` (`q`), `Pemdes/Proyek`, `Pemdes/Berita`, `Pemdes/VerifikasiLaporan`, `Pemdes/PengaduanAdmin` sebelumnya memicu 500 (lihat Bug 4 di Log Sesi 16b).
+- **Diubah:** `routes/web.php`, `app/Http/Controllers/Admin/BackupController.php`, `app/Http/Controllers/Publik/{PengaduanPublikController,ProyekPublikController}.php`, `tests/Feature/{AuthTest,PublikTest}.php`.
+
+### Log Sesi 16b — Lanjutan Pengujian & Perbaikan (2026-11-26)
+
+- **Metode:** DB uji terpisah `pplproject_e2e` lagi, kali ini **CAPTCHA aktif**; kode dibaca dari cache DB uji (`captcha_` + md5 kunci sesi) sehingga aturan `captcha` tetap diuji penuh. Navigasi diuji dengan klik menu (navigasi klien Inertia), gulir penuh untuk memicu reveal, lalu cek elemen ber-opacity efektif < 0.05, `aria-current`, jumlah `h1`, overflow, error JS; drawer 375px dengan emulasi sentuh; `prefers-reduced-motion` via `Emulation.setEmulatedMedia`.
+- **Bug 4 — 500 pada query array di panel:** `?q[]=`/`?status[]=`/`?role[]=`/`?kategori[]=` di `Admin/{UserManagement,AuditTrail}`, `Pemdes/{Proyek,Berita,VerifikasiLaporan,PengaduanAdmin}Controller@index`. Perbaikan: satu baris `$request->validate()` per index. Test: `KeamananTest::test_filter_panel_berbentuk_array_ditolak_tanpa_error_server`.
+- **Bug 5 — kode CAPTCHA basi:** setiap kirim menghanguskan kode (mews `Cache::pull`) dan gambar diganti, tetapi kolom kode tetap berisi kode lama → kirim ulang setelah error field lain selalu "Kode keamanan salah.". Perbaikan: `Public/Pengaduan/Create.jsx` `onFinish` mengosongkan kolom `captcha`.
+- **Bug 6 — 429/419 tampil sebagai halaman error mentah di modal iframe Inertia.** Perbaikan: `bootstrap/app.php` `$exceptions->respond()` → untuk request Inertia non-GET, `back()->with('error', …)` (toast). GET dikecualikan agar `back()` ke URL yang juga ter-throttle tidak berputar. Catatan: Laravel 13 `PreventRequestForgery` meloloskan request `Sec-Fetch-Site: same-origin`, jadi 419 praktis hanya di browser lama (diverifikasi via curl). Test: `PublikTest::test_kirim_inertia_yang_kena_throttle_dikembalikan_dengan_pesan`.
+- **Bug 7 — toast tidak muncul untuk pesan identik berturut-turut** di halaman yang sama (mis. 2× "Pagu anggaran diperbarui."). Perbaikan: `FlashToast` dependensi efek `[flash]` (objek baru tiap respons). Diverifikasi di browser.
+- **Bug 8 — pesan validasi bahasa Inggris** meski `APP_LOCALE=id` (folder `lang/` tidak ada). Perbaikan: `lang/id/validation.php` (aturan yang dipakai + nama atribut `*_id`/foto/kata sandi). Test: `PublikTest::test_pesan_validasi_berbahasa_indonesia`.
+- **Bug 9 — `/login` tanpa `h1` di layar < lg** (h1 ada di panel hero `hidden lg:flex`). Perbaikan: judul form "Masuk ke panel" jadi `h1`, kalimat hero jadi `p` (kelas sama).
+- **Lulus tanpa perubahan:** navigasi klien 25 menu panel (admin/pemdes/pelaksana) + menu publik, tombol Back, drawer 375px (buka, kunci scroll, tutup otomatis setelah navigasi, Escape) di semua peran, mode kurangi gerak (angka KPI langsung final; normal: beranimasi).
+- **Catatan lingkungan:** tile OpenStreetMap di `/peta` tidak termuat karena mesin pengembangan tanpa internet (bukan bug).
+- **Diubah:** `app/Http/Controllers/Admin/{AuditTrailController,UserManagementController}.php`, `app/Http/Controllers/Pemdes/{BeritaController,ProyekController,VerifikasiLaporanController,PengaduanAdminController}.php`, `bootstrap/app.php`, `lang/id/validation.php` (baru), `resources/js/Components/FlashToast.jsx`, `resources/js/Pages/Public/Pengaduan/Create.jsx`, `resources/js/Pages/Auth/Login.jsx`, `tests/Feature/{KeamananTest,PublikTest}.php`.

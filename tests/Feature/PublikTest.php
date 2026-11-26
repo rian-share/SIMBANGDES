@@ -163,4 +163,32 @@ class PublikTest extends TestCase
     {
         $this->get(route('pengaduan.cek', ['kode' => 'ADU-2026-ZZZZ']))->assertInertia(fn (Assert $p) => $p->where('hasil', null));
     }
+
+    public function test_parameter_query_berbentuk_array_ditolak_tanpa_error_server(): void
+    {
+        $this->get('/pengaduan/cek?kode[]=x')->assertRedirect()->assertSessionHasErrors('kode');
+        $this->get('/proyek?q[]=x')->assertRedirect()->assertSessionHasErrors('q');
+    }
+
+    public function test_pesan_validasi_berbahasa_indonesia(): void
+    {
+        $this->post('/pengaduan', ['nama_pelapor' => str_repeat('a', 101), 'foto_bukti' => UploadedFile::fake()->create('a.pdf', 10, 'application/pdf')])
+            ->assertSessionHasErrors([
+                'nama_pelapor' => 'Nama pelapor maksimal berisi 100 karakter.',
+                'lokasi_kejadian' => 'Lokasi kejadian wajib diisi.',
+                'foto_bukti' => 'Foto bukti harus berupa gambar.',
+            ]);
+    }
+
+    public function test_kirim_inertia_yang_kena_throttle_dikembalikan_dengan_pesan(): void
+    {
+        for ($i = 0; $i < 3; $i++) {
+            $this->post('/pengaduan', []);
+        }
+
+        $this->from('/pengaduan')->post('/pengaduan', [], ['X-Inertia' => 'true'])
+            ->assertRedirect('/pengaduan')->assertSessionHas('error');
+        // Tanpa header Inertia tetap 429 biasa.
+        $this->post('/pengaduan', [])->assertStatus(429);
+    }
 }

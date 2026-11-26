@@ -23,7 +23,7 @@ export default function Form({ user = null }) {
         <AuthenticatedLayout title={ubah ? 'Ubah User' : 'Tambah User'} hideTitle>
             <PageHeader back={{ href: route('admin.users.index'), label: 'Manajemen user' }} title={ubah ? 'Ubah user' : 'Tambah user'} description={ubah ? user.username : 'Buat akun baru untuk admin, Pemdes, atau pelaksana.'} />
 
-            <BentoGrid>
+            <BentoGrid stagger>
                 <BentoCard span="chart" title="Data akun">
                     <form onSubmit={simpan} className="grid gap-5 sm:grid-cols-2">
                         <FormInput id="nama_lengkap" label="Nama lengkap" required value={data.nama_lengkap} onChange={set('nama_lengkap')} error={errors.nama_lengkap} className="sm:col-span-2" />
@@ -40,7 +40,7 @@ export default function Form({ user = null }) {
                         )}
                         <div className="flex justify-end gap-2 border-t border-slate-100 pt-5 sm:col-span-2">
                             <Button variant="secondary" href={route('admin.users.index')}>Kembali</Button>
-                            <Button type="submit" disabled={processing}>Simpan</Button>
+                            <Button type="submit" disabled={processing} loading={processing}>Simpan</Button>
                         </div>
                     </form>
                 </BentoCard>
@@ -53,7 +53,7 @@ export default function Form({ user = null }) {
                         >
                             <FormInput id="rp" label="Kata sandi baru" type="password" value={reset.data.password} onChange={(e) => reset.setData('password', e.target.value)} error={reset.errors.password} />
                             <FormInput id="rpc" label="Ulangi kata sandi" type="password" value={reset.data.password_confirmation} onChange={(e) => reset.setData('password_confirmation', e.target.value)} />
-                            <Button type="submit" variant="secondary" disabled={reset.processing}>Reset kata sandi</Button>
+                            <Button type="submit" variant="secondary" disabled={reset.processing} loading={reset.processing}>Reset kata sandi</Button>
                         </form>
                     </BentoCard>
                 )}

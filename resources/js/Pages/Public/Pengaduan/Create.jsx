@@ -18,7 +18,8 @@ export default function Create({ proyek = [], captchaSrc }) {
 
     const kirim = (e) => {
         e.preventDefault();
-        post(route('pengaduan.store'), { forceFormData: true, onSuccess: () => reset(), onFinish: segarkan });
+        // Gambar baru = kode lama hangus, jadi kolom kode ikut dikosongkan.
+        post(route('pengaduan.store'), { forceFormData: true, onSuccess: () => reset(), onFinish: () => { reset('captcha'); segarkan(); } });
     };
 
     const salin = async () => {
@@ -35,7 +36,7 @@ export default function Create({ proyek = [], captchaSrc }) {
         <PublicLayout title="Pengaduan Masyarakat">
             <PageHeader eyebrow="Layanan masyarakat" title="Sampaikan pengaduan" description="Tanpa login atau pendaftaran. Kontak Anda tidak ditampilkan secara publik." />
 
-            <BentoGrid>
+            <BentoGrid stagger>
                 {tiket && (
                     <div className="md:col-span-6 lg:col-span-12">
                         <Callout tone="success" title="Pengaduan terkirim. Simpan kode tiket Anda:" className="!p-5">
@@ -81,7 +82,7 @@ export default function Create({ proyek = [], captchaSrc }) {
                         </div>
 
                         <div className="flex justify-end border-t border-slate-100 pt-5 md:col-span-2">
-                            <Button type="submit" disabled={processing} icon={Send} className="w-full sm:w-auto">{processing ? 'Mengirim…' : 'Kirim pengaduan'}</Button>
+                            <Button type="submit" disabled={processing} loading={processing} icon={Send} className="w-full sm:w-auto">{processing ? 'Mengirim…' : 'Kirim pengaduan'}</Button>
                         </div>
                     </form>
                 </BentoCard>

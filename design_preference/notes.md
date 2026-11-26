@@ -1,0 +1,3 @@
+- Terapkan gaya visual `publik-*.png` untuk `PublicLayout` dan seluruh `Pages/Publik/*`.
+- Terapkan gaya visual `admin-*.png` sebagai standar tunggal untuk `AuthenticatedLayout`, `Components/UI/*`, `Login`, `Admin`, `Pemdes`, dan `Pelaksana`.
+- Tetap kunci palet warna pada Merah (`red-600`), Putih, dan Slate (90-8-2)—jangan meniru warna biru/ungu/hijau dari gambar referensi.

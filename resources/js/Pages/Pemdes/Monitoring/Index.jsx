@@ -20,7 +20,7 @@ export default function Index({ proyek = [] }) {
         <AuthenticatedLayout title="Monitoring Risiko" hideTitle>
             <PageHeader title="Monitoring risiko" description="Deviasi adalah progres aktual dikurangi target jadwal berjalan." />
 
-            <BentoGrid>
+            <BentoGrid stagger>
                 <KpiCard span="kpi3" label="Aman" value={hitung('Aman')} />
                 <KpiCard span="kpi3" label="Waspada" value={hitung('Waspada')} />
                 <KpiCard span="kpi3" label="Kritis" value={hitung('Kritis')} tone={hitung('Kritis') > 0 ? 'critical' : 'default'} />

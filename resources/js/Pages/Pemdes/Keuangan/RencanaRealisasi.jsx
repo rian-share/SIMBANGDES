@@ -32,7 +32,7 @@ export default function RencanaRealisasi({ data, proyekPilihan = [], filter = {}
                 )}
             />
 
-            <BentoGrid>
+            <BentoGrid stagger>
                 <KpiCard span="kpi3" label="Total rencana" icon={ClipboardList}><Money value={total.rencana} ringkas /></KpiCard>
                 <KpiCard span="kpi3" label="Total realisasi" icon={Banknote}><Money value={total.realisasi} ringkas /></KpiCard>
                 <KpiCard span="kpi3" label="Selisih total" icon={Scale}><Selisih value={total.selisih} className="!text-xl md:!text-2xl" /></KpiCard>

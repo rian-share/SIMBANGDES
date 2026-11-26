@@ -25,7 +25,7 @@ export default function Index({ log, filter }) {
         <AuthenticatedLayout title="Audit Trail" hideTitle>
             <PageHeader title="Audit trail" description="Log aktivitas sistem. Bersifat read-only: data tidak dapat diubah atau dihapus." />
 
-            <BentoGrid>
+            <BentoGrid stagger>
                 {/* Sengaja tanpa kolom aksi: audit trail append-only (BR-SYS 6.1). */}
                 <DataTable
                     columns={kolom}

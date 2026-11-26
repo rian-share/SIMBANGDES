@@ -14,7 +14,12 @@ class ProyekPublikController extends Controller
 {
     public function index(Request $request): Response
     {
-        $filter = $request->only('q', 'status', 'kategori', 'tahun');
+        $filter = $request->validate([
+            'q' => ['nullable', 'string', 'max:100'],
+            'status' => ['nullable', 'string', 'max:20'],
+            'kategori' => ['nullable', 'string', 'max:100'],
+            'tahun' => ['nullable', 'integer'],
+        ]);
 
         $proyek = Proyek::publik()->with('anggaran:proyek_id,tahun_anggaran,pagu_anggaran,total_realisasi')
             ->when($filter['q'] ?? null, fn ($q, $v) => $q->where(fn ($w) => $w->where('nama_proyek', 'like', "%{$v}%")->orWhere('lokasi', 'like', "%{$v}%")))

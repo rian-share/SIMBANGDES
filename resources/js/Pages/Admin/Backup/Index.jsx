@@ -13,7 +13,7 @@ export default function Index({ berkas = [] }) {
         <AuthenticatedLayout title="Backup Database" hideTitle>
             <PageHeader title="Backup database" description="Dump database MySQL disimpan di penyimpanan privat." />
 
-            <BentoGrid>
+            <BentoGrid stagger>
                 <BentoCard span="highlight" title="Buat backup" description="Cadangan baru muncul di daftar berkas.">
                     <Button icon={DatabaseBackup} onClick={() => router.post(route('admin.backup.store'))} className="w-full">Backup sekarang</Button>
                 </BentoCard>

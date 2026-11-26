@@ -1,26 +1,27 @@
-import { BentoCard, BentoGrid, Button, ChartCard, EmptyState, KpiCard, Money, PageHeader, StatusBadge, formatPersen, formatRupiah } from '@/Components/UI';
+import { AnimatedNumber, BentoCard, BentoGrid, Button, ChartCard, EmptyState, KpiCard, PageHeader, StatusBadge, formatPersen, formatRupiah } from '@/Components/UI';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { WARNA_CHART, potongLabel, tickRupiah } from '@/chartSetup';
 import { Link } from '@inertiajs/react';
-import { ArrowRight } from 'lucide-react';
+import { AlertTriangle, ArrowRight, FolderKanban, Percent, Wallet } from 'lucide-react';
 import { Bar, Doughnut } from 'react-chartjs-2';
 
 const WARNA_STATUS = { Perencanaan: WARNA_CHART.pudar, Berjalan: WARNA_CHART.gelap, Selesai: WARNA_CHART.muda, Terlambat: WARNA_CHART.merah };
-const tautan = 'inline-flex items-center gap-1 text-[13px] font-medium text-slate-600 hover:text-slate-900';
+const tautan = 'inline-flex items-center gap-1 text-sm font-medium text-slate-600 transition-colors hover:text-red-700';
+const rupiahRingkas = (n) => formatRupiah(n, { ringkas: true });
 
 export default function Dashboard({ kpi, statusProyek = [], anggaranPerProyek = [], laporanMenunggu = [], proyekBerisiko = [] }) {
     const serapan = Number(kpi.pagu) > 0 ? Math.round((Number(kpi.realisasi) / Number(kpi.pagu)) * 1000) / 10 : 0;
 
     return (
         <AuthenticatedLayout title="Dashboard Pemdes" hideTitle>
-            <PageHeader title="Dashboard" description="Ringkasan proyek, anggaran, dan pekerjaan yang menunggu tindakan." />
+            <PageHeader eyebrow="Pemerintah desa" title="Dashboard" description="Ringkasan proyek, anggaran, dan pekerjaan yang menunggu tindakan." />
 
-            <BentoGrid>
-                <div className="grid grid-cols-2 gap-5 md:col-span-6 lg:col-span-12 lg:grid-cols-4">
-                    <KpiCard label="Total proyek" value={kpi.total} hint={`${kpi.berjalan} berjalan · ${kpi.selesai} selesai`} />
-                    <KpiCard label="Terlambat" value={kpi.terlambat} tone={Number(kpi.terlambat) > 0 ? 'critical' : 'default'} />
-                    <KpiCard label="Total pagu" title={formatRupiah(kpi.pagu)} hint={`Sisa ${formatRupiah(kpi.sisa, { ringkas: true })}`}><Money value={kpi.pagu} ringkas /></KpiCard>
-                    <KpiCard label="Serapan anggaran" value={formatPersen(serapan)} hint={`Realisasi ${formatRupiah(kpi.realisasi, { ringkas: true })}`} />
+            <BentoGrid stagger>
+                <div className="grid grid-cols-2 gap-4 md:col-span-6 lg:col-span-12 lg:grid-cols-4">
+                    <KpiCard label="Total proyek" icon={FolderKanban} value={kpi.total} hint={`${kpi.berjalan} berjalan · ${kpi.selesai} selesai`} />
+                    <KpiCard label="Terlambat" icon={AlertTriangle} value={kpi.terlambat} tone={Number(kpi.terlambat) > 0 ? 'critical' : 'default'} />
+                    <KpiCard label="Total pagu" icon={Wallet} title={formatRupiah(kpi.pagu)} value={Number(kpi.pagu) || 0} format={rupiahRingkas} hint={`Sisa ${formatRupiah(kpi.sisa, { ringkas: true })}`} />
+                    <KpiCard label="Serapan anggaran" icon={Percent} value={serapan} format={formatPersen} hint={`Realisasi ${formatRupiah(kpi.realisasi, { ringkas: true })}`} />
                 </div>
 
                 <ChartCard span="chart" title="Pagu vs realisasi" description="10 proyek dengan pagu terbesar" label="Grafik batang pagu dan realisasi per proyek">
@@ -43,7 +44,7 @@ export default function Dashboard({ kpi, statusProyek = [], anggaranPerProyek = 
                     span="list"
                     title="Status proyek"
                     label={`Status ${kpi.total} proyek`}
-                    center={<span className="text-center"><span className="block font-display text-3xl font-semibold tabular-nums tracking-tight text-slate-900">{kpi.total}</span><span className="text-xs text-slate-500">proyek</span></span>}
+                    center={<span className="text-center"><AnimatedNumber value={kpi.total} className="block font-display text-3xl font-semibold tracking-tight text-slate-900" /><span className="text-[13px] text-slate-500">proyek</span></span>}
                 >
                     <Doughnut data={{ labels: statusProyek.map((s) => s.status), datasets: [{ data: statusProyek.map((s) => s.jumlah), backgroundColor: statusProyek.map((s) => WARNA_STATUS[s.status] ?? WARNA_CHART.tengah) }] }} />
                 </ChartCard>
@@ -61,7 +62,7 @@ export default function Dashboard({ kpi, statusProyek = [], anggaranPerProyek = 
                                 <li key={l.id} className="flex items-center justify-between gap-3 py-3.5 first:pt-0 last:pb-0">
                                     <span className="min-w-0">
                                         <span className="block truncate text-sm font-medium text-slate-900">{l.proyek.nama_proyek}</span>
-                                        <span className="block truncate text-xs text-slate-500">{l.pelaksana.nama_lengkap} · {formatPersen(l.persentase_fisik)}</span>
+                                        <span className="block truncate text-[13px] text-slate-500">{l.pelaksana.nama_lengkap} · {formatPersen(l.persentase_fisik)}</span>
                                     </span>
                                     <Button size="sm" variant="secondary" href={route('pemdes.laporan.index', { status: 'Menunggu' })}>Tinjau</Button>
                                 </li>
@@ -82,8 +83,8 @@ export default function Dashboard({ kpi, statusProyek = [], anggaranPerProyek = 
                             {proyekBerisiko.map((p) => (
                                 <li key={p.id} className="flex items-center justify-between gap-3 py-3.5 first:pt-0 last:pb-0">
                                     <span className="min-w-0">
-                                        <Link href={route('pemdes.proyek.show', p.id)} className="block truncate text-sm font-medium text-slate-900 hover:text-red-600">{p.nama_proyek}</Link>
-                                        <span className="block text-xs tabular-nums text-slate-500">Deviasi {p.deviasi}%</span>
+                                        <Link href={route('pemdes.proyek.show', p.id)} className="block truncate text-sm font-medium text-slate-900 transition-colors hover:text-red-700">{p.nama_proyek}</Link>
+                                        <span className="block text-[13px] tabular-nums text-slate-500">Deviasi {p.deviasi}%</span>
                                     </span>
                                     <StatusBadge status={p.risiko} />
                                 </li>

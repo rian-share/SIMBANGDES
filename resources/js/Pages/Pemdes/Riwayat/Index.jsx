@@ -14,7 +14,7 @@ export default function Index({ proyek = [], dipilih, riwayat }) {
         <AuthenticatedLayout title="Riwayat Proyek" hideTitle>
             <PageHeader title="Riwayat proyek" description="Catatan perubahan kronologis untuk setiap proyek." />
 
-            <BentoGrid>
+            <BentoGrid stagger>
                 <BentoCard span="highlight" title="Proyek" className="lg:sticky lg:top-20 lg:self-start">
                     <FormSelect aria-label="Pilih proyek" value={dipilih ?? ''} onChange={(e) => pilih(e.target.value)} className="lg:hidden">
                         {proyek.map((p) => <option key={p.id} value={p.id}>{p.nama_proyek}</option>)}

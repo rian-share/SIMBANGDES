@@ -58,7 +58,7 @@ export default function Show({ proyek, anggaran, transaksi = [], komponen = [], 
                 actions={<StatusBadge status={proyek.status_proyek} />}
             />
 
-            <BentoGrid>
+            <BentoGrid stagger>
                 <BentoCard span="hero" title="Ringkasan anggaran">
                     <div className="grid gap-5 sm:grid-cols-3">
                         <div><p className="text-[13px] text-slate-500">Pagu</p><p className="mt-1 text-xl font-semibold tracking-tight text-slate-900"><Money value={anggaran.pagu_anggaran} /></p></div>
@@ -73,7 +73,7 @@ export default function Show({ proyek, anggaran, transaksi = [], komponen = [], 
                     <form onSubmit={(e) => { e.preventDefault(); pagu.patch(route('pemdes.anggaran.update', proyek.id), { preserveScroll: true }); }} className="space-y-5">
                         <FormInput id="sumber_dana" label="Sumber dana" value={pagu.data.sumber_dana} onChange={(e) => pagu.setData('sumber_dana', e.target.value)} error={pagu.errors.sumber_dana} />
                         <FormInput id="pagu_anggaran" label="Pagu anggaran" prefix="Rp" type="number" step="0.01" inputMode="decimal" value={pagu.data.pagu_anggaran} onChange={(e) => pagu.setData('pagu_anggaran', e.target.value)} error={pagu.errors.pagu_anggaran} />
-                        <Button type="submit" disabled={pagu.processing}>Simpan pagu</Button>
+                        <Button type="submit" disabled={pagu.processing} loading={pagu.processing}>Simpan pagu</Button>
                     </form>
                 </BentoCard>
 
@@ -112,7 +112,7 @@ export default function Show({ proyek, anggaran, transaksi = [], komponen = [], 
                         <datalist id="saran-komponen">{['Material', 'Tenaga Kerja', 'Transportasi', 'Peralatan', 'Lain-lain'].map((n) => <option key={n} value={n} />)}</datalist>
                         <FormInput id="nominal_rencana" label="Nominal rencana" prefix="Rp" type="number" step="0.01" inputMode="decimal" value={formKomponen.data.nominal_rencana} onChange={(e) => formKomponen.setData('nominal_rencana', e.target.value)} error={formKomponen.errors.nominal_rencana} />
                         <div className="flex gap-2">
-                            <Button type="submit" disabled={formKomponen.processing}>{komponenDiubah ? 'Perbarui' : 'Tambah komponen'}</Button>
+                            <Button type="submit" disabled={formKomponen.processing} loading={formKomponen.processing}>{komponenDiubah ? 'Perbarui' : 'Tambah komponen'}</Button>
                             {komponenDiubah && <Button variant="secondary" onClick={() => { setKomponenDiubah(null); formKomponen.reset(); }}>Batal</Button>}
                         </div>
                     </form>

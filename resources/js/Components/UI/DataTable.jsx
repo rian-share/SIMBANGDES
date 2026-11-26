@@ -43,7 +43,7 @@ export default function DataTable({ columns = [], rows = [], rowKey = 'id', acti
 
     return (
         <BentoCard flush span={span} title={title} description={description} action={action} className={className}>
-            {toolbar && <div className={`px-6 pb-4 md:px-7 ${title ? '' : 'pt-6 md:pt-7'}`}>{toolbar}</div>}
+            {toolbar && <div className={`px-6 pb-4 panel:px-5 ${title ? '' : 'pt-6 panel:pt-5'}`}>{toolbar}</div>}
 
             {rows.length === 0 ? (
                 <div className="border-t border-slate-100"><EmptyState title={empty?.title ?? 'Belum ada data'} description={empty?.description} action={empty?.action} /></div>
@@ -51,21 +51,21 @@ export default function DataTable({ columns = [], rows = [], rowKey = 'id', acti
                 <>
                     <div className="hidden overflow-x-auto md:block">
                         <table className="w-full text-sm">
-                            <thead className="border-y border-slate-200/80 bg-slate-50/80">
+                            <thead className="border-y border-slate-200/80 bg-slate-50">
                                 <tr>
                                     {columns.map((c) => (
-                                        <th key={c.key} scope="col" className={`px-4 py-2.5 text-xs font-medium text-slate-500 first:pl-6 md:first:pl-7 ${c.align === 'right' ? 'text-right' : 'text-left'} ${c.hideBelow ? SEMBUNYI[c.hideBelow] : ''}`}>{c.header}</th>
+                                        <th key={c.key} scope="col" className={`px-4 py-3 text-xs font-semibold uppercase tracking-[0.06em] text-slate-500 first:pl-6 panel:first:pl-5 ${c.align === 'right' ? 'text-right' : 'text-left'} ${c.hideBelow ? SEMBUNYI[c.hideBelow] : ''}`}>{c.header}</th>
                                     ))}
-                                    {actions && <th scope="col" className="w-px px-4 py-2.5 pr-6 md:pr-7"><span className="sr-only">Aksi</span></th>}
+                                    {actions && <th scope="col" className="w-px px-4 py-3 pr-6 panel:pr-5"><span className="sr-only">Aksi</span></th>}
                                 </tr>
                             </thead>
                             <tbody>
                                 {rows.map((r) => (
                                     <tr key={r[rowKey]} className="border-b border-slate-100 transition-colors last:border-0 hover:bg-slate-50/60">
                                         {columns.map((c) => (
-                                            <td key={c.key} className={`px-4 py-3.5 first:pl-6 md:first:pl-7 ${c.primary ? 'font-medium text-slate-900' : 'text-slate-600'} ${c.align === 'right' ? 'text-right tabular-nums' : ''} ${c.hideBelow ? SEMBUNYI[c.hideBelow] : ''} ${c.className ?? ''}`}>{sel(r, c)}</td>
+                                            <td key={c.key} className={`px-4 py-3.5 first:pl-6 panel:first:pl-5 ${c.primary ? 'font-medium text-slate-900' : 'text-slate-600'} ${c.align === 'right' ? 'text-right tabular-nums' : ''} ${c.hideBelow ? SEMBUNYI[c.hideBelow] : ''} ${c.className ?? ''}`}>{sel(r, c)}</td>
                                         ))}
-                                        {actions && <td className="w-px whitespace-nowrap px-4 py-2 pr-5 md:pr-6"><Aksi aksi={actions(r)} /></td>}
+                                        {actions && <td className="w-px whitespace-nowrap px-4 py-2 pr-5 panel:pr-4"><Aksi aksi={actions(r)} /></td>}
                                     </tr>
                                 ))}
                             </tbody>
@@ -80,7 +80,7 @@ export default function DataTable({ columns = [], rows = [], rowKey = 'id', acti
                                     {lencana && <div className="shrink-0">{sel(r, lencana)}</div>}
                                 </div>
                                 {lainnya.length > 0 && (
-                                    <dl className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1.5 text-[13px]">
+                                    <dl className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1.5 text-sm">
                                         {lainnya.map((c) => (
                                             <div key={c.key} className="min-w-0">
                                                 <dt className="text-xs text-slate-500">{c.header}</dt>
@@ -96,7 +96,7 @@ export default function DataTable({ columns = [], rows = [], rowKey = 'id', acti
                 </>
             )}
 
-            {paginator && <Pagination paginator={paginator} className="border-t border-slate-100 px-6 py-4 md:px-7" />}
+            {paginator && <Pagination paginator={paginator} className="border-t border-slate-100 px-6 py-4 panel:px-5" />}
         </BentoCard>
     );
 }

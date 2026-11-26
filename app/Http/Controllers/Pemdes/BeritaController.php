@@ -18,6 +18,8 @@ class BeritaController extends Controller
 
     public function index(Request $request): Response
     {
+        $request->validate(['kategori' => ['nullable', 'string'], 'status' => ['nullable', 'string'], 'q' => ['nullable', 'string', 'max:100']]);
+
         $berita = BeritaPengumuman::with('penulis:id,nama_lengkap')
             ->when($request->query('kategori'), fn ($q, $v) => $q->where('kategori', $v))
             ->when($request->query('status'), fn ($q, $v) => $q->where('is_published', $v === 'terbit'))

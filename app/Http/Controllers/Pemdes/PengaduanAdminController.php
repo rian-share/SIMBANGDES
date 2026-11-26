@@ -14,6 +14,8 @@ class PengaduanAdminController extends Controller
 {
     public function index(Request $request): Response
     {
+        $request->validate(['status' => ['nullable', 'string']]);
+
         $pengaduan = PengaduanMasyarakat::with('proyek:id,nama_proyek')
             ->when($request->query('status'), fn ($q, $s) => $q->where('status_pengaduan', $s))
             ->latest()->paginate(10)->withQueryString();

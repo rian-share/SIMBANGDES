@@ -101,6 +101,17 @@ class AuthTest extends TestCase
         $this->post('/login', ['login' => 'x', 'password' => 'y'])->assertStatus(429);
     }
 
+    public function test_batas_percobaan_tiap_rute_publik_tidak_saling_berbagi(): void
+    {
+        for ($i = 0; $i < 5; $i++) {
+            $this->get('/pengaduan/cek?kode=ADU-0000-XXXX')->assertOk();
+        }
+
+        // Cek tiket (satu IP) tidak boleh menghabiskan jatah login maupun kirim pengaduan.
+        $this->post('/login', ['login' => 'x', 'password' => 'y'])->assertSessionHasErrors('login');
+        $this->post('/pengaduan', [])->assertSessionHasErrors('isi_pengaduan');
+    }
+
     public function test_tamu_diarahkan_ke_login_untuk_halaman_internal(): void
     {
         $this->get('/pemdes/dashboard')->assertRedirect(route('login'));

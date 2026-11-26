@@ -15,6 +15,8 @@ class VerifikasiLaporanController extends Controller
 {
     public function index(Request $request): Response
     {
+        $request->validate(['status' => ['nullable', 'string']]);
+
         $laporan = LaporanProgres::with('proyek:id,nama_proyek,progres_aktual,target_progres', 'pelaksana:id,nama_lengkap', 'foto')
             ->when($request->query('status'), fn ($q, $s) => $q->where('status_verifikasi', $s))
             ->orderByRaw("status_verifikasi = 'Menunggu' DESC")->latest()

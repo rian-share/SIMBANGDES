@@ -35,7 +35,7 @@ export default function Form({ proyek = null, pelaksana }) {
             <PageHeader back={{ href: route('pemdes.proyek.index'), label: 'Proyek' }} title={ubah ? 'Ubah proyek' : 'Tambah proyek'} description={ubah ? proyek.nama_proyek : 'Isi data proyek, pelaksana, dan anggaran awal.'} />
 
             <form onSubmit={submit}>
-                <BentoGrid>
+                <BentoGrid stagger>
                     <BentoCard span="hero" title="Data proyek">
                         <div className="grid gap-5 sm:grid-cols-2">
                             <FormInput id="nama_proyek" label="Nama proyek" required value={data.nama_proyek} onChange={set('nama_proyek')} error={errors.nama_proyek} className="sm:col-span-2" />
@@ -49,7 +49,7 @@ export default function Form({ proyek = null, pelaksana }) {
                         </div>
                         <div className="mt-6 flex justify-end gap-2 border-t border-slate-100 pt-5">
                             <Button variant="secondary" href={route('pemdes.proyek.index')}>Batal</Button>
-                            <Button type="submit" disabled={processing}>Simpan proyek</Button>
+                            <Button type="submit" disabled={processing} loading={processing}>Simpan proyek</Button>
                         </div>
                     </BentoCard>
 

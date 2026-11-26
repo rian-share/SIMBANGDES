@@ -35,7 +35,7 @@ export default function Form({ proyek, laporan = null }) {
             />
 
             <form onSubmit={submit}>
-                <BentoGrid>
+                <BentoGrid stagger>
                     {revisi && laporan.catatan_revisi && (
                         <div className="md:col-span-6 lg:col-span-12">
                             <Callout tone="critical" title="Catatan penolakan Pemdes">{laporan.catatan_revisi}</Callout>
@@ -75,7 +75,7 @@ export default function Form({ proyek, laporan = null }) {
 
                     <div className="flex justify-end gap-2 md:col-span-6 lg:col-span-12">
                         <Button variant="secondary" href={route('pelaksana.proyek.show', proyek.id)}>Batal</Button>
-                        <Button type="submit" disabled={processing}>{revisi ? 'Kirim ulang' : 'Kirim laporan'}</Button>
+                        <Button type="submit" disabled={processing} loading={processing}>{revisi ? 'Kirim ulang' : 'Kirim laporan'}</Button>
                     </div>
                 </BentoGrid>
             </form>

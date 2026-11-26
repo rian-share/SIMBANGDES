@@ -1,9 +1,14 @@
+import { AnimatePresence, m } from 'framer-motion';
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import Button from '@/Components/UI/Button';
+import { DUR, EASE } from './motion';
 
 const UKURAN = { sm: 'sm:max-w-md', md: 'sm:max-w-xl', lg: 'sm:max-w-3xl' };
 
-/** Dialog native <dialog>: fokus terkunci, Esc menutup, latar inert. Di mobile menempel ke bawah (bottom sheet). */
+/**
+ * Dialog native <dialog>: fokus terkunci, Esc menutup, latar inert. Di mobile menempel ke bawah (bottom sheet).
+ * Panel masuk dengan opacity + scale (§6.3); dialog baru ditutup setelah animasi keluar selesai.
+ */
 export default function Modal({ open, onClose, title, description, size = 'sm', footer, children }) {
     const ref = useRef(null);
 
@@ -11,7 +16,6 @@ export default function Modal({ open, onClose, title, description, size = 'sm', 
         const dialog = ref.current;
         if (!dialog) return undefined;
         if (open && !dialog.open) dialog.showModal();
-        if (!open && dialog.open) dialog.close();
         document.body.style.overflow = open ? 'hidden' : '';
         return () => { document.body.style.overflow = ''; };
     }, [open]);
@@ -21,16 +25,24 @@ export default function Modal({ open, onClose, title, description, size = 'sm', 
             ref={ref}
             onCancel={(e) => { e.preventDefault(); onClose(); }}
             onClick={(e) => e.target === ref.current && onClose()}
-            className={`m-auto w-[calc(100vw-2rem)] ${UKURAN[size]} rounded-2xl border border-slate-200/80 bg-white p-0 text-slate-600 shadow-pop backdrop:bg-slate-900/40 backdrop:backdrop-blur-[2px] max-sm:mb-0 max-sm:mt-auto max-sm:w-full max-sm:max-w-none max-sm:rounded-b-none`}
+            className={`m-auto w-[calc(100vw-2rem)] ${UKURAN[size]} overflow-visible border-0 bg-transparent p-0 text-slate-600 backdrop:bg-slate-900/40 backdrop:backdrop-blur-[2px] max-sm:mb-0 max-sm:mt-auto max-sm:w-full max-sm:max-w-none`}
         >
-            {open && (
-                <div className="max-h-[85vh] overflow-y-auto p-6">
-                    {title && <h2 className="font-display text-base font-semibold tracking-tight text-slate-900">{title}</h2>}
-                    {description && <p className="mt-1.5 text-sm text-slate-500">{description}</p>}
-                    {children && <div className="mt-4">{children}</div>}
-                    {footer && <div className="mt-6 flex justify-end gap-2">{footer}</div>}
-                </div>
-            )}
+            <AnimatePresence onExitComplete={() => ref.current?.open && ref.current.close()}>
+                {open && (
+                    <m.div
+                        key="panel"
+                        initial={{ opacity: 0, scale: 0.96, y: 8 }}
+                        animate={{ opacity: 1, scale: 1, y: 0, transition: { duration: DUR.slow, ease: EASE.out } }}
+                        exit={{ opacity: 0, scale: 0.98, y: 4, transition: { duration: DUR.base, ease: EASE.in } }}
+                        className="max-h-[85vh] overflow-y-auto rounded-2xl border border-slate-200/80 bg-white p-6 shadow-pop max-sm:rounded-b-none"
+                    >
+                        {title && <h2 className="font-display text-lg font-semibold tracking-tight text-slate-900">{title}</h2>}
+                        {description && <p className="mt-1.5 text-sm leading-6 text-slate-600">{description}</p>}
+                        {children && <div className="mt-4">{children}</div>}
+                        {footer && <div className="mt-6 flex justify-end gap-2">{footer}</div>}
+                    </m.div>
+                )}
+            </AnimatePresence>
         </dialog>
     );
 }

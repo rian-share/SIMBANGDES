@@ -20,7 +20,7 @@ export default function Peta({ proyek = [] }) {
         <PublicLayout title="Peta Pembangunan">
             <PageHeader eyebrow="Sebaran proyek" title="Peta pembangunan" description={`${proyek.length} proyek memiliki koordinat`} />
 
-            <BentoGrid>
+            <BentoGrid stagger>
                 <BentoCard span="full" flush>
                     <div className="relative isolate h-[520px] md:h-[560px] lg:h-[620px]">
                         <PetaProyek proyek={proyek} fokus={fokus} className="!h-full !min-h-0" />

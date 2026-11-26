@@ -1,12 +1,12 @@
 # Graph Report - PplProject  (2026-11-21)
 
 ## Corpus Check
-- 234 files · ~95,784 words
+- 234 files · ~96,017 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 21 file(s) not represented in the graph (top: (none) 17, .example 1, .xml 1)
 
 ## Summary
-- 1650 nodes · 3134 edges · 130 communities (99 shown, 31 thin omitted)
+- 1651 nodes · 3135 edges · 135 communities (96 shown, 39 thin omitted)
 - Extraction: 90% EXTRACTED · 10% INFERRED · 0% AMBIGUOUS · INFERRED: 305 edges (avg confidence: 0.92)
 - Token cost: 170,941 input · 0 output
 
@@ -14,7 +14,7 @@
 - PRD.md - Product Requirements Document
 - composer.json
 - Table proyek
-- Architecture best practices
+- TransaksiPengeluaran
 - dependencies
 - Project Guidelines & UI Rules
 - Illuminate\Database\Schema\Blueprint
@@ -43,11 +43,11 @@
 - Advanced query best practices
 - Events and notifications best practices
 - Queue and job best practices
-- Log Sesi 1 — Fase 1 (2026-11-21)
+- Illuminate\Database\Eloquent\Factories\Factory
 - Brand Color Palette (Red, White, Slate) & Semantic Status Colors
 - Caching best practices
 - Migration best practices
-- Inertia\Response
+- AppServiceProvider.php
 - require
 - require-dev
 - @inertiajs/react
@@ -57,7 +57,7 @@
 - Error handling best practices
 - Task scheduling best practices
 - Endpoint tests
-- KalkulasiAnggaranService.php
+- AnggaranController.php
 - Collection best practices
 - HTTP client best practices
 - Mail best practices
@@ -77,13 +77,13 @@
 - devDependencies
 - index.js
 - Database performance best practices
-- App\Http\Controllers\Controller
+- Inertia\Response
 - dependencies
-- RabKomponen
+- KalkulasiAnggaranService
 - 2. Standar Desain Bento Box Grid Modern (Merah – Putih – Slate)
 - DESIGN-SYSTEM — Perombakan Total Antarmuka SIMBANGDES
 - Illuminate\Http\RedirectResponse
-- App\Models\User
+- App\Http\Controllers\Admin\UserManagementController
 - Illuminate\Foundation\Http\FormRequest
 - PemdesTest
 - 1.3 Eloquent Model (8 berkas di `app/Models/`)
@@ -95,11 +95,12 @@
 - KeamananTest
 - App\Http\Controllers\Admin\AuditTrailController
 - 3. Komponen UI (`resources/js/Components/UI/`)
-- BeritaPengumuman
+- Log Sesi 1 — Fase 1 (2026-11-21)
 - Modal.jsx
-- App\Models\PengaduanMasyarakat
+- CheckActiveUser.php
 - Fase 3 — Modul Pemdes
 - PelaksanaAdminTest
+- App\Http\Controllers\Publik\ProyekPublikController
 - PublikExtraTest
 - Illuminate\Http\Request
 - PublikTest.php
@@ -108,13 +109,12 @@
 - PelaksanaAdminTest.php
 - PublicLayout.jsx
 - Anggaran.php
-- Testing best practices
 - DataTable.jsx
 - PemdesExtraTest
-- Anggaran
+- KeuanganController.php
 - PemdesExtraTest.php
 - UI/StatusBadge.jsx
-- BeritaPublikController
+- App\Http\Controllers\Publik\StatistikController
 - format.js
 - .setUp
 - Callout.jsx
@@ -127,6 +127,11 @@
 - app.jsx
 - SinkronStatusProyek.php
 - Cek.jsx
+- KalkulasiAnggaranTest
+- LaporanProgres
+- 3. Navigasi Sidebar (`AuthenticatedLayout.jsx`)
+- ChartCard.jsx
+- RencanaRealisasi.jsx
 
 ## God Nodes (most connected - your core abstractions)
 1. `@inertiajs/react` - 43 edges
@@ -141,16 +146,16 @@
 10. `1.3 Eloquent Model (8 berkas di `app/Models/`)` - 22 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `3.6 `DataTable`` --references--> `useConfirm()`  [INFERRED]
-  DESIGN-SYSTEM.md → resources/js/Components/UI/Modal.jsx
-- `Log Sesi 6 — Audit Penutup QA, Security & Performance (2026-11-21)` --references--> `StorePengaduanRequest`  [INFERRED]
-  PROGRESS.md → app/Http/Requests/StorePengaduanRequest.php
+- `Fase 2 — Autentikasi, RBAC, Audit Trail & Layout Bento` --references--> `Login()`  [INFERRED]
+  PROGRESS.md → resources/js/Pages/Auth/Login.jsx
 - `Test class and methods` --references--> `TestCase`  [INFERRED]
   .claude/skills/testing-best-practices/rules/naming.md → tests/TestCase.php
 - `Names and structure` --references--> `TestCase`  [INFERRED]
   .claude/skills/testing-best-practices/rules/review.md → tests/TestCase.php
-- `2.4 Form Request` --references--> `TransaksiRequest`  [INFERRED]
-  FEATURE-PEMDES-EXTRA.md → app/Http/Requests/Pemdes/TransaksiRequest.php
+- `2.2 `BeritaPublikController` (`/berita`, `/berita/{slug}`)` --references--> `BeritaPublikController`  [INFERRED]
+  FEATURE-PUBLIK-EXTRA.md → app/Http/Controllers/Publik/BeritaPublikController.php
+- `2.2 Rute baru (`routes/web.php`, grup `role:pemdes`)` --references--> `AuthTest`  [INFERRED]
+  FEATURE-PEMDES-EXTRA.md → tests/Feature/AuthTest.php
 
 ## Import Cycles
 - None detected.
@@ -162,7 +167,7 @@
 - **Public Complaint Ticketing Flow** — docs_business_rules_kode_tiket_generator, docs_business_rules_status_pengaduan_flow, docs_business_rules_cek_status_tiket, docs_database_pengaduan_masyarakat, docs_architecture_tiketpengaduanservice, docs_architecture_public_form_protection [INFERRED 0.85]
 - **Progress Report Submission & Verification Flow** — docs_business_rules_status_verifikasi_flow, docs_business_rules_kewajiban_foto, docs_business_rules_dampak_persetujuan, docs_business_rules_dampak_penolakan, docs_database_laporan_progres, docs_database_dokumentasi_foto, docs_prd_fr_06, docs_prd_fr_04 [INFERRED 0.85]
 
-## Communities (130 total, 31 thin omitted)
+## Communities (135 total, 39 thin omitted)
 
 ### Community 0 - "PRD.md - Product Requirements Document"
 Cohesion: 0.11
@@ -176,9 +181,9 @@ Nodes (8): description, keywords, license, minimum-stability, name, prefer-stabl
 Cohesion: 0.22
 Nodes (14): Rejection Effects (catatan_revisi min 10 chars), Approval Effects (update progres_aktual, verified_by, auto-Selesai), Public Gallery Filter (only Disetujui reports), Pelaksana Project Data Isolation (pelaksana_id == auth()->id()), Mandatory Photo Documentation (Sebelum/Saat/Sesudah), status_proyek State Machine (Perencanaan, Berjalan, Terlambat, Selesai), status_verifikasi State Machine (Menunggu, Disetujui, Ditolak), Progress Value Validation (0-100, monotonic) (+6 more)
 
-### Community 3 - "Architecture best practices"
-Cohesion: 0.17
-Nodes (11): Architecture best practices, Depend on contracts at boundaries, Extract focused business operations, Follow framework conventions, Inject required dependencies, Specify a deterministic sort order, Use atomic locks for race conditions, Use `Concurrency::run()` for parallel execution (+3 more)
+### Community 3 - "TransaksiPengeluaran"
+Cohesion: 0.14
+Nodes (8): AnggaranController, TransaksiRequest, TransaksiPengeluaran, 2.1 `KalkulasiAnggaranService` — tetap *single source of truth*, 2.2 Rute baru (`routes/web.php`, grup `role:pemdes`), 2.4 Form Request, 2. Arsitektur Backend, Log Sesi 9 — Fitur Pemdes Ekstra (2026-11-22)
 
 ### Community 4 - "dependencies"
 Cohesion: 0.12
@@ -201,8 +206,8 @@ Cohesion: 0.20
 Nodes (10): Public Complaint Form Protection (CAPTCHA + throttle:3,1), TiketPengaduanService, BUSINESS-RULES.md - Domain Business Rules & Core Logic, Public Budget Transparency Aggregation, Ticket Status Lookup & Response Publication, Public Project Filter (is_public == 1, else 404), Ticket Code Generator (ADU-YYYY-XXXX), FR-07 Public Transparency Portal & Complaint Channel (+2 more)
 
 ### Community 9 - "Illuminate\Http\Request"
-Cohesion: 0.10
-Nodes (7): CheckActiveUser, CheckRole, HandleInertiaRequests, {closure#1}(), {closure#2}(), {closure#3}(), {closure#4}()
+Cohesion: 0.12
+Nodes (5): HandleInertiaRequests, {closure#1}(), {closure#2}(), {closure#3}(), {closure#4}()
 
 ### Community 10 - "Composer Scripts"
 Cohesion: 0.22
@@ -217,16 +222,12 @@ Cohesion: 0.40
 Nodes (6): Laravel Boost Bootstrap Guidelines, Laravel Boost Install (boost:install), PHP & Composer Prerequisites (php.new installer), Laravel Boost Bootstrap Guidelines (CLAUDE.md copy), Agentic Development with Laravel Boost, Laravel Framework Default README
 
 ### Community 13 - "PROGRESS — SIMBANGDES"
-Cohesion: 0.20
-Nodes (9): 0. Keputusan yang Sudah Dikunci (Sesi 0), 1. Temuan Validasi Silang (DATABASE × BUSINESS-RULES × ARCHITECTURE), K-1 — 4 Kolom Tambahan (Perbaikan Teknis #5 di `DATABASE.md`), K-2 — Ikuti Stack yang Sudah Terpasang, K-3 — Tabel ke-9 `berita_pengumuman` (Sesi 8, permintaan pemilik proyek), K-4 — Fitur Pemdes Ekstra (Sesi 9, permintaan pemilik proyek), Log Sesi 3 — Fase 3 (Modul Pemdes), PROGRESS — SIMBANGDES (+1 more)
+Cohesion: 0.17
+Nodes (11): 0. Keputusan yang Sudah Dikunci (Sesi 0), 1. Temuan Validasi Silang (DATABASE × BUSINESS-RULES × ARCHITECTURE), 3. Daftar File Utama yang Dibuat/Diubah, K-1 — 4 Kolom Tambahan (Perbaikan Teknis #5 di `DATABASE.md`), K-2 — Ikuti Stack yang Sudah Terpasang, K-3 — Tabel ke-9 `berita_pengumuman` (Sesi 8, permintaan pemilik proyek), K-4 — Fitur Pemdes Ekstra (Sesi 9, permintaan pemilik proyek), Log Sesi 2 — Fase 2 (2026-11-21) (+3 more)
 
 ### Community 14 - "TestCase"
 Cohesion: 0.33
 Nodes (5): File layout, Grouping, Naming and structure, Naming tests, Test class and methods
-
-### Community 19 - "AuthTest"
-Cohesion: 0.16
-Nodes (4): 2.2 Rute baru (`routes/web.php`, grup `role:pemdes`), 2.4 Form Request, 2. Arsitektur Backend, AuthTest
 
 ### Community 20 - "PublikTest"
 Cohesion: 0.08
@@ -284,9 +285,9 @@ Nodes (9): Cache event discovery during production deployment, Dispatch queued n
 Cohesion: 0.20
 Nodes (9): Back off transient failures, Batch jobs for group coordination, Configure time-based retry limits deliberately, Handle terminal failure when needed, Keep reservation time longer than execution time, Queue and job best practices, Rate limit external calls, Use Horizon for Redis queue operations (+1 more)
 
-### Community 40 - "Log Sesi 1 — Fase 1 (2026-11-21)"
-Cohesion: 0.10
-Nodes (8): BeritaPengumumanFactory, RabKomponenFactory, UserFactory, 5. Pengujian (`php artisan make:test --phpunit PemdesExtraTest`), 1.2 Model `app/Models/BeritaPengumuman.php`, 3. Daftar File Utama yang Dibuat/Diubah, Log Sesi 1 — Fase 1 (2026-11-21), Log Sesi 2 — Fase 2 (2026-11-21)
+### Community 40 - "Illuminate\Database\Eloquent\Factories\Factory"
+Cohesion: 0.22
+Nodes (4): BeritaPengumumanFactory, RabKomponenFactory, 5. Pengujian (`php artisan make:test --phpunit PemdesExtraTest`), 1.2 Model `app/Models/BeritaPengumuman.php`
 
 ### Community 41 - "Brand Color Palette (Red, White, Slate) & Semantic Status Colors"
 Cohesion: 0.33
@@ -300,9 +301,9 @@ Nodes (8): Caching best practices, Configure failover cache stores in production
 Cohesion: 0.20
 Nodes (9): Define foreign-key constraints deliberately, Design indexes for real queries, Generate migrations with Artisan, Keep migrations focused, Make rollbacks honest, Migration best practices, Mirror defaults only when unsaved models need them, Stage changes that affect existing rows (+1 more)
 
-### Community 44 - "Inertia\Response"
-Cohesion: 0.12
-Nodes (9): ProyekController, BerandaController, PengaduanPublikController, PetaController, ProyekPublikController, TransparansiController, 2. Checklist Tahapan Pengembangan, Fase 5 — Portal Publik & QA (+1 more)
+### Community 44 - "AppServiceProvider.php"
+Cohesion: 0.22
+Nodes (6): AppServiceProvider, 1.1 Migration `2026_11_22_000001_create_rab_komponen_table.php`, 1.2 Migration `2026_11_22_000002_add_rab_komponen_id_to_transaksi_pengeluaran_table.php`, 1.3 Migration `2026_11_22_000003_add_proyek_id_to_log_aktivitas_table.php`, 1.4 Model, 1. Penyesuaian Database (Backward-Compatible)
 
 ### Community 45 - "require"
 Cohesion: 0.22
@@ -313,8 +314,8 @@ Cohesion: 0.22
 Nodes (9): require-dev, fakerphp/faker, laravel/boost, laravel/pail, laravel/pao, laravel/pint, mockery/mockery, nunomaduro/collision (+1 more)
 
 ### Community 47 - "@inertiajs/react"
-Cohesion: 0.08
-Nodes (8): @inertiajs/react, NAMA_ROLE, TAHAP, persen(), RencanaRealisasi(), Index(), ModalTolak(), STATUS
+Cohesion: 0.07
+Nodes (8): @inertiajs/react, JENIS, NAMA_ROLE, TAHAP, Index(), ModalTolak(), TAHAP, STATUS
 
 ### Community 48 - "Blade and view best practices"
 Cohesion: 0.25
@@ -339,10 +340,6 @@ Nodes (7): Bound work inside the task, Group shared configuration, Prevent unwan
 ### Community 53 - "Endpoint tests"
 Cohesion: 0.25
 Nodes (7): Endpoint coverage, Endpoint tests, How to write the test, Tenant isolation, Test authorization at the policy level, Testing validation, Which layer owns which case
-
-### Community 54 - "KalkulasiAnggaranService.php"
-Cohesion: 0.14
-Nodes (9): {closure#5}(), {closure#1}(), {closure#2}(), {closure#6}(), 1.0 Sinkronisasi Dokumen (wajib pertama), 1.1 Instalasi Package (urutan eksekusi), 1.2 Migration (8 tabel, urutan wajib sesuai FK), 1.4 Service Inti Keuangan (dibutuhkan seeder) (+1 more)
 
 ### Community 55 - "Collection best practices"
 Cohesion: 0.29
@@ -369,8 +366,8 @@ Cohesion: 0.29
 Nodes (6): Arrange, act, assert, Assert a known value, Assert the complete result, Assertions, How to find the correct assertion, Named response assertions
 
 ### Community 61 - "testing-best-practices/SKILL.md"
-Cohesion: 0.29
-Nodes (3): Built-in Laravel assertion methods, How to find test framework features, Security tests
+Cohesion: 0.17
+Nodes (8): Built-in Laravel assertion methods, How to find test framework features, Security tests, Consistency first, How to apply, Rule index, Testing best practices, What to test
 
 ### Community 62 - "Fakes, mocks, and determinism"
 Cohesion: 0.33
@@ -389,8 +386,8 @@ Cohesion: 0.33
 Nodes (5): Assertions, Coverage, Names and structure, Reviewing tests, Test value
 
 ### Community 66 - "DatabaseSeeder"
-Cohesion: 0.17
-Nodes (7): TiketPengaduanService, BeritaSeeder, DatabaseSeeder, 1.7 `DatabaseSeeder` — data simulasi, 1.6 Seeder (`DatabaseSeeder`), 1.5 `DatabaseSeeder`, Log Sesi 8 — Fitur Publik Ekstra (2026-11-21)
+Cohesion: 0.07
+Nodes (23): TiketPengaduanService, Architecture best practices, Depend on contracts at boundaries, Extract focused business operations, Follow framework conventions, Inject required dependencies, Specify a deterministic sort order, Use atomic locks for race conditions (+15 more)
 
 ### Community 67 - "psr-4"
 Cohesion: 0.40
@@ -409,24 +406,24 @@ Cohesion: 0.11
 Nodes (22): @vitejs/plugin-react@^6.3.0, devDependencies, concurrently@^10.0.3, laravel-vite-plugin@^3.1, tailwindcss@^4.0.0, @tailwindcss/vite@^4.0.0, vite@^8.0.0, optionalDependencies (+14 more)
 
 ### Community 74 - "index.js"
-Cohesion: 0.16
-Nodes (12): BentoGrid(), SPAN, VARIAN, ChartCard(), ChartFrame(), aria(), controlClass(), FormCheckbox() (+4 more)
+Cohesion: 0.18
+Nodes (10): BentoGrid(), SPAN, VARIAN, aria(), controlClass(), FormCheckbox(), FormInput(), FormSelect() (+2 more)
 
 ### Community 75 - "Database performance best practices"
-Cohesion: 0.13
-Nodes (10): AppServiceProvider, Add indexes for measured query patterns, Count relationships without loading them, Database performance best practices, Eager load relationships before iterating, Keep queries out of Blade templates, Prevent lazy loading in development, Process large data sets incrementally (+2 more)
+Cohesion: 0.18
+Nodes (9): Add indexes for measured query patterns, Count relationships without loading them, Database performance best practices, Eager load relationships before iterating, Keep queries out of Blade templates, Prevent lazy loading in development, Process large data sets incrementally, Select only the columns you need (+1 more)
 
-### Community 76 - "App\Http\Controllers\Controller"
-Cohesion: 0.08
-Nodes (5): DashboardPelaksanaController, LaporanPdfController, MonitoringController, RiwayatProyekController, StatistikController
+### Community 76 - "Inertia\Response"
+Cohesion: 0.07
+Nodes (12): DashboardPelaksanaController, ProyekTugasController, DashboardPemdesController, MonitoringController, PengaduanAdminController, RiwayatProyekController, BerandaController, BeritaPublikController (+4 more)
 
 ### Community 77 - "dependencies"
 Cohesion: 0.13
 Nodes (16): dependencies, chart.js@^4.6.1, @inertiajs/react@^2.3.29, leaflet@^1.9.4, lucide-react@^1.77.0, react@^19.3.1, react-leaflet@^5.0.0, chart.js (+8 more)
 
-### Community 78 - "RabKomponen"
-Cohesion: 0.19
-Nodes (4): RabKomponenController, RabKomponenRequest, RabKomponen, Log Sesi 9 — Fitur Pemdes Ekstra (2026-11-22)
+### Community 78 - "KalkulasiAnggaranService"
+Cohesion: 0.11
+Nodes (9): {closure#5}(), RabKomponenController, RabKomponenRequest, Anggaran, RabKomponen, {closure#1}(), {closure#2}(), {closure#6}() (+1 more)
 
 ### Community 79 - "2. Standar Desain Bento Box Grid Modern (Merah – Putih – Slate)"
 Cohesion: 0.12
@@ -437,36 +434,24 @@ Cohesion: 0.10
 Nodes (19): 1.1 Proporsi warna 90–8–2, 1.2 Tipografi, 1.3 Ikonografi, 1.4 Kedalaman, sudut, spasi, 1.5 `resources/css/app.css` (target lengkap), 1. Fondasi Visual, 2.1 Grid, 2.2 Breakpoint & pengecekan wajib (+11 more)
 
 ### Community 81 - "Illuminate\Http\RedirectResponse"
-Cohesion: 0.11
-Nodes (6): BackupController, LoginController, LogoutController, AnggaranController, {closure#1}(), TransaksiRequest
+Cohesion: 0.14
+Nodes (5): BackupController, UserManagementController, LoginController, LogoutController, Fase 4 — Modul Pelaksana & Admin
 
-### Community 82 - "App\Models\User"
-Cohesion: 0.19
-Nodes (4): UserManagementController, StoreUserRequest, UpdateUserRequest, Fase 4 — Modul Pelaksana & Admin
+### Community 82 - "App\Http\Controllers\Admin\UserManagementController"
+Cohesion: 0.15
+Nodes (4): Controller, ProfileController, StoreUserRequest, UpdateUserRequest
 
 ### Community 83 - "Illuminate\Foundation\Http\FormRequest"
 Cohesion: 0.14
-Nodes (4): Controller, ProfileController, TanggapiPengaduanRequest, UpdateAnggaranRequest
-
-### Community 85 - "1.3 Eloquent Model (8 berkas di `app/Models/`)"
-Cohesion: 0.12
-Nodes (8): LaporanProgres, Proyek, User, 2.3 Controller & eager loading (`preventLazyLoading` aktif), 1.3 Eloquent Model (8 berkas di `app/Models/`), Fase 2 — Autentikasi, RBAC, Audit Trail & Layout Bento, FITUR, Login()
+Nodes (5): TanggapiPengaduanRequest, TolakLaporanRequest, UpdateAnggaranRequest, StorePengaduanRequest, Log Sesi 6 — Audit Penutup QA, Security & Performance (2026-11-21)
 
 ### Community 86 - "Illuminate\Database\Eloquent\Model"
-Cohesion: 0.10
-Nodes (16): {closure#1}(), LogAktivitas, AuditTrailObserver, 0. Keputusan yang Perlu Dikunci (K-4), 1.1 Migration `2026_11_22_000001_create_rab_komponen_table.php`, 1.2 Migration `2026_11_22_000002_add_rab_komponen_id_to_transaksi_pengeluaran_table.php`, 1.3 Migration `2026_11_22_000003_add_proyek_id_to_log_aktivitas_table.php`, 1.5 Observer `AuditTrailObserver` — `proyek_id` + label informatif (+8 more)
-
-### Community 87 - "TransaksiPengeluaran"
-Cohesion: 0.17
-Nodes (3): DokumentasiFoto, PengaduanMasyarakat, TransaksiPengeluaran
-
-### Community 88 - "BeritaPengumuman"
-Cohesion: 0.10
-Nodes (3): BeritaController, BeritaRequest, StorePengaduanRequest
+Cohesion: 0.16
+Nodes (9): {closure#1}(), LogAktivitas, AuditTrailObserver, 0. Keputusan yang Perlu Dikunci (K-4), 1.5 Observer `AuditTrailObserver` — `proyek_id` + label informatif, 1.6 Uraian timeline yang mudah dibaca (tanpa kolom baru), 6. Urutan Kerja, Daftar file (+1 more)
 
 ### Community 89 - "lucide-react"
 Cohesion: 0.06
-Nodes (10): lucide-react, react, GAYA, FileDropzone(), formatUkuran(), JENIS, TAHAP, TAHAP (+2 more)
+Nodes (12): 6. Daftar File, lucide-react, react, GAYA, Lightbox(), FileDropzone(), formatUkuran(), FITUR (+4 more)
 
 ### Community 90 - "Convention and style best practices"
 Cohesion: 0.29
@@ -476,21 +461,25 @@ Nodes (6): Convention and style best practices, Follow project naming convention
 Cohesion: 0.12
 Nodes (16): 3.10 `EmptyState`, 3.11 `ProgressBar` (dirombak), 3.13 Format angka (`Components/UI/format.js`, menggantikan isi `MoneyFormat.jsx`), 3.14 `Callout`, 3.15 `Toast` (rombak `FlashToast`), 3.16 `ChartFrame`, 3.1 `Button`, 3.2 `PageHeader` (+8 more)
 
-### Community 94 - "BeritaPengumuman"
-Cohesion: 0.20
-Nodes (3): BeritaPengumuman, 6. Daftar File, Lightbox()
+### Community 94 - "Log Sesi 1 — Fase 1 (2026-11-21)"
+Cohesion: 0.31
+Nodes (3): PengaduanMasyarakat, UserFactory, Log Sesi 1 — Fase 1 (2026-11-21)
 
 ### Community 96 - "Modal.jsx"
 Cohesion: 0.27
 Nodes (12): 0. Diagnosis — Mengapa UI Terasa Kaku dan "AI Slop", 3.12 `Modal` & `useConfirm`, 7.1 Gelombang 1 — Fondasi, 7.2 Gelombang 2 — Portal Publik (`Pages/Public/`), 7.3 Gelombang 3 — Login, Profil, Panel Internal, 7. Peta Eksekusi 3 Gelombang, Log Sesi 13 — Perombakan UI Gelombang 3 (2026-11-22), ConfirmProvider() (+4 more)
 
 ### Community 98 - "Fase 3 — Modul Pemdes"
-Cohesion: 0.18
-Nodes (5): VerifikasiLaporanController, StoreProyekRequest, TolakLaporanRequest, UpdateProyekRequest, Fase 3 — Modul Pemdes
+Cohesion: 0.27
+Nodes (4): LaporanPdfController, StoreProyekRequest, UpdateProyekRequest, Fase 3 — Modul Pemdes
+
+### Community 100 - "App\Http\Controllers\Publik\ProyekPublikController"
+Cohesion: 0.14
+Nodes (3): ProyekPublikController, 2. Checklist Tahapan Pengembangan, Fase 5 — Portal Publik & QA
 
 ### Community 102 - "Illuminate\Http\Request"
-Cohesion: 0.18
-Nodes (5): {closure#1}(), {closure#3}(), LaporanProgresController, ProyekTugasController, ImageCompressionService
+Cohesion: 0.15
+Nodes (5): {closure#1}(), {closure#3}(), LaporanProgresController, VerifikasiLaporanController, ImageCompressionService
 
 ### Community 103 - "PublikTest.php"
 Cohesion: 0.15
@@ -512,29 +501,29 @@ Nodes (6): {closure#1}(), {closure#2}(), {closure#3}(), {closure#4}(), {closure#
 Cohesion: 0.52
 Nodes (6): aktifItem(), LinkSeluler(), MENU, PublicLayout(), semuaTautan, tujuan()
 
-### Community 110 - "Testing best practices"
-Cohesion: 0.40
-Nodes (5): Consistency first, How to apply, Rule index, Testing best practices, What to test
-
 ### Community 111 - "DataTable.jsx"
 Cohesion: 0.67
 Nodes (3): Aksi(), DataTable(), SEMBUNYI
 
-### Community 113 - "Anggaran"
-Cohesion: 0.11
-Nodes (7): {closure#1}(), {closure#6}(), KeuanganController, Anggaran, KalkulasiAnggaranService, 2.1 `KalkulasiAnggaranService` — tetap *single source of truth*, KalkulasiAnggaranTest
+### Community 112 - "PemdesExtraTest"
+Cohesion: 0.18
+Nodes (3): {closure#1}(), Proyek, PemdesExtraTest
+
+### Community 113 - "KeuanganController.php"
+Cohesion: 0.18
+Nodes (3): {closure#1}(), {closure#6}(), KeuanganController
 
 ### Community 114 - "PemdesExtraTest.php"
 Cohesion: 0.14
 Nodes (7): {closure#1}(), {closure#11}(), {closure#5}(), {closure#6}(), {closure#7}(), {closure#8}(), {closure#9}()
 
-### Community 117 - "BeritaPublikController"
-Cohesion: 0.22
-Nodes (6): BeritaPublikController, GaleriController, 2.1 `StatistikController` (`/statistik`), 2.2 `BeritaPublikController` (`/berita`, `/berita/{slug}`), 2.3 `GaleriController` (`/galeri`), 2. Query & Logika Halaman Publik
+### Community 117 - "App\Http\Controllers\Publik\StatistikController"
+Cohesion: 0.15
+Nodes (6): GaleriController, StatistikController, 2.1 `StatistikController` (`/statistik`), 2.2 `BeritaPublikController` (`/berita`, `/berita/{slug}`), 2.3 `GaleriController` (`/galeri`), 2. Query & Logika Halaman Publik
 
 ### Community 118 - "format.js"
 Cohesion: 0.15
-Nodes (9): Log Sesi 12 — Perombakan UI Gelombang 2 (2026-11-22), Log Sesi 4 — Fase 4 (Pelaksana & Admin), Log Sesi 6 — Audit Penutup QA, Security & Performance (2026-11-21), Log Sesi 7 — UI Polish Tahap A, B, C (2026-11-21), angka1, formatRupiah(), formatTanggal(), relatif (+1 more)
+Nodes (9): Log Sesi 12 — Perombakan UI Gelombang 2 (2026-11-22), Log Sesi 14 — Diagnostic Sweep Pasca-Perombakan UI (2026-11-22), Log Sesi 4 — Fase 4 (Pelaksana & Admin), Log Sesi 7 — UI Polish Tahap A, B, C (2026-11-21), angka1, formatRupiah(), formatTanggal(), relatif (+1 more)
 
 ### Community 119 - ".setUp"
 Cohesion: 0.22
@@ -560,6 +549,10 @@ Nodes (3): react-dom@^19.3.1, react-dom, pages
 Cohesion: 0.67
 Nodes (3): Cek(), KETERANGAN, Tahapan()
 
+### Community 132 - "3. Navigasi Sidebar (`AuthenticatedLayout.jsx`)"
+Cohesion: 0.67
+Nodes (3): 3.1 Struktur `MENU.pemdes` baru, 3.2 Render item ber-`children` (hanya cabang baru di `menu.map`, item datar tidak berubah), 3. Navigasi Sidebar (`AuthenticatedLayout.jsx`)
+
 ## Ambiguous Edges - Review These
 - `Approval Effects (update progres_aktual, verified_by, auto-Selesai)` → `Table laporan_progres`  [AMBIGUOUS]
   docs/BUSINESS-RULES.md · relation: shares_data_with
@@ -572,22 +565,22 @@ Nodes (3): Cek(), KETERANGAN, Tahapan()
 
 ## Knowledge Gaps
 - **24 isolated node(s):** `php`, `CheckRole Middleware`, `Entity Relationship Diagram`, `In-Scope Features`, `Product Goals & KPIs` (+19 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 673 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **31 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 674 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **39 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `Fase 2 — Autentikasi, RBAC, Audit Trail & Layout Bento` connect `1.3 Eloquent Model (8 berkas di `app/Models/`)` to `Illuminate\Http\Request`, `Database performance best practices`, `Inertia\Response`, `Illuminate\Foundation\Http\FormRequest`, `TransaksiPengeluaran`?**
-  _High betweenness centrality (0.177) - this node is a cross-community bridge._
+- **Why does `Fase 2 — Autentikasi, RBAC, Audit Trail & Layout Bento` connect `Database performance best practices` to `LaporanProgres`, `App\Http\Controllers\Publik\ProyekPublikController`, `TransaksiPengeluaran`, `Illuminate\Http\Request`, `PemdesExtraTest`, `App\Http\Controllers\Admin\UserManagementController`, `1.3 Eloquent Model (8 berkas di `app/Models/`)`, `lucide-react`, `Log Sesi 1 — Fase 1 (2026-11-21)`?**
+  _High betweenness centrality (0.156) - this node is a cross-community bridge._
 - **What connects `php`, `CheckRole Middleware`, `Entity Relationship Diagram` to the rest of the system?**
   _24 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `PRD.md - Product Requirements Document` be split into smaller, more focused modules?**
   _Cohesion score 0.11428571428571428 - nodes in this community are weakly interconnected._
-- **Why does `User` connect `1.3 Eloquent Model (8 berkas di `app/Models/`)` to `DatabaseSeeder`, `PublikExtraTest`, `Log Sesi 1 — Fase 1 (2026-11-21)`, `PemdesTest.php`, `Anggaran`, `App\Models\User`, `Convention and style best practices`, `Inertia\Testing\AssertableInertia`, `BeritaPengumuman`?**
-  _High betweenness centrality (0.129) - this node is a cross-community bridge._
-- **Should `dependencies` be split into smaller, more focused modules?**
-  _Cohesion score 0.12380952380952381 - nodes in this community are weakly interconnected._
+- **Why does `Login()` connect `lucide-react` to `Database performance best practices`?**
+  _High betweenness centrality (0.147) - this node is a cross-community bridge._
+- **Should `TransaksiPengeluaran` be split into smaller, more focused modules?**
+  _Cohesion score 0.1380952380952381 - nodes in this community are weakly interconnected._
 
 ### Low-confidence Hints
 _AMBIGUOUS edges — the extractor was unsure. Verify before acting on these._

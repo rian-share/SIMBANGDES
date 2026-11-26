@@ -1,7 +1,7 @@
 import { Link } from '@inertiajs/react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
-const tombol = 'inline-flex h-8 min-w-8 items-center justify-center rounded-lg px-2 text-[13px] font-medium tabular-nums transition-colors';
+const tombol = 'inline-flex h-9 min-w-9 items-center justify-center rounded-xl px-2 text-sm font-medium tabular-nums transition-colors';
 
 /**
  * Paginasi dari objek paginator Laravel (links, from, to, total). Label disaring menjadi teks biasa,
@@ -23,7 +23,7 @@ export default function Pagination({ paginator, links: linksLangsung, className 
 
     return (
         <nav className={`flex flex-wrap items-center justify-between gap-3 ${className}`} aria-label="Paginasi">
-            <p className="text-[13px] text-slate-500">
+            <p className="text-sm text-slate-500">
                 {paginator?.total != null && (
                     <>Menampilkan <b className="font-medium tabular-nums text-slate-900">{paginator.from ?? 0}–{paginator.to ?? 0}</b> dari <b className="font-medium tabular-nums text-slate-900">{paginator.total}</b></>
                 )}
