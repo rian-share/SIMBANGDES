@@ -75,8 +75,7 @@ export default function PublicLayout({ title, children }) {
                 <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/85 backdrop-blur-md">
                     <div className="mx-auto flex h-16 max-w-[1280px] items-center justify-between gap-4 px-4 md:px-6 lg:px-8">
                         <Link href={route('beranda')} className="flex items-center gap-2.5">
-                            <span className="grid size-9 place-items-center rounded-xl bg-red-600 font-display text-sm font-bold text-white">S</span>
-                            <span className="font-display text-base font-semibold tracking-tight text-slate-900">SIMBANGDES</span>
+                            <img src="/icon/desa_bonde.svg" alt="Logo Desa Bonde" className="h-9 w-auto" />
                         </Link>
 
                         <nav ref={navRef} className="hidden items-center gap-0.5 text-sm font-medium lg:flex" aria-label="Menu utama">
@@ -217,8 +216,8 @@ export default function PublicLayout({ title, children }) {
                     <div className="mx-auto grid max-w-[1280px] gap-10 px-4 py-14 md:grid-cols-12 md:px-6 lg:px-8">
                         <div className="md:col-span-6">
                             <div className="flex items-center gap-2.5">
-                                <span className="grid size-9 place-items-center rounded-xl bg-red-600 font-display text-sm font-bold text-white">S</span>
-                                <span className="font-display text-base font-semibold tracking-tight text-white">SIMBANGDES</span>
+                                {/* Teks logo berwarna gelap: di footer gelap diberi alas putih. */}
+                                <img src="/icon/desa_bonde.svg" alt="Logo Desa Bonde" className="h-9 w-auto rounded-lg bg-white px-2 py-1" />
                             </div>
                             <p className="mt-5 max-w-md font-display text-xl font-semibold leading-snug tracking-tight text-white">
                                 Pembangunan desa yang dapat dipantau oleh siapa saja.

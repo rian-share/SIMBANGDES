@@ -487,3 +487,10 @@ Hanya `resources/js/**` dan `resources/css/app.css`; props Inertia, rute, dan va
 - **Lulus tanpa perubahan:** navigasi klien 25 menu panel (admin/pemdes/pelaksana) + menu publik, tombol Back, drawer 375px (buka, kunci scroll, tutup otomatis setelah navigasi, Escape) di semua peran, mode kurangi gerak (angka KPI langsung final; normal: beranimasi).
 - **Catatan lingkungan:** tile OpenStreetMap di `/peta` tidak termuat karena mesin pengembangan tanpa internet (bukan bug).
 - **Diubah:** `app/Http/Controllers/Admin/{AuditTrailController,UserManagementController}.php`, `app/Http/Controllers/Pemdes/{BeritaController,ProyekController,VerifikasiLaporanController,PengaduanAdminController}.php`, `bootstrap/app.php`, `lang/id/validation.php` (baru), `resources/js/Components/FlashToast.jsx`, `resources/js/Pages/Public/Pengaduan/Create.jsx`, `resources/js/Pages/Auth/Login.jsx`, `tests/Feature/{KeamananTest,PublikTest}.php`.
+
+### Log Sesi 17 — Pemasangan Logo Desa Bonde (2026-11-27)
+
+- Logo dari pemilik proyek **dipakai apa adanya**: `public/icon/desa_bonde.svg` (simbol rumah merah + teks "Desa Bonde" gelap, 879×256). **Jangan membuat berkas logo turunan** tanpa persetujuan (sempat dibuat versi simbol saja, dibatalkan atas permintaan pemilik).
+- Menggantikan kotak merah "S" di: `Pages/Auth/Login.jsx` (komponen `Logo`), sidebar `Layouts/AuthenticatedLayout.jsx`, header & footer `Layouts/PublicLayout.jsx`; juga favicon di `resources/views/app.blade.php`. Teks "SIMBANGDES" tetap di sebelah logo.
+- Teks logo berwarna gelap, jadi di latar gelap (sidebar, footer, hero login) logo diberi alas `rounded-lg bg-white` agar terbaca.
+- Verifikasi: `npm run build` OK; screenshot header 375px & 1280px, footer, sidebar panel — logo termuat, tanpa overflow horizontal.

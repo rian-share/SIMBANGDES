@@ -17,8 +17,8 @@ const masuk = { initial: { opacity: 0, y: 12 }, animate: { opacity: 1, y: 0 }, t
 function Logo({ gelap = false }) {
     return (
         <div className="flex items-center gap-2.5">
-            <span className="grid size-9 place-items-center rounded-xl bg-red-600 font-display text-sm font-bold text-white">S</span>
-            <span className={`font-display text-base font-semibold tracking-tight ${gelap ? 'text-white' : 'text-slate-900'}`}>SIMBANGDES</span>
+            {/* Teks logo berwarna gelap: di latar gelap diberi alas putih. */}
+            <img src="/icon/desa_bonde.svg" alt="Logo Desa Bonde" className={`h-9 w-auto ${gelap ? 'rounded-lg bg-white px-2 py-1' : ''}`} />
         </div>
     );
 }

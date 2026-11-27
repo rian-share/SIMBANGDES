@@ -108,9 +108,9 @@ export default function AuthenticatedLayout({ title, hideTitle = false, children
     const sidebar = (idPil) => (
         <nav className="flex h-full flex-col bg-slate-900" aria-label="Menu panel">
             <div className="flex h-16 shrink-0 items-center gap-3 border-b border-white/10 px-5">
-                <span className="grid size-8 place-items-center rounded-xl bg-red-600 font-display text-sm font-bold text-white">S</span>
+                {/* Teks logo berwarna gelap: di sidebar gelap diberi alas putih. */}
+                <img src="/icon/desa_bonde.svg" alt="Logo Desa Bonde" className="h-8 w-auto shrink-0 rounded-lg bg-white px-1.5 py-1" />
                 <div className="leading-tight">
-                    <span className="block font-display text-[15px] font-semibold tracking-tight text-white">SIMBANGDES</span>
                     <span className="block text-xs text-slate-400">{NAMA_ROLE[user.role]}</span>
                 </div>
             </div>
