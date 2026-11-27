@@ -26,7 +26,7 @@ export default function Tabs({ items, value, onChange, label, className = '' }) 
     };
 
     return (
-        <div ref={listRef} role="tablist" aria-label={label} className={`inline-flex rounded-xl bg-slate-100 p-1 ${className}`}>
+        <div ref={listRef} role="tablist" aria-label={label} className={`inline-flex rounded-xl bg-slate-100 panel:rounded-full p-1 ${className}`}>
             {opsi.map((it, index) => {
                 const aktif = it.value === value;
 
@@ -39,13 +39,13 @@ export default function Tabs({ items, value, onChange, label, className = '' }) 
                         tabIndex={aktif || (!adaAktif && index === 0) ? 0 : -1}
                         onClick={() => onChange(it.value)}
                         onKeyDown={(e) => pilihLewatKeyboard(e, index)}
-                        className={`relative min-h-9 whitespace-nowrap rounded-lg px-3.5 text-sm font-medium transition-colors ${aktif ? 'text-slate-900' : 'text-slate-600 hover:text-slate-900'}`}
+                        className={`relative min-h-9 whitespace-nowrap rounded-lg px-3.5 text-sm font-medium transition-colors panel:rounded-full ${aktif ? 'text-slate-900 panel:text-white' : 'text-slate-600 hover:text-slate-900'}`}
                     >
                         {aktif && (
                             <m.span
                                 layoutId={`tab-${groupId}`}
                                 transition={SPRING.snappy}
-                                className="absolute inset-0 rounded-lg bg-white shadow-card"
+                                className="absolute inset-0 rounded-lg bg-white shadow-card panel:rounded-full panel:bg-red-600 panel:shadow-none"
                                 aria-hidden="true"
                             />
                         )}

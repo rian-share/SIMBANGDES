@@ -17,7 +17,7 @@ export default function ProgressBar({ value, danger = false, className = '' }) {
             aria-valuemax={100}
         >
             <m.div
-                className={`h-full origin-left rounded-full ${danger ? 'bg-red-600' : 'bg-slate-800'}`}
+                className={`h-full origin-left rounded-full ${danger ? 'bg-red-900' : 'bg-red-600'}`}
                 initial={{ scaleX: 0 }}
                 whileInView={{ scaleX: persen / 100 }}
                 viewport={VIEWPORT}

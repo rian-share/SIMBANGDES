@@ -2,6 +2,7 @@ import TimelineRiwayat from '@/Components/TimelineRiwayat';
 import { BentoCard, BentoGrid, EmptyState, FormInput, FormSelect, PageHeader, Pagination, StatusBadge } from '@/Components/UI';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { router } from '@inertiajs/react';
+import { FolderKanban, History } from 'lucide-react';
 import { useState } from 'react';
 
 export default function Index({ proyek = [], dipilih, riwayat }) {
@@ -15,7 +16,7 @@ export default function Index({ proyek = [], dipilih, riwayat }) {
             <PageHeader title="Riwayat proyek" description="Catatan perubahan kronologis untuk setiap proyek." />
 
             <BentoGrid stagger>
-                <BentoCard span="highlight" title="Proyek" className="lg:sticky lg:top-20 lg:self-start">
+                <BentoCard span="highlight" icon={FolderKanban} title="Proyek" className="lg:sticky lg:top-20 lg:self-start">
                     <FormSelect aria-label="Pilih proyek" value={dipilih ?? ''} onChange={(e) => pilih(e.target.value)} className="lg:hidden">
                         {proyek.map((p) => <option key={p.id} value={p.id}>{p.nama_proyek}</option>)}
                     </FormSelect>
@@ -44,11 +45,11 @@ export default function Index({ proyek = [], dipilih, riwayat }) {
                     </div>
                 </BentoCard>
 
-                <BentoCard span="hero" title={aktif ? aktif.nama_proyek : 'Timeline'} description="Perubahan terbaru di atas" flush={false}>
+                <BentoCard span="hero" icon={History} title={aktif ? aktif.nama_proyek : 'Timeline'} description="Perubahan terbaru di atas" flush={false}>
                     {riwayat ? (
                         <>
                             <TimelineRiwayat items={riwayat.data} />
-                            {riwayat.last_page > 1 && <Pagination paginator={riwayat} className="mt-6 border-t border-slate-100 pt-4" />}
+                            {riwayat.last_page > 1 && <Pagination paginator={riwayat} className="mt-6 border-t border-slate-200 pt-4" />}
                         </>
                     ) : (
                         <EmptyState title="Belum ada proyek" />

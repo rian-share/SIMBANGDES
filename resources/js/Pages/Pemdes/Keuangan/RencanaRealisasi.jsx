@@ -3,7 +3,7 @@ import Selisih from '@/Components/Selisih';
 import { BentoCard, BentoGrid, DataTable, EmptyState, FormSelect, KpiCard, Money, PageHeader, formatPersen, formatRupiah } from '@/Components/UI';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { Link, router } from '@inertiajs/react';
-import { Banknote, ClipboardList, Scale } from 'lucide-react';
+import { Banknote, ChartColumn, ClipboardList, ListChecks, Scale } from 'lucide-react';
 
 const persen = (realisasi, rencana) => (Number(rencana) > 0 ? formatPersen(Math.round((Number(realisasi) / Number(rencana)) * 100)) : '—');
 
@@ -43,10 +43,10 @@ export default function RencanaRealisasi({ data, proyekPilihan = [], filter = {}
                     </BentoCard>
                 ) : (
                     <>
-                        <BentoCard span="chart" title="Perbandingan per komponen" description="Batang merah: realisasi melebihi rencana">
+                        <BentoCard span="chart" icon={ChartColumn} title="Perbandingan per komponen" description="Batang merah: realisasi melebihi rencana">
                             <GrafikRencanaRealisasi baris={baris} />
                         </BentoCard>
-                        <DataTable span="list" title="Rincian" columns={kolom} rows={[...baris, { komponen: 'Total', ...total }]} rowKey="komponen" />
+                        <DataTable span="list" icon={ListChecks} title="Rincian" columns={kolom} rows={[...baris, { komponen: 'Total', ...total }]} rowKey="komponen" />
                     </>
                 )}
             </BentoGrid>

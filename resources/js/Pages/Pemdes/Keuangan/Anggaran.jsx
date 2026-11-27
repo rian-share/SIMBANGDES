@@ -14,7 +14,7 @@ export default function Anggaran({ anggaran, ringkasan }) {
             key: 'proyek',
             header: 'Proyek',
             primary: true,
-            render: (a) => <Link href={route('pemdes.proyek.show', a.proyek_id)} className="hover:text-red-600">{a.proyek.nama_proyek}</Link>,
+            render: (a) => <Link href={route('pemdes.proyek.show', a.proyek_id)} className="hover:text-red-700">{a.proyek.nama_proyek}</Link>,
         },
         { key: 'status', header: 'Status', badge: true, render: (a) => <StatusBadge status={a.proyek.status_proyek} /> },
         { key: 'tahun_anggaran', header: 'TA' },
@@ -48,7 +48,7 @@ export default function Anggaran({ anggaran, ringkasan }) {
 
                 <DataTable
                     span="hero"
-                    title="Anggaran per proyek"
+                    icon={Wallet} title="Anggaran per proyek"
                     columns={kolom}
                     rows={anggaran.data}
                     paginator={anggaran}
@@ -58,7 +58,7 @@ export default function Anggaran({ anggaran, ringkasan }) {
 
                 <ChartCard
                     span="highlight"
-                    title="Serapan keseluruhan"
+                    icon={Percent} title="Serapan keseluruhan"
                     description="Realisasi dibanding sisa pagu"
                     height="h-64"
                     label={`Serapan keseluruhan ${formatPersen(serapan)}`}

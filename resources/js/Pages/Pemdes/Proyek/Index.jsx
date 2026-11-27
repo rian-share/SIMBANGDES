@@ -9,7 +9,7 @@ export default function Index({ proyek, filter }) {
     const cari = (extra = {}) => router.get(route('pemdes.proyek.index'), { q: q || undefined, status: filter.status, ...extra }, { preserveState: true });
 
     const kolom = [
-        { key: 'nama_proyek', header: 'Proyek', primary: true, render: (p) => <Link href={route('pemdes.proyek.show', p.id)} className="hover:text-red-600">{p.nama_proyek}{!p.is_public && <span className="ml-2 text-xs font-normal text-slate-500">(internal)</span>}</Link> },
+        { key: 'nama_proyek', header: 'Proyek', primary: true, render: (p) => <Link href={route('pemdes.proyek.show', p.id)} className="hover:text-red-700">{p.nama_proyek}{!p.is_public && <span className="ml-2 text-xs font-normal text-slate-500">(internal)</span>}</Link> },
         { key: 'status_proyek', header: 'Status', badge: true, render: (p) => <StatusBadge status={p.status_proyek} /> },
         { key: 'pelaksana', header: 'Pelaksana', hideBelow: 'lg', render: (p) => p.pelaksana?.nama_lengkap ?? '-' },
         {

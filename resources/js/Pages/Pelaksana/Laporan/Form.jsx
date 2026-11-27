@@ -1,5 +1,6 @@
 import { BentoCard, BentoGrid, Button, Callout, FileDropzone, FormCheckbox, FormInput, FormTextarea, PageHeader, formatPersen } from '@/Components/UI';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
+import { ClipboardList, Images } from 'lucide-react';
 import { useForm } from '@inertiajs/react';
 
 const TAHAP = [['Sebelum', '0% (Sebelum)'], ['Saat', '50% (Saat)'], ['Sesudah', '100% (Sesudah)']];
@@ -42,7 +43,7 @@ export default function Form({ proyek, laporan = null }) {
                         </div>
                     )}
 
-                    <BentoCard span="full" title="Data progres">
+                    <BentoCard span="full" icon={ClipboardList} title="Data progres">
                         <div className="grid gap-5 md:grid-cols-3">
                             <FormInput id="persentase_fisik" label="Progres fisik" required suffix="%" type="number" step="0.01" value={data.persentase_fisik} onChange={(e) => setData('persentase_fisik', e.target.value)} error={errors.persentase_fisik} />
                             <FormTextarea id="keterangan" label="Keterangan" required rows={3} className="md:col-span-2" value={data.keterangan} onChange={(e) => setData('keterangan', e.target.value)} error={errors.keterangan} />
@@ -50,7 +51,7 @@ export default function Form({ proyek, laporan = null }) {
                         </div>
                     </BentoCard>
 
-                    <BentoCard span="full" title="Dokumentasi foto" description="Minimal 1 foto dari 3 tahap · JPG, PNG, WEBP · maks 5 MB per foto">
+                    <BentoCard span="full" icon={Images} title="Dokumentasi foto" description="Minimal 1 foto dari 3 tahap · JPG, PNG, WEBP · maks 5 MB per foto">
                         <div className="grid gap-5 md:grid-cols-3">
                             {TAHAP.map(([kode, label]) => {
                                 const ada = lama(kode);

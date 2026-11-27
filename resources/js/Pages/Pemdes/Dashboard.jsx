@@ -1,8 +1,8 @@
-import { AnimatedNumber, BentoCard, BentoGrid, Button, ChartCard, EmptyState, KpiCard, PageHeader, StatusBadge, formatPersen, formatRupiah } from '@/Components/UI';
+import { AnimatedNumber, BentoCard, BentoGrid, Button, ChartCard, EmptyState, HeroStat, PageHeader, StatusBadge, formatPersen, formatRupiah } from '@/Components/UI';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { WARNA_CHART, potongLabel, tickRupiah } from '@/chartSetup';
 import { Link } from '@inertiajs/react';
-import { AlertTriangle, ArrowRight, FolderKanban, Percent, Wallet } from 'lucide-react';
+import { AlertTriangle, ArrowRight, ChartColumn, ChartPie, ClipboardCheck, FolderKanban, Percent, TriangleAlert, Wallet } from 'lucide-react';
 import { Bar, Doughnut } from 'react-chartjs-2';
 
 const WARNA_STATUS = { Perencanaan: WARNA_CHART.pudar, Berjalan: WARNA_CHART.gelap, Selesai: WARNA_CHART.muda, Terlambat: WARNA_CHART.merah };
@@ -14,17 +14,15 @@ export default function Dashboard({ kpi, statusProyek = [], anggaranPerProyek = 
 
     return (
         <AuthenticatedLayout title="Dashboard Pemdes" hideTitle>
-            <PageHeader eyebrow="Pemerintah desa" title="Dashboard" description="Ringkasan proyek, anggaran, dan pekerjaan yang menunggu tindakan." />
+            <PageHeader variant="hero" eyebrow="Pemerintah desa" title="Dashboard" description="Ringkasan proyek, anggaran, dan pekerjaan yang menunggu tindakan.">
+                <HeroStat label="Total proyek" icon={FolderKanban} value={kpi.total} hint={`${kpi.berjalan} berjalan · ${kpi.selesai} selesai`} />
+                <HeroStat label="Terlambat" icon={AlertTriangle} value={kpi.terlambat} tone={Number(kpi.terlambat) > 0 ? 'critical' : 'default'} />
+                <HeroStat label="Total pagu" icon={Wallet} title={formatRupiah(kpi.pagu)} value={Number(kpi.pagu) || 0} format={rupiahRingkas} hint={`Sisa ${formatRupiah(kpi.sisa, { ringkas: true })}`} />
+                <HeroStat label="Serapan anggaran" icon={Percent} value={serapan} format={formatPersen} hint={`Realisasi ${formatRupiah(kpi.realisasi, { ringkas: true })}`} />
+            </PageHeader>
 
             <BentoGrid stagger>
-                <div className="grid grid-cols-2 gap-4 md:col-span-6 lg:col-span-12 lg:grid-cols-4">
-                    <KpiCard label="Total proyek" icon={FolderKanban} value={kpi.total} hint={`${kpi.berjalan} berjalan · ${kpi.selesai} selesai`} />
-                    <KpiCard label="Terlambat" icon={AlertTriangle} value={kpi.terlambat} tone={Number(kpi.terlambat) > 0 ? 'critical' : 'default'} />
-                    <KpiCard label="Total pagu" icon={Wallet} title={formatRupiah(kpi.pagu)} value={Number(kpi.pagu) || 0} format={rupiahRingkas} hint={`Sisa ${formatRupiah(kpi.sisa, { ringkas: true })}`} />
-                    <KpiCard label="Serapan anggaran" icon={Percent} value={serapan} format={formatPersen} hint={`Realisasi ${formatRupiah(kpi.realisasi, { ringkas: true })}`} />
-                </div>
-
-                <ChartCard span="chart" title="Pagu vs realisasi" description="10 proyek dengan pagu terbesar" label="Grafik batang pagu dan realisasi per proyek">
+                <ChartCard span="chart" icon={ChartColumn} title="Pagu vs realisasi" description="10 proyek dengan pagu terbesar" label="Grafik batang pagu dan realisasi per proyek">
                     <Bar
                         data={{
                             labels: anggaranPerProyek.map((a) => a.nama),
@@ -42,7 +40,7 @@ export default function Dashboard({ kpi, statusProyek = [], anggaranPerProyek = 
 
                 <ChartCard
                     span="list"
-                    title="Status proyek"
+                    icon={ChartPie} title="Status proyek"
                     label={`Status ${kpi.total} proyek`}
                     center={<span className="text-center"><AnimatedNumber value={kpi.total} className="block font-display text-3xl font-semibold tracking-tight text-slate-900" /><span className="text-[13px] text-slate-500">proyek</span></span>}
                 >
@@ -51,7 +49,7 @@ export default function Dashboard({ kpi, statusProyek = [], anggaranPerProyek = 
 
                 <BentoCard
                     span="chart"
-                    title="Laporan menunggu verifikasi"
+                    icon={ClipboardCheck} title="Laporan menunggu verifikasi"
                     action={<Link href={route('pemdes.laporan.index', { status: 'Menunggu' })} className={tautan}>Lihat semua <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>}
                 >
                     {laporanMenunggu.length === 0 ? (
@@ -73,7 +71,7 @@ export default function Dashboard({ kpi, statusProyek = [], anggaranPerProyek = 
 
                 <BentoCard
                     span="list"
-                    title="Proyek berisiko"
+                    icon={TriangleAlert} title="Proyek berisiko"
                     action={<Link href={route('pemdes.monitoring')} className={tautan}>Monitoring <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>}
                 >
                     {proyekBerisiko.length === 0 ? (

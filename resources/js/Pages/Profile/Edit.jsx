@@ -1,5 +1,6 @@
 import { BentoCard, BentoGrid, Button, FormInput, PageHeader } from '@/Components/UI';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
+import { KeyRound, UserRound } from 'lucide-react';
 import { useForm, usePage } from '@inertiajs/react';
 
 export default function Edit() {
@@ -27,14 +28,14 @@ export default function Edit() {
 
             <form onSubmit={submit}>
                 <BentoGrid stagger>
-                    <BentoCard span="half" title="Data akun" description={`Username: ${user.username}`}>
+                    <BentoCard span="half" icon={UserRound} title="Data akun" description={`Username: ${user.username}`}>
                         <div className="space-y-5">
                             <FormInput id="nama_lengkap" label="Nama lengkap" value={data.nama_lengkap} error={errors.nama_lengkap} onChange={isi('nama_lengkap')} />
                             <FormInput id="email" type="email" label="Email" value={data.email} error={errors.email} onChange={isi('email')} />
                         </div>
                     </BentoCard>
 
-                    <BentoCard span="half" title="Ubah kata sandi" description="Kosongkan jika tidak ingin mengubah.">
+                    <BentoCard span="half" icon={KeyRound} title="Ubah kata sandi" description="Kosongkan jika tidak ingin mengubah.">
                         <div className="space-y-5">
                             <FormInput id="current_password" type="password" label="Kata sandi saat ini" autoComplete="current-password" value={data.current_password} error={errors.current_password} onChange={isi('current_password')} />
                             <FormInput id="password" type="password" label="Kata sandi baru" autoComplete="new-password" value={data.password} error={errors.password} onChange={isi('password')} />

@@ -1,7 +1,7 @@
 import { CircleAlert, CircleCheck, Info } from 'lucide-react';
 
 const NADA = {
-    info: ['border-l-slate-900', Info, 'text-slate-500'],
+    info: ['border-l-red-300', Info, 'text-red-600'],
     success: ['border-l-emerald-500', CircleCheck, 'text-emerald-600'],
     critical: ['border-l-red-600', CircleAlert, 'text-red-600'],
 };

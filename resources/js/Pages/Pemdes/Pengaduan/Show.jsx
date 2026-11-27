@@ -1,5 +1,6 @@
 import { BentoCard, BentoGrid, Button, FormSelect, FormTextarea, PageHeader, StatusBadge, formatTanggalWaktu } from '@/Components/UI';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
+import { MessageSquareReply, MessageSquareWarning } from 'lucide-react';
 import { useForm } from '@inertiajs/react';
 
 export default function Show({ pengaduan }) {
@@ -19,7 +20,7 @@ export default function Show({ pengaduan }) {
             />
 
             <BentoGrid stagger>
-                <BentoCard span="chart" title="Isi pengaduan" description={`${pengaduan.nama_pelapor}${pengaduan.kontak_pelapor ? ` · ${pengaduan.kontak_pelapor}` : ''}`}>
+                <BentoCard span="chart" icon={MessageSquareWarning} title="Isi pengaduan" description={`${pengaduan.nama_pelapor}${pengaduan.kontak_pelapor ? ` · ${pengaduan.kontak_pelapor}` : ''}`}>
                     <dl className="mb-5 grid gap-4 text-sm sm:grid-cols-2">
                         <div><dt className="text-xs text-slate-500">Lokasi kejadian</dt><dd className="mt-0.5 font-medium text-slate-900">{pengaduan.lokasi_kejadian}</dd></div>
                         <div><dt className="text-xs text-slate-500">Proyek terkait</dt><dd className="mt-0.5 font-medium text-slate-900">{pengaduan.proyek?.nama_proyek ?? '-'}</dd></div>
@@ -32,7 +33,7 @@ export default function Show({ pengaduan }) {
                     )}
                 </BentoCard>
 
-                <BentoCard span="list" title="Tanggapan resmi">
+                <BentoCard span="list" icon={MessageSquareReply} title="Tanggapan resmi">
                     <form onSubmit={(e) => { e.preventDefault(); patch(route('pemdes.pengaduan.update', pengaduan.id), { preserveScroll: true }); }} className="space-y-5">
                         <FormSelect id="status_pengaduan" label="Status" value={data.status_pengaduan} onChange={(e) => setData('status_pengaduan', e.target.value)} error={errors.status_pengaduan}>
                             {['Diproses', 'Selesai', 'Ditolak'].map((s) => <option key={s}>{s}</option>)}

@@ -12,7 +12,7 @@ export default function Index({ proyek = [] }) {
                 {proyek.map((p) => (
                     <BentoCard key={p.id} interactive className="flex flex-col md:col-span-3 lg:col-span-4">
                         <div className="flex items-start justify-between gap-3">
-                            <Link href={route('pelaksana.proyek.show', p.id)} className="break-words font-display text-base font-semibold leading-snug tracking-tight text-slate-900 hover:text-red-600">{p.nama_proyek}</Link>
+                            <Link href={route('pelaksana.proyek.show', p.id)} className="break-words font-display text-base font-semibold leading-snug tracking-tight text-slate-900 hover:text-red-700">{p.nama_proyek}</Link>
                             <StatusBadge status={p.status_proyek} />
                         </div>
                         <p className="mt-2 flex items-start gap-1.5 text-[13px] text-slate-500">

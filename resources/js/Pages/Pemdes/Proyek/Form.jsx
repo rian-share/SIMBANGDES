@@ -1,5 +1,6 @@
 import { BentoCard, BentoGrid, Button, FormCheckbox, FormInput, FormSelect, FormTextarea, PageHeader } from '@/Components/UI';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
+import { FolderKanban, HardHat, Wallet } from 'lucide-react';
 import { useForm } from '@inertiajs/react';
 
 export default function Form({ proyek = null, pelaksana }) {
@@ -36,7 +37,7 @@ export default function Form({ proyek = null, pelaksana }) {
 
             <form onSubmit={submit}>
                 <BentoGrid stagger>
-                    <BentoCard span="hero" title="Data proyek">
+                    <BentoCard span="hero" icon={FolderKanban} title="Data proyek">
                         <div className="grid gap-5 sm:grid-cols-2">
                             <FormInput id="nama_proyek" label="Nama proyek" required value={data.nama_proyek} onChange={set('nama_proyek')} error={errors.nama_proyek} className="sm:col-span-2" />
                             <FormInput id="kategori" label="Kategori" value={data.kategori} onChange={set('kategori')} error={errors.kategori} />
@@ -47,14 +48,14 @@ export default function Form({ proyek = null, pelaksana }) {
                             <FormInput id="tanggal_selesai" label="Tanggal selesai" type="date" required value={data.tanggal_selesai} onChange={set('tanggal_selesai')} error={errors.tanggal_selesai} />
                             <FormTextarea id="deskripsi" label="Deskripsi" rows={4} value={data.deskripsi} onChange={set('deskripsi')} error={errors.deskripsi} className="sm:col-span-2" />
                         </div>
-                        <div className="mt-6 flex justify-end gap-2 border-t border-slate-100 pt-5">
+                        <div className="mt-6 flex justify-end gap-2 border-t border-slate-200 pt-5">
                             <Button variant="secondary" href={route('pemdes.proyek.index')}>Batal</Button>
                             <Button type="submit" disabled={processing} loading={processing}>Simpan proyek</Button>
                         </div>
                     </BentoCard>
 
                     <div className="space-y-5 md:col-span-6 lg:col-span-4">
-                        <BentoCard title="Pelaksanaan">
+                        <BentoCard icon={HardHat} title="Pelaksanaan">
                             <div className="space-y-5">
                                 <FormSelect id="pelaksana_id" label="Pelaksana" required value={data.pelaksana_id} onChange={set('pelaksana_id')} error={errors.pelaksana_id}>
                                     <option value="">Pilih pelaksana</option>
@@ -66,7 +67,7 @@ export default function Form({ proyek = null, pelaksana }) {
                         </BentoCard>
 
                         {!ubah && (
-                            <BentoCard title="Anggaran awal">
+                            <BentoCard icon={Wallet} title="Anggaran awal">
                                 <div className="space-y-5">
                                     <FormInput id="tahun_anggaran" label="Tahun anggaran" type="number" value={data.tahun_anggaran} onChange={set('tahun_anggaran')} error={errors.tahun_anggaran} />
                                     <FormInput id="sumber_dana" label="Sumber dana" value={data.sumber_dana} onChange={set('sumber_dana')} error={errors.sumber_dana} />

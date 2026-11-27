@@ -40,19 +40,23 @@ export function BentoGrid({ compact = false, stagger = false, className = '', ch
 }
 
 const VARIAN = {
-    default: 'border-slate-200/80 bg-white',
+    // Panel: kaca putih (§10).
+    default: 'border-slate-200/80 bg-white panel:border-slate-200/60 panel:bg-white/80 panel:shadow-raised panel:backdrop-blur-xl',
     muted: 'border-slate-200/80 bg-slate-50 shadow-none',
-    // Maksimal satu per halaman (kartu sorotan).
-    inverse: 'border-slate-900 bg-slate-900 text-slate-300',
+    // Kartu sorotan merah tua (§10.7).
+    inverse: 'border-red-700 bg-red-700 text-red-50',
+    // Sorotan merah: maksimal satu per halaman (KPI utama dashboard).
+    accent: 'border-red-700 bg-red-600 text-red-50',
 };
+const BERHIAS = ['inverse', 'accent'];
 
 /**
- * variant: default | muted | inverse. flush = tanpa padding (peta, tabel, galeri).
+ * variant: default | muted | inverse | accent. icon = ikon kotak di depan judul (§10.5). flush = tanpa padding (peta, tabel, galeri).
  * reveal = muncul halus saat di-scroll. interactive = kartu yang bisa diklik (naik 2px saat hover).
  * `as` boleh tag HTML ('section', 'article', 'div', …).
  */
-export default function BentoCard({ title, description, action, span, flush = false, variant = 'default', reveal = false, interactive = false, as = 'section', className = '', children }) {
-    const gelap = variant === 'inverse';
+export default function BentoCard({ title, icon: Ikon, description, action, span, flush = false, variant = 'default', reveal = false, interactive = false, as = 'section', className = '', children }) {
+    const gelap = BERHIAS.includes(variant);
     const dalamStagger = useContext(DalamStagger);
     const Tag = m[as] ?? m.section;
 
@@ -64,13 +68,25 @@ export default function BentoCard({ title, description, action, span, flush = fa
     return (
         <Tag
             {...gerak}
-            className={`min-w-0 rounded-2xl border shadow-card ${VARIAN[variant]} ${flush ? 'overflow-hidden' : 'p-6 panel:p-5'} ${interactive ? 'transition-shadow hover:shadow-pop' : ''} ${span ? SPAN[span] : ''} ${className}`}
+            className={`min-w-0 rounded-2xl border panel:rounded-3xl ${variant === 'accent' ? '' : 'shadow-card'} ${VARIAN[variant]} ${flush ? 'overflow-hidden' : 'p-6 panel:p-5'} ${interactive ? 'transition-shadow hover:shadow-pop' : ''} ${span ? SPAN[span] : ''} ${className}`}
         >
             {(title || action) && (
                 <header className={`mb-5 flex items-start justify-between gap-3 ${flush ? 'px-6 pt-6 panel:px-5 panel:pt-5' : ''}`}>
                     <div className="min-w-0">
-                        {title && <h2 className={`font-display text-base font-semibold tracking-tight ${gelap ? 'text-white' : 'text-slate-900'}`}>{title}</h2>}
-                        {description && <p className={`mt-1 text-sm ${gelap ? 'text-slate-400' : 'text-slate-500'}`}>{description}</p>}
+                        {title && (
+                            <h2 className={`flex items-center gap-2 font-display text-base font-semibold tracking-tight ${gelap ? 'text-white' : 'text-slate-900'}`}>
+                                {/* Aksen judul kartu panel (§9–§10). */}
+                                {Ikon ? (
+                                    <span className={`grid size-8 shrink-0 place-items-center rounded-xl ${gelap ? 'bg-white/15 text-white' : 'bg-red-50 text-red-600 ring-1 ring-inset ring-red-100'}`} aria-hidden="true">
+                                        <Ikon className="h-4 w-4" />
+                                    </span>
+                                ) : (
+                                    !gelap && <span className="hidden h-4 w-1 shrink-0 rounded-full bg-red-600 panel:block" aria-hidden="true" />
+                                )}
+                                {title}
+                            </h2>
+                        )}
+                        {description && <p className={`mt-1 text-sm ${variant === 'accent' ? 'text-red-50' : gelap ? 'text-red-100' : `text-slate-500 ${Ikon ? 'pl-10' : 'panel:pl-3'}`}`}>{description}</p>}
                     </div>
                     {action && <div className="shrink-0 text-sm font-medium">{action}</div>}
                 </header>

@@ -1,7 +1,7 @@
 import { BentoCard, BentoGrid, Button, DataTable, PageHeader } from '@/Components/UI';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { router } from '@inertiajs/react';
-import { DatabaseBackup, Download } from 'lucide-react';
+import { Archive, DatabaseBackup, Download } from 'lucide-react';
 
 export default function Index({ berkas = [] }) {
     const kolom = [
@@ -14,13 +14,13 @@ export default function Index({ berkas = [] }) {
             <PageHeader title="Backup database" description="Dump database MySQL disimpan di penyimpanan privat." />
 
             <BentoGrid stagger>
-                <BentoCard span="highlight" title="Buat backup" description="Cadangan baru muncul di daftar berkas.">
+                <BentoCard span="highlight" icon={DatabaseBackup} title="Buat backup" description="Cadangan baru muncul di daftar berkas.">
                     <Button icon={DatabaseBackup} onClick={() => router.post(route('admin.backup.store'))} className="w-full">Backup sekarang</Button>
                 </BentoCard>
 
                 <DataTable
                     span="hero"
-                    title="Berkas backup"
+                    icon={Archive} title="Berkas backup"
                     columns={kolom}
                     rows={berkas}
                     rowKey="nama"

@@ -1,4 +1,5 @@
 import { BentoCard, BentoGrid, Button, Callout, EmptyState, KpiCard, Money, PageHeader, ProgressBar, StatusBadge, formatPersen, formatTanggal } from '@/Components/UI';
+import { History, Info, Send } from 'lucide-react';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 
 export default function Show({ proyek, laporan = [], bisaLapor }) {
@@ -15,14 +16,14 @@ export default function Show({ proyek, laporan = [], bisaLapor }) {
             />
 
             <BentoGrid stagger>
-                <BentoCard span="hero" title="Informasi proyek" description="Data master bersifat read-only" action={<StatusBadge status={proyek.status_proyek} />}>
+                <BentoCard span="hero" icon={Info} title="Informasi proyek" description="Data master bersifat read-only" action={<StatusBadge status={proyek.status_proyek} />}>
                     <p className={`font-display text-4xl font-semibold tracking-tight tabular-nums ${terlambat ? 'text-red-600' : 'text-slate-900'}`}>{formatPersen(proyek.progres_aktual)}</p>
                     <ProgressBar value={proyek.progres_aktual} danger={terlambat} className="mt-4 !h-2.5" />
                     <p className="mt-2 text-xs tabular-nums text-slate-500">Target {formatPersen(proyek.target_progres)}</p>
                     {proyek.deskripsi && <p className="mt-5 max-w-[68ch] text-sm leading-6 text-slate-600">{proyek.deskripsi}</p>}
                 </BentoCard>
 
-                <BentoCard span="highlight" title="Lapor progres">
+                <BentoCard span="highlight" icon={Send} title="Lapor progres">
                     {bisaLapor ? (
                         <>
                             <p className="mb-4 text-sm leading-6 text-slate-600">Kirim laporan beserta foto dokumentasi. Pemdes akan memverifikasinya.</p>
@@ -37,7 +38,7 @@ export default function Show({ proyek, laporan = [], bisaLapor }) {
                 <KpiCard span="kpi3" label="Realisasi"><Money value={proyek.anggaran?.total_realisasi} ringkas /></KpiCard>
                 <KpiCard span="kpi3" label="Sisa anggaran"><Money value={proyek.anggaran?.sisa_anggaran} ringkas /></KpiCard>
 
-                <BentoCard span="full" title="Riwayat laporan">
+                <BentoCard span="full" icon={History} title="Riwayat laporan">
                     {laporan.length === 0 ? <EmptyState title="Belum ada laporan" /> : (
                         <ul className="divide-y divide-slate-100">
                             {laporan.map((l) => (

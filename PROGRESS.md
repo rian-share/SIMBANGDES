@@ -494,3 +494,60 @@ Hanya `resources/js/**` dan `resources/css/app.css`; props Inertia, rute, dan va
 - Menggantikan kotak merah "S" di: `Pages/Auth/Login.jsx` (komponen `Logo`), sidebar `Layouts/AuthenticatedLayout.jsx`, header & footer `Layouts/PublicLayout.jsx`; juga favicon di `resources/views/app.blade.php`. Teks "SIMBANGDES" tetap di sebelah logo.
 - Teks logo berwarna gelap, jadi di latar gelap (sidebar, footer, hero login) logo diberi alas `rounded-lg bg-white` agar terbaca.
 - Verifikasi: `npm run build` OK; screenshot header 375px & 1280px, footer, sidebar panel — logo termuat, tanpa overflow horizontal.
+
+### Log Sesi 18 — Dropdown Kustom Beranimasi (2026-11-27, hanya UI)
+
+- Semua dropdown (24 pemakaian di 19 halaman) lewat satu komponen `FormSelect` di `Components/UI/Form.jsx`; hanya komponen itu yang diubah, **halaman pemanggil tidak disentuh**.
+- `<select>` bawaan diganti tombol `role="combobox"` + menu `role="listbox"` beranimasi framer-motion (`m`, token `DUR`/`EASE`; chevron berputar; menu fade + geser + skala). Menu dirender via portal ke `body` (`position: fixed`, buka ke atas bila ruang bawah sempit) agar tidak terpotong `overflow-hidden`/`overflow-x-auto`; di dalam `<dialog>` portal ke dialog tersebut.
+- API & logika sama: anak tetap `<option>`, `onChange` menerima `{ target: { value } }` dengan value string seperti `<select>`. `<select>` asli tetap ada tersembunyi (`peer`) agar validasi `required` browser berjalan; bila browser memfokuskannya, tombol tampak fokus dan tombol keyboard memindahkan fokus ke dropdown.
+- Keyboard: ↑/↓, Home/End, Enter/Spasi, Escape (fokus kembali), Tab, lompat huruf pertama; klik di luar menutup; scroll/resize memperbarui posisi.
+- `<datalist>` saran komponen RAB (`Pemdes/Anggaran/Show.jsx`) bukan `<select>`, tidak diubah.
+- Verifikasi: `npm run build` OK; uji browser (filter publik via klik & keyboard, Escape, klik luar, `required` Pelaksana memblokir submit, dropdown di kartu filter panel tidak terpotong, 375px muat layar) 15/15; smoke semua halaman tanpa error JS baru.
+
+### Log Sesi 19 — Panel Internal Lebih Hidup (2026-11-27, hanya UI)
+
+- Permintaan pemilik: halaman yang butuh login terasa monoton/datar → intensitas **sedang**, semua halaman panel, palet tetap, pakai plugin `ui-ux-pro-max`. Aturan dicatat di **`DESIGN-SYSTEM.md` §9 (v3.1)**: gradien hanya dari warna palet, efek hanya di panel (varian `panel:`), dekorasi `aria-hidden`/`pointer-events-none`, kontras AA.
+- Diubah lewat komponen bersama (halaman tidak disentuh kecuali 3 dashboard): `resources/css/app.css` (token `shadow-raised`, `shadow-glow`, kelas `.panel-canvas`, `.pola-titik`), `Layouts/AuthenticatedLayout.jsx`, `Components/UI/{PageHeader,BentoCard,KpiCard,DataTable,EmptyState,StatusBadge,Button}.jsx`, `chartSetup.js` (Filler, doughnut membulat, helper `gradasiArea`).
+- Dashboard (`Pages/{Admin,Pemdes,Pelaksana}/Dashboard.jsx`): `PageHeader variant="hero"` + satu `KpiCard tone="accent"`; garis Login harian Admin merah bergradasi (`monotone`). Tidak ada perubahan props/data/logika.
+- Verifikasi: `npm run build` OK; screenshot 3 dashboard (1280px) + dashboard 375px + Proyek + Pengeluaran; portal publik tetap (hanya doughnut membulat, global); smoke semua halaman tanpa error JS baru.
+
+### Log Sesi 20 — Panel Tema Gelap Kaca dari Referensi `design_preference` (2026-11-27, hanya UI)
+
+- Acuan **gaya** (bukan isi): `design_preference/01-admin.png`, `02-admin.png`, `03-admin.png`; `notes.md` (palet tetap merah/putih/slate). Aturan lengkap: **`DESIGN-SYSTEM.md` §10 (v4)**, menggantikan §9 untuk panel. Portal publik & Login tidak berubah.
+- Hasil: kanvas gelap bernuansa marun, kartu kaca `rounded-3xl`, sidebar kaca mengambang dengan ikon dalam lingkaran & pil aktif merah, topbar transparan, hero dashboard bergradasi merah dengan sapaan + strip statistik kaca (`HeroStat`, KPI dashboard dipindah ke sini dengan nilai sama), baris tabel berbentuk pil, tombol/tab/pagination pil, input & dropdown kaca, grafik bertema gelap (plugin `temaPanel` di `chartSetup.js`).
+- Diubah: `resources/css/app.css`, `Layouts/AuthenticatedLayout.jsx`, `Components/UI/{BentoCard,KpiCard,PageHeader,DataTable,Form,Button,Tabs,Modal,Pagination,ProgressBar,Callout,FileDropzone,EmptyState,StatusBadge,index}.js(x)`, `Components/{FormTransaksi,TimelineRiwayat,GrafikRencanaRealisasi,Selisih}.jsx`, `chartSetup.js`, semua `Pages/{Admin,Pemdes,Pelaksana,Profile}/**` (kelas warna saja, pemetaan §10.2) + 3 dashboard (hero + `HeroStat`).
+- Bug ditemukan & diperbaiki saat verifikasi: grid grafik tetap terang (default skala Chart.js disalin sebelum `beforeInit` → ditambal per grafik), drawer mobile tertutup masih mengintip 12px (`x: calc(-100% - 1.5rem)`).
+- Verifikasi: build OK; test 91/91; screenshot 3 dashboard, Proyek detail, Anggaran (form + tabel), Riwayat, Tambah proyek, dashboard 375px; smoke semua halaman 1280px tanpa error JS; uji dropdown kustom 15/15.
+
+### Log Sesi 21 — Panel Kembali Putih Dominan, Gaya Referensi Dipertahankan (2026-11-27, hanya UI)
+
+- Permintaan pemilik: "tetap gunakan warna putih". Tema gelap Sesi 20 dibatalkan; gaya referensi `design_preference` dipertahankan dalam versi kaca putih. Aturan: **`DESIGN-SYSTEM.md` §10 (v4.1)**.
+- Hasil: kanvas putih + pendar merah lembut + pola titik; kartu kaca putih `rounded-3xl`; sidebar **gelap** mengambang (satu-satunya permukaan gelap selain strip statistik hero); topbar, tombol sekunder, input, menu dropdown, modal, menu avatar = kaca putih; hero merah + `HeroStat` tetap; baris tabel pil terang; tombol/tab/pagination pil.
+- Diubah: kelas warna `Pages/{Admin,Pemdes,Pelaksana,Profile}/**` + `Components/{FormTransaksi,TimelineRiwayat,GrafikRencanaRealisasi,Selisih}.jsx` dikembalikan ke kelas terang; varian `panel:` gelap di `Components/UI/*` dihapus/diganti versi kaca putih; `AuthenticatedLayout.jsx`; `app.css` (`panel-canvas` & `shadow-raised` terang, `color-scheme: dark` dihapus); `chartSetup.js` (plugin `temaPanel` dihapus).
+- Bug diperbaiki: awalan "Rp"/akhiran "%" tertutup input kaca (`backdrop-blur` membuat konteks tumpukan) → `z-10`.
+
+### Log Sesi 22 — Sidebar Putih & Topbar Tanpa Label Halaman (2026-11-27, hanya UI)
+
+- Permintaan pemilik: sidebar juga putih; label halaman di topbar tidak perlu.
+- `Layouts/AuthenticatedLayout.jsx`: sidebar (desktop & drawer) kaca putih `bg-white/95` + pendar merah lembut, teks/ikon slate, pil aktif merah tetap, logo tanpa alas; breadcrumb topbar dihapus beserta helper `jejak()`, `remah`, impor `ChevronRight` (topbar: tombol menu mobile, "Portal publik", avatar). `DESIGN-SYSTEM.md` §10 diperbarui.
+
+### Log Sesi 23 — Topbar Merah & Hapus Gradasi (2026-11-27, hanya UI)
+
+- Permintaan pemilik: topbar diberi warna; gradasi dikurangi ("terlalu AI slop"). Pilihan pemilik: **topbar merah solid**, banner dashboard **slate-900 solid**. Aturan: `DESIGN-SYSTEM.md` §10.4 (v4.2).
+- Semua `bg-linear-to-*`, pendar blur dekoratif, pola titik bermasker, `shadow-glow`, dan `gradasiArea` dihapus dari panel → warna solid. Diubah: `app.css`, `chartSetup.js`, `AuthenticatedLayout.jsx`, `Components/UI/{PageHeader,BentoCard,KpiCard,Button,Tabs,Pagination,ProgressBar,EmptyState}.jsx`, `Pages/Admin/Dashboard.jsx`.
+- Bug diperbaiki: ikon KPI `critical` di panel tak terlihat (pembersihan Sesi 21 ikut menghapus `panel:text-white` → ikon merah di atas merah); cincin fokus keyboard di topbar merah dibuat putih.
+
+### Log Sesi 24 — Panel Lebih Berwarna & Ikon Penanda (2026-11-27, hanya UI)
+
+- Permintaan pemilik: lebih berwarna (nama kolom berwarna, dll.) dan ikon untuk hal yang perlu ditandai. Aturan: `DESIGN-SYSTEM.md` §10.5.
+- Baru: `Components/UI/ikon.js` (`IKON_DATA`, peta nama data → ikon). Diubah: `DataTable` (kepala merah + ikon kolom), `StatusBadge` (pill semantik + ikon di panel), `PageHeader` (context `IkonHalaman`, ikon halaman otomatis), `BentoCard`/`ChartCard`/`DataTable` (prop `icon`), `Form` (ikon label), `AuthenticatedLayout` (provider ikon halaman, ikon sidebar merah muda), 51 judul kartu di `Pages/{Admin,Pemdes,Pelaksana,Profile}` diberi `icon` (+ impor lucide).
+
+### Log Sesi 25 — Elemen Hitam Panel → Merah (2026-11-27, hanya UI)
+
+- Permintaan pemilik: elemen UI hitam ikut warna primer merah, gaya sama, tetap modern. Aturan: `DESIGN-SYSTEM.md` §10.6.
+- Diubah: `chartSetup.js` (+ `WARNA_PANEL` skala merah), grafik panel (`Pages/{Admin,Pemdes,Pelaksana}/Dashboard.jsx`, `Pemdes/Keuangan/Anggaran.jsx`, `Components/GrafikRencanaRealisasi.jsx`) memakai `WARNA_PANEL`; `PageHeader` (hero & `HeroStat` merah), `StatusBadge` (Berjalan merah), `ProgressBar`, `TimelineRiwayat`. Teks gelap, scrim, Lightbox, dan portal publik tidak diubah.
+
+### Log Sesi 26 — Hitam → Merah di Portal Publik & Login (2026-11-28, hanya UI)
+
+- Permintaan pemilik: terapkan perubahan Sesi 25 ke halaman publik. Aturan: `DESIGN-SYSTEM.md` §10.7.
+- `chartSetup.js`: `WARNA_CHART` kini skala merah untuk semua halaman, `WARNA_PANEL` dihapus (pemakai panel dikembalikan ke `WARNA_CHART`), tooltip merah tua. Komponen: `BentoCard` (inverse merah tua), `StatusBadge` (titik Berjalan merah), `ProgressBar`, `Pagination`, `Callout` (info). Halaman: `Public/Home.jsx`, `Public/Pengaduan/Cek.jsx`, `Public/Proyek/Show.jsx`, `Public/Peta.jsx`, `Layouts/PublicLayout.jsx` (footer), `Auth/Login.jsx`; `app.css` (penanda peta); `ikon.js` (`login`).

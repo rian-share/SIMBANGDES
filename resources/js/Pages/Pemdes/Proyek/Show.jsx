@@ -5,7 +5,7 @@ import TimelineRiwayat from '@/Components/TimelineRiwayat';
 import { BentoCard, BentoGrid, Button, DataTable, EmptyState, KpiCard, Money, PageHeader, ProgressBar, StatusBadge, formatPersen, formatRupiah, formatTanggal } from '@/Components/UI';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { Link } from '@inertiajs/react';
-import { Banknote, Gauge, History, Pencil, PiggyBank, Wallet } from 'lucide-react';
+import { Banknote, ChartColumn, FileText, FolderKanban, Gauge, History, Images, ListChecks, Pencil, PiggyBank, Receipt, TriangleAlert, Wallet } from 'lucide-react';
 import { useState } from 'react';
 
 const TAHAP = ['Sebelum', 'Saat', 'Sesudah'];
@@ -46,7 +46,7 @@ export default function Show({ proyek, anggaran, rencana = { baris: [], total: {
             />
 
             <BentoGrid stagger>
-                <BentoCard span="hero" title="Ringkasan proyek" action={<StatusBadge status={proyek.status_proyek} />}>
+                <BentoCard span="hero" icon={FolderKanban} title="Ringkasan proyek" action={<StatusBadge status={proyek.status_proyek} />}>
                     <dl className="grid gap-4 text-sm sm:grid-cols-3">
                         <div><dt className="text-xs text-slate-500">Pelaksana</dt><dd className="mt-0.5 font-medium text-slate-900">{proyek.pelaksana?.nama_lengkap ?? '-'}</dd></div>
                         <div><dt className="text-xs text-slate-500">Mulai</dt><dd className="mt-0.5 font-medium tabular-nums text-slate-900">{formatTanggal(proyek.tanggal_mulai)}</dd></div>
@@ -59,7 +59,7 @@ export default function Show({ proyek, anggaran, rencana = { baris: [], total: {
                     </div>
                 </BentoCard>
 
-                <BentoCard span="highlight" title="Risiko jadwal" action={<StatusBadge status={risiko.level} />}>
+                <BentoCard span="highlight" icon={TriangleAlert} title="Risiko jadwal" action={<StatusBadge status={risiko.level} />}>
                     <p className="text-sm text-slate-600">Deviasi progres <b className={`font-medium tabular-nums ${Number(risiko.deviasi) < 0 ? 'text-red-600' : 'text-slate-900'}`}>{formatPersen(risiko.deviasi)}</b> terhadap target jadwal.</p>
                     <div className="mt-5 flex flex-col gap-2">
                         <Button variant="secondary" icon={History} href={route('pemdes.riwayat.index', { proyek: proyek.id })}>Lihat riwayat</Button>
@@ -74,17 +74,17 @@ export default function Show({ proyek, anggaran, rencana = { baris: [], total: {
                     <KpiCard label="Progres fisik" icon={Gauge} tone={terlambat ? 'critical' : 'default'} value={Number(proyek.progres_aktual) || 0} format={formatPersen} />
                 </div>
 
-                <BentoCard span="chart" title="Rencana vs realisasi" action={<Link href={route('pemdes.keuangan.rencana-realisasi', { proyek: proyek.id })} className={tautan}>Detail</Link>}>
+                <BentoCard span="chart" icon={ChartColumn} title="Rencana vs realisasi" action={<Link href={route('pemdes.keuangan.rencana-realisasi', { proyek: proyek.id })} className={tautan}>Detail</Link>}>
                     {rencana.baris.length === 0 ? <EmptyState title="Belum ada rincian komponen rencana" /> : <GrafikRencanaRealisasi baris={rencana.baris} />}
                 </BentoCard>
 
-                <BentoCard span="list" title="Riwayat terbaru" action={<Link href={route('pemdes.riwayat.index', { proyek: proyek.id })} className={tautan}>Lihat semua</Link>}>
+                <BentoCard span="list" icon={History} title="Riwayat terbaru" action={<Link href={route('pemdes.riwayat.index', { proyek: proyek.id })} className={tautan}>Lihat semua</Link>}>
                     <TimelineRiwayat items={riwayat} />
                 </BentoCard>
 
-                {rencana.baris.length > 0 && <DataTable title="Rincian per komponen" columns={kolomRencana} rows={rencana.baris} rowKey="komponen" />}
+                {rencana.baris.length > 0 && <DataTable icon={ListChecks} title="Rincian per komponen" columns={kolomRencana} rows={rencana.baris} rowKey="komponen" />}
 
-                <BentoCard span="list" title="Laporan progres" description="5 laporan terakhir">
+                <BentoCard span="list" icon={FileText} title="Laporan progres" description="5 laporan terakhir">
                     {laporan.length === 0 ? <EmptyState title="Belum ada laporan" /> : (
                         <ul className="divide-y divide-slate-100 text-sm">
                             {laporan.map((l) => (
@@ -101,7 +101,7 @@ export default function Show({ proyek, anggaran, rencana = { baris: [], total: {
                     )}
                 </BentoCard>
 
-                <BentoCard span="chart" title="Dokumentasi 3 tahap" description="Sebelum, Saat, Sesudah">
+                <BentoCard span="chart" icon={Images} title="Dokumentasi 3 tahap" description="Sebelum, Saat, Sesudah">
                     {foto.length === 0 ? <EmptyState title="Belum ada dokumentasi foto" /> : (
                         <div className="grid gap-5 sm:grid-cols-3">
                             {TAHAP.map((t) => (
@@ -122,7 +122,7 @@ export default function Show({ proyek, anggaran, rencana = { baris: [], total: {
                 </BentoCard>
 
                 <DataTable
-                    title="Pengeluaran terakhir"
+                    icon={Receipt} title="Pengeluaran terakhir"
                     action={<Link href={route('pemdes.keuangan.pengeluaran', { proyek: proyek.id })} className={tautan}>Lihat semua</Link>}
                     columns={kolomTransaksi}
                     rows={transaksi}

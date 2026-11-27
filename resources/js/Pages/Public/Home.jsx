@@ -11,18 +11,18 @@ export default function Home({ statistik, anggaran, terbaru = [], berita = [] })
     return (
         <PublicLayout title="Beranda">
             <BentoGrid stagger>
-                {/* Satu-satunya kartu gelap di halaman (§1): hero. */}
+                {/* Kartu sorotan merah: hero (§10.7). */}
                 <BentoCard span="hero" variant="inverse" className="flex flex-col justify-center md:!p-12">
-                    <p className="text-xs font-semibold uppercase tracking-[0.08em] text-slate-400">Portal transparansi desa</p>
+                    <p className="text-xs font-semibold uppercase tracking-[0.08em] text-red-100">Portal transparansi desa</p>
                     <h1 className="mt-4 max-w-2xl font-display text-4xl font-bold leading-[1.08] tracking-tight text-white md:text-5xl lg:text-6xl">
                         Pembangunan desa, terbuka untuk dipantau siapa saja.
                     </h1>
-                    <p className="mt-5 max-w-xl text-base leading-7 text-slate-300 md:text-lg md:leading-8">
+                    <p className="mt-5 max-w-xl text-base leading-7 text-red-50 md:text-lg md:leading-8">
                         Lihat proyek yang sedang berjalan, serapan anggarannya, dan sampaikan pengaduan langsung, tanpa perlu mendaftar.
                     </p>
                     <div className="mt-8 flex flex-wrap gap-3">
-                        <Button href={route('proyek.publik')} icon={FolderKanban}>Lihat katalog proyek</Button>
-                        <Button href={route('peta')} variant="secondary" icon={Map} className="!border-white/15 !bg-white/10 !text-white hover:!bg-white/15">Buka peta</Button>
+                        <Button href={route('proyek.publik')} icon={FolderKanban} className="!bg-white !text-red-700 hover:!bg-red-50">Lihat katalog proyek</Button>
+                        <Button href={route('peta')} variant="secondary" icon={Map} className="!border-white/25 !bg-white/10 !text-white hover:!bg-white/20">Buka peta</Button>
                     </div>
                 </BentoCard>
 

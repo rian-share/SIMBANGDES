@@ -1,9 +1,9 @@
-import { ArcElement, BarController, BarElement, CategoryScale, Chart as ChartJS, DoughnutController, Legend, LineController, LineElement, LinearScale, PointElement, Tooltip } from 'chart.js';
+import { ArcElement, BarController, BarElement, CategoryScale, Chart as ChartJS, DoughnutController, Filler, Legend, LineController, LineElement, LinearScale, PointElement, Tooltip } from 'chart.js';
 import { formatRupiah } from '@/Components/UI/format';
 
 // Registrasi & default Chart.js dipusatkan di sini; impor sekali dari halaman ber-chart.
 // Controller didaftarkan di sini (bukan menunggu react-chartjs-2) agar default dataset di bawah sudah ada saat modul dimuat.
-ChartJS.register(ArcElement, BarController, BarElement, DoughnutController, CategoryScale, LinearScale, LineController, LineElement, PointElement, Tooltip, Legend);
+ChartJS.register(ArcElement, BarController, BarElement, DoughnutController, CategoryScale, Filler, LinearScale, LineController, LineElement, PointElement, Tooltip, Legend);
 
 const d = ChartJS.defaults;
 d.font.family = "'Source Sans 3', ui-sans-serif, system-ui, sans-serif";
@@ -25,9 +25,9 @@ d.plugins.legend.align = 'start';
 Object.assign(d.plugins.legend.labels, { usePointStyle: true, pointStyle: 'circle', boxWidth: 6, boxHeight: 6, padding: 16 });
 
 Object.assign(d.plugins.tooltip, {
-    backgroundColor: '#0f172a',
+    backgroundColor: '#7f1d1d',
     titleColor: '#ffffff',
-    bodyColor: '#cbd5e1',
+    bodyColor: '#fecaca',
     titleFont: { weight: '600' },
     padding: 10,
     cornerRadius: 8,
@@ -48,16 +48,21 @@ d.datasets.bar.categoryPercentage = 0.6;
 d.datasets.bar.barPercentage = 0.85;
 Object.assign(d.elements.line, { borderWidth: 2, tension: 0.35 });
 Object.assign(d.elements.point, { radius: 0, hoverRadius: 4, hitRadius: 12 });
-d.elements.arc.borderWidth = 0;
+Object.assign(d.elements.arc, { borderWidth: 0, borderRadius: 6 });
+d.datasets.doughnut.spacing = 3;
+d.datasets.doughnut.hoverOffset = 6;
 d.datasets.doughnut.cutout = '74%';
 
-/** Palet tunggal: merah = sorotan kritis, gelap = data utama, muda = pembanding. */
+/**
+ * Palet tunggal skala merah (DESIGN-SYSTEM §10.6–10.7): gelap = data utama red-600, muda = pembanding red-300,
+ * pudar = latar red-100, merah & tengah = kritis / seri ketiga red-900 (tak pernah muncul bersama).
+ */
 export const WARNA_CHART = {
-    merah: '#dc2626',
-    gelap: '#1e293b',
-    muda: '#cbd5e1',
-    tengah: '#64748b',
-    pudar: '#e2e8f0',
+    merah: '#7f1d1d',
+    gelap: '#dc2626',
+    muda: '#fca5a5',
+    tengah: '#7f1d1d',
+    pudar: '#fee2e2',
 };
 
 export const tickRupiah = (nilai) => formatRupiah(nilai, { ringkas: true });

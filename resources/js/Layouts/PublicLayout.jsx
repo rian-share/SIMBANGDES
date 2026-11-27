@@ -33,7 +33,7 @@ const aktifItem = (it) => (it.anak ? it.anak.some(aktifItem) : route().current(i
 const tujuan = (it) => route(it.href ?? it.rute);
 const semuaTautan = MENU.flatMap((it) => it.anak ?? [it]);
 
-const kelasTautanFooter = 'text-slate-300 transition-colors hover:text-white';
+const kelasTautanFooter = 'text-red-50 transition-colors hover:text-white';
 
 export default function PublicLayout({ title, children }) {
     const { user } = usePage().props.auth;
@@ -212,7 +212,7 @@ export default function PublicLayout({ title, children }) {
                     {children}
                 </m.main>
 
-                <footer className="bg-slate-900 text-slate-300">
+                <footer className="bg-red-700 text-red-50">
                     <div className="mx-auto grid max-w-[1280px] gap-10 px-4 py-14 md:grid-cols-12 md:px-6 lg:px-8">
                         <div className="md:col-span-6">
                             <div className="flex items-center gap-2.5">
@@ -222,12 +222,12 @@ export default function PublicLayout({ title, children }) {
                             <p className="mt-5 max-w-md font-display text-xl font-semibold leading-snug tracking-tight text-white">
                                 Pembangunan desa yang dapat dipantau oleh siapa saja.
                             </p>
-                            <p className="mt-3 max-w-md text-sm leading-6 text-slate-400">
+                            <p className="mt-3 max-w-md text-sm leading-6 text-red-100">
                                 Sistem Informasi Manajemen Pembangunan dan Transparansi Desa. Data proyek, anggaran, dan pengaduan dapat diakses tanpa perlu mendaftar.
                             </p>
                         </div>
                         <div className="md:col-span-3">
-                            <p className="text-xs font-semibold uppercase tracking-[0.08em] text-slate-400">Portal</p>
+                            <p className="text-xs font-semibold uppercase tracking-[0.08em] text-red-200">Portal</p>
                             <ul className="mt-4 space-y-2.5 text-sm">
                                 <li><Link href={route('beranda')} className={kelasTautanFooter}>Beranda</Link></li>
                                 {semuaTautan.filter((it) => !['beranda', 'pengaduan.cek'].includes(it.rute)).map((it) => (
@@ -236,7 +236,7 @@ export default function PublicLayout({ title, children }) {
                             </ul>
                         </div>
                         <div className="md:col-span-3">
-                            <p className="text-xs font-semibold uppercase tracking-[0.08em] text-slate-400">Layanan</p>
+                            <p className="text-xs font-semibold uppercase tracking-[0.08em] text-red-200">Layanan</p>
                             <ul className="mt-4 space-y-2.5 text-sm">
                                 <li><Link href={route('pengaduan.create')} className={`inline-flex items-center gap-1 ${kelasTautanFooter}`}>Sampaikan pengaduan <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link></li>
                                 <li><Link href={route('pengaduan.cek')} className={kelasTautanFooter}>Cek status tiket</Link></li>
@@ -244,8 +244,8 @@ export default function PublicLayout({ title, children }) {
                             </ul>
                         </div>
                     </div>
-                    <div className="border-t border-white/10">
-                        <p className="mx-auto max-w-[1280px] px-4 py-5 text-xs text-slate-400 md:px-6 lg:px-8">&copy; <span className="tabular-nums">{new Date().getFullYear()}</span> SIMBANGDES</p>
+                    <div className="border-t border-white/15">
+                        <p className="mx-auto max-w-[1280px] px-4 py-5 text-xs text-red-100 md:px-6 lg:px-8">&copy; <span className="tabular-nums">{new Date().getFullYear()}</span> SIMBANGDES</p>
                     </div>
                 </footer>
             </div>

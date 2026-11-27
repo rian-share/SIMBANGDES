@@ -3,7 +3,7 @@ import Selisih from '@/Components/Selisih';
 import { BentoCard, BentoGrid, Button, DataTable, FormInput, KpiCard, Money, PageHeader, ProgressBar, StatusBadge, formatPersen, formatRupiah, formatTanggal } from '@/Components/UI';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { router, useForm } from '@inertiajs/react';
-import { Paperclip, Pencil, Trash2 } from 'lucide-react';
+import { ListChecks, ListPlus, Paperclip, Pencil, PencilLine, Receipt, Trash2, Wallet } from 'lucide-react';
 import { useState } from 'react';
 
 export default function Show({ proyek, anggaran, transaksi = [], komponen = [], rencana = { baris: [], total: { rencana: '0' } } }) {
@@ -34,7 +34,7 @@ export default function Show({ proyek, anggaran, transaksi = [], komponen = [], 
             render: (t) => (
                 <span>
                     {t.uraian}
-                    {t.bukti_transaksi && <a href={`/storage/${t.bukti_transaksi}`} target="_blank" rel="noreferrer" aria-label="Lihat bukti" className="ml-2 inline-block align-middle text-slate-500 hover:text-red-600"><Paperclip className="h-3.5 w-3.5" /></a>}
+                    {t.bukti_transaksi && <a href={`/storage/${t.bukti_transaksi}`} target="_blank" rel="noreferrer" aria-label="Lihat bukti" className="ml-2 inline-block align-middle text-slate-500 hover:text-red-700"><Paperclip className="h-3.5 w-3.5" /></a>}
                 </span>
             ),
         },
@@ -59,7 +59,7 @@ export default function Show({ proyek, anggaran, transaksi = [], komponen = [], 
             />
 
             <BentoGrid stagger>
-                <BentoCard span="hero" title="Ringkasan anggaran">
+                <BentoCard span="hero" icon={Wallet} title="Ringkasan anggaran">
                     <div className="grid gap-5 sm:grid-cols-3">
                         <div><p className="text-[13px] text-slate-500">Pagu</p><p className="mt-1 text-xl font-semibold tracking-tight text-slate-900"><Money value={anggaran.pagu_anggaran} /></p></div>
                         <div><p className="text-[13px] text-slate-500">Realisasi</p><p className="mt-1 text-xl font-semibold tracking-tight text-slate-900"><Money value={anggaran.total_realisasi} /></p></div>
@@ -69,7 +69,7 @@ export default function Show({ proyek, anggaran, transaksi = [], komponen = [], 
                     <p className="mt-2 flex items-center gap-2 text-sm text-slate-500"><span className="tabular-nums">Serapan {formatPersen(serapan)}</span>{serapan >= 85 && <StatusBadge status="Waspada" />}</p>
                 </BentoCard>
 
-                <BentoCard span="highlight" title="Ubah pagu">
+                <BentoCard span="highlight" icon={PencilLine} title="Ubah pagu">
                     <form onSubmit={(e) => { e.preventDefault(); pagu.patch(route('pemdes.anggaran.update', proyek.id), { preserveScroll: true }); }} className="space-y-5">
                         <FormInput id="sumber_dana" label="Sumber dana" value={pagu.data.sumber_dana} onChange={(e) => pagu.setData('sumber_dana', e.target.value)} error={pagu.errors.sumber_dana} />
                         <FormInput id="pagu_anggaran" label="Pagu anggaran" prefix="Rp" type="number" step="0.01" inputMode="decimal" value={pagu.data.pagu_anggaran} onChange={(e) => pagu.setData('pagu_anggaran', e.target.value)} error={pagu.errors.pagu_anggaran} />
@@ -79,7 +79,7 @@ export default function Show({ proyek, anggaran, transaksi = [], komponen = [], 
 
                 <DataTable
                     span="hero"
-                    title="Transaksi pengeluaran"
+                    icon={Receipt} title="Transaksi pengeluaran"
                     columns={kolomTransaksi}
                     rows={transaksi}
                     empty={{ title: 'Belum ada transaksi' }}
@@ -89,13 +89,13 @@ export default function Show({ proyek, anggaran, transaksi = [], komponen = [], 
                     ]}
                 />
 
-                <BentoCard span="highlight" title={diubah ? 'Ubah pengeluaran' : 'Catat pengeluaran'}>
+                <BentoCard span="highlight" icon={Receipt} title={diubah ? 'Ubah pengeluaran' : 'Catat pengeluaran'}>
                     <FormTransaksi key={diubah?.id ?? 'baru'} proyekId={proyek.id} komponen={komponen} transaksi={diubah} onSelesai={() => setDiubah(null)} />
                 </BentoCard>
 
                 <DataTable
                     span="chart"
-                    title="Rincian komponen rencana"
+                    icon={ListChecks} title="Rincian komponen rencana"
                     description={`Belum dialokasikan: ${formatRupiah(belumDialokasi)}`}
                     columns={kolomKomponen}
                     rows={komponen}
@@ -106,7 +106,7 @@ export default function Show({ proyek, anggaran, transaksi = [], komponen = [], 
                     ]}
                 />
 
-                <BentoCard span="list" title={komponenDiubah ? 'Ubah komponen' : 'Tambah komponen'}>
+                <BentoCard span="list" icon={ListPlus} title={komponenDiubah ? 'Ubah komponen' : 'Tambah komponen'}>
                     <form onSubmit={simpanKomponen} className="space-y-5">
                         <FormInput id="nama_komponen" label="Nama komponen" list="saran-komponen" value={formKomponen.data.nama_komponen} onChange={(e) => formKomponen.setData('nama_komponen', e.target.value)} error={formKomponen.errors.nama_komponen} />
                         <datalist id="saran-komponen">{['Material', 'Tenaga Kerja', 'Transportasi', 'Peralatan', 'Lain-lain'].map((n) => <option key={n} value={n} />)}</datalist>

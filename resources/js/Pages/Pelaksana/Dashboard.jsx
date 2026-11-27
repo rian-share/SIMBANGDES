@@ -1,7 +1,7 @@
-import { AnimatedNumber, BentoCard, BentoGrid, Button, ChartCard, EmptyState, KpiCard, PageHeader } from '@/Components/UI';
+import { AnimatedNumber, BentoCard, BentoGrid, Button, ChartCard, EmptyState, HeroStat, PageHeader } from '@/Components/UI';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { WARNA_CHART, potongLabel } from '@/chartSetup';
-import { FileWarning, FolderKanban, HardHat } from 'lucide-react';
+import { ChartBar, ChartPie, FileWarning, FolderKanban, HardHat } from 'lucide-react';
 import { Bar, Doughnut } from 'react-chartjs-2';
 
 const WARNA = { Menunggu: WARNA_CHART.muda, Disetujui: WARNA_CHART.gelap, Ditolak: WARNA_CHART.merah };
@@ -14,14 +14,14 @@ export default function Dashboard({ proyek = [], statusLaporan = [], perluRevisi
 
     return (
         <AuthenticatedLayout title="Dashboard Pelaksana" hideTitle>
-            <PageHeader eyebrow="Pelaksana proyek" title="Dashboard" description="Progres proyek yang ditugaskan dan status laporan Anda." />
+            <PageHeader variant="hero" eyebrow="Pelaksana proyek" title="Dashboard" description="Progres proyek yang ditugaskan dan status laporan Anda.">
+                <HeroStat label="Proyek ditugaskan" icon={FolderKanban} value={proyek.length} />
+                <HeroStat label="Proyek aktif" icon={HardHat} value={aktif} />
+                <HeroStat label="Perlu revisi" icon={FileWarning} value={perluRevisi.length} tone={perluRevisi.length ? 'critical' : 'default'} />
+            </PageHeader>
 
             <BentoGrid stagger>
-                <KpiCard span="kpi3" label="Proyek ditugaskan" icon={FolderKanban} value={proyek.length} />
-                <KpiCard span="kpi3" label="Proyek aktif" icon={HardHat} value={aktif} />
-                <KpiCard span="kpi3" label="Perlu revisi" icon={FileWarning} value={perluRevisi.length} tone={perluRevisi.length ? 'critical' : 'default'} />
-
-                <BentoCard span="chart" title="Progres fisik per proyek" description="Aktual dibanding target (%)">
+                <BentoCard span="chart" icon={ChartBar} title="Progres fisik per proyek" description="Aktual dibanding target (%)">
                     {proyek.length === 0 ? (
                         <EmptyState title="Belum ada proyek yang ditugaskan" />
                     ) : (
@@ -47,7 +47,7 @@ export default function Dashboard({ proyek = [], statusLaporan = [], perluRevisi
 
                 <ChartCard
                     span="list"
-                    title="Status laporan"
+                    icon={ChartPie} title="Status laporan"
                     label={`Status ${totalLaporan} laporan`}
                     center={totalLaporan > 0 && <span className="text-center"><AnimatedNumber value={totalLaporan} className="block font-display text-3xl font-semibold tracking-tight text-slate-900" /><span className="text-[13px] text-slate-500">laporan</span></span>}
                 >
@@ -56,7 +56,7 @@ export default function Dashboard({ proyek = [], statusLaporan = [], perluRevisi
                     )}
                 </ChartCard>
 
-                <BentoCard span="full" title="Laporan perlu revisi" description="Ditolak Pemdes. Perbaiki lalu kirim ulang.">
+                <BentoCard span="full" icon={FileWarning} title="Laporan perlu revisi" description="Ditolak Pemdes. Perbaiki lalu kirim ulang.">
                     {perluRevisi.length === 0 ? (
                         <EmptyState title="Tidak ada laporan ditolak" />
                     ) : (

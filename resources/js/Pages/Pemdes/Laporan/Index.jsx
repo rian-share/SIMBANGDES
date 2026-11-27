@@ -75,7 +75,7 @@ export default function Index({ laporan, filter }) {
                         )}
 
                         {l.status_verifikasi === 'Menunggu' && (
-                            <div className="mt-5 flex flex-wrap gap-2 border-t border-slate-100 pt-5">
+                            <div className="mt-5 flex flex-wrap gap-2 border-t border-slate-200 pt-5">
                                 <Button onClick={() => router.post(route('pemdes.laporan.approve', l.id), {}, { preserveScroll: true })}>Setujui</Button>
                                 <Button variant="secondary" onClick={() => setTolak(l)}>Tolak</Button>
                             </div>

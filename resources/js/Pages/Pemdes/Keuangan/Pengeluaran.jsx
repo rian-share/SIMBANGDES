@@ -2,7 +2,7 @@ import FormTransaksi from '@/Components/FormTransaksi';
 import { BentoCard, BentoGrid, DataTable, EmptyState, FilterBar, FormInput, FormSelect, PageHeader, formatRupiah, formatTanggal } from '@/Components/UI';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { Link, router } from '@inertiajs/react';
-import { Paperclip, Pencil, Trash2 } from 'lucide-react';
+import { Paperclip, Pencil, Receipt, Trash2 } from 'lucide-react';
 import { useState } from 'react';
 
 export default function Pengeluaran({ transaksi, filter = {}, proyekPilihan = [], namaKomponen = [] }) {
@@ -24,11 +24,11 @@ export default function Pengeluaran({ transaksi, filter = {}, proyekPilihan = []
             render: (t) => (
                 <span>
                     {t.uraian}
-                    {t.bukti_transaksi && <a href={`/storage/${t.bukti_transaksi}`} target="_blank" rel="noreferrer" aria-label="Lihat bukti" className="ml-2 inline-block align-middle text-slate-500 hover:text-red-600"><Paperclip className="h-3.5 w-3.5" /></a>}
+                    {t.bukti_transaksi && <a href={`/storage/${t.bukti_transaksi}`} target="_blank" rel="noreferrer" aria-label="Lihat bukti" className="ml-2 inline-block align-middle text-slate-500 hover:text-red-700"><Paperclip className="h-3.5 w-3.5" /></a>}
                 </span>
             ),
         },
-        { key: 'proyek', header: 'Proyek', render: (t) => <Link href={route('pemdes.proyek.show', t.anggaran.proyek_id)} className="hover:text-red-600">{t.anggaran.proyek.nama_proyek}</Link> },
+        { key: 'proyek', header: 'Proyek', render: (t) => <Link href={route('pemdes.proyek.show', t.anggaran.proyek_id)} className="hover:text-red-700">{t.anggaran.proyek.nama_proyek}</Link> },
         { key: 'komponen', header: 'Jenis', render: (t) => t.komponen?.nama_komponen ?? 'Tanpa komponen' },
         { key: 'nominal', header: 'Nominal', align: 'right', render: (t) => formatRupiah(t.nominal) },
     ];
@@ -65,7 +65,7 @@ export default function Pengeluaran({ transaksi, filter = {}, proyekPilihan = []
                     ]}
                 />
 
-                <BentoCard span="highlight" title={diubah ? 'Ubah pengeluaran' : 'Catat pengeluaran'} className="lg:sticky lg:top-20 lg:self-start">
+                <BentoCard span="highlight" icon={Receipt} title={diubah ? 'Ubah pengeluaran' : 'Catat pengeluaran'} className="lg:sticky lg:top-20 lg:self-start">
                     <FormSelect id="proyek_form" label="Proyek" value={proyekAktif} disabled={diubah !== null} onChange={(e) => setProyekForm(e.target.value)} className="mb-5">
                         <option value="">Pilih proyek…</option>
                         {proyekPilihan.map((p) => <option key={p.id} value={p.id}>{p.nama_proyek}</option>)}

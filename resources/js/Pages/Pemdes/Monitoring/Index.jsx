@@ -1,12 +1,13 @@
 import { BentoGrid, DataTable, KpiCard, PageHeader, StatusBadge, formatPersen, formatTanggal } from '@/Components/UI';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
+import { TriangleAlert } from 'lucide-react';
 import { Link } from '@inertiajs/react';
 
 export default function Index({ proyek = [] }) {
     const hitung = (level) => proyek.filter((p) => p.risiko === level).length;
 
     const kolom = [
-        { key: 'nama_proyek', header: 'Proyek', primary: true, render: (p) => <Link href={route('pemdes.proyek.show', p.id)} className="hover:text-red-600">{p.nama_proyek}</Link> },
+        { key: 'nama_proyek', header: 'Proyek', primary: true, render: (p) => <Link href={route('pemdes.proyek.show', p.id)} className="hover:text-red-700">{p.nama_proyek}</Link> },
         { key: 'risiko', header: 'Risiko', badge: true, render: (p) => <StatusBadge status={p.risiko} /> },
         { key: 'pelaksana', header: 'Pelaksana', hideBelow: 'lg' },
         { key: 'status_proyek', header: 'Status', render: (p) => <StatusBadge status={p.status_proyek} /> },
@@ -25,7 +26,7 @@ export default function Index({ proyek = [] }) {
                 <KpiCard span="kpi3" label="Waspada" value={hitung('Waspada')} />
                 <KpiCard span="kpi3" label="Kritis" value={hitung('Kritis')} tone={hitung('Kritis') > 0 ? 'critical' : 'default'} />
 
-                <DataTable title="Pemantauan keterlambatan proyek" columns={kolom} rows={proyek} empty={{ title: 'Belum ada proyek' }} />
+                <DataTable icon={TriangleAlert} title="Pemantauan keterlambatan proyek" columns={kolom} rows={proyek} empty={{ title: 'Belum ada proyek' }} />
             </BentoGrid>
         </AuthenticatedLayout>
     );

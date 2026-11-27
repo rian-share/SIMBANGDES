@@ -3,9 +3,9 @@ import Stagger from '@/Components/UI/Stagger';
 import { History } from 'lucide-react';
 
 const WARNA_TITIK = {
-    Create: 'bg-slate-800',
-    Update: 'bg-slate-400',
-    Delete: 'bg-red-600',
+    Create: 'bg-red-600',
+    Update: 'bg-red-300',
+    Delete: 'bg-red-900',
     Disetujui: 'bg-emerald-500',
     Ditolak: 'bg-red-600',
 };

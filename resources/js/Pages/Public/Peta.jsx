@@ -73,8 +73,8 @@ export default function Peta({ proyek = [] }) {
                                             </ul>
                                         )}
                                         <div className="flex items-center gap-4 border-t border-slate-100 px-4 py-2.5 text-xs text-slate-500">
-                                            <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-slate-900" aria-hidden="true" />Normal</span>
-                                            <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-red-600" aria-hidden="true" />Terlambat</span>
+                                            <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-red-600" aria-hidden="true" />Normal</span>
+                                            <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-red-900" aria-hidden="true" />Terlambat</span>
                                         </div>
                                     </div>
                                 )}

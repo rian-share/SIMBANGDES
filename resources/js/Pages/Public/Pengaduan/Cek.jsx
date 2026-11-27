@@ -28,13 +28,13 @@ function Tahapan({ status, dibuat, diperbarui }) {
 
                 return (
                     <li key={t} className="relative flex gap-4 pb-7 last:pb-0">
-                        {!terakhir && <span className={`absolute left-[11px] top-6 h-[calc(100%-1.5rem)] w-px ${i < indeks ? 'bg-slate-900' : 'bg-slate-200'}`} aria-hidden="true" />}
+                        {!terakhir && <span className={`absolute left-[11px] top-6 h-[calc(100%-1.5rem)] w-px ${i < indeks ? 'bg-red-600' : 'bg-slate-200'}`} aria-hidden="true" />}
                         <span
                             className={`relative z-10 grid h-6 w-6 shrink-0 place-items-center rounded-full ${
-                                selesai ? (kritis ? 'bg-red-600 text-white' : 'bg-slate-900 text-white') : kini ? 'border-2 border-slate-900 bg-white' : 'border border-slate-300 bg-white'
+                                selesai ? (kritis ? 'bg-red-900 text-white' : 'bg-red-600 text-white') : kini ? 'border-2 border-red-600 bg-white' : 'border border-slate-300 bg-white'
                             }`}
                         >
-                            {selesai ? <Check className="h-3.5 w-3.5" aria-hidden="true" /> : kini ? <span className="h-2 w-2 rounded-full bg-slate-900" /> : null}
+                            {selesai ? <Check className="h-3.5 w-3.5" aria-hidden="true" /> : kini ? <span className="h-2 w-2 rounded-full bg-red-600" /> : null}
                         </span>
                         <div className="min-w-0 -mt-0.5">
                             <p className={`text-sm font-medium ${i <= indeks ? 'text-slate-900' : 'text-slate-500'}`}>{t}</p>

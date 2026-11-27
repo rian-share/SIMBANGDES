@@ -10,7 +10,7 @@ export { FormCheckbox, FormInput, FormSelect, FormTextarea, controlClass } from 
 export { default as KpiCard } from './KpiCard';
 export { default as Modal, ConfirmProvider, useConfirm } from './Modal';
 export { default as Money } from './Money';
-export { default as PageHeader } from './PageHeader';
+export { HeroStat, default as PageHeader } from './PageHeader';
 export { default as Pagination } from './Pagination';
 export { default as ProgressBar } from './ProgressBar';
 export { default as StatusBadge } from './StatusBadge';

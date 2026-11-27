@@ -1,5 +1,6 @@
 import { BentoCard, BentoGrid, Button, FileDropzone, FormCheckbox, FormInput, FormSelect, FormTextarea, PageHeader } from '@/Components/UI';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
+import { Globe, Image, Newspaper } from 'lucide-react';
 import { useForm } from '@inertiajs/react';
 
 export default function Form({ berita = null }) {
@@ -24,7 +25,7 @@ export default function Form({ berita = null }) {
 
             <form onSubmit={submit}>
                 <BentoGrid stagger>
-                    <BentoCard span="hero" title="Isi berita">
+                    <BentoCard span="hero" icon={Newspaper} title="Isi berita">
                         <div className="space-y-5">
                             <FormInput id="judul" label="Judul" required value={data.judul} onChange={set('judul')} error={errors.judul} />
                             <FormSelect id="kategori" label="Kategori" value={data.kategori} onChange={set('kategori')} error={errors.kategori}>
@@ -34,14 +35,14 @@ export default function Form({ berita = null }) {
                             <FormTextarea id="ringkasan" label="Ringkasan" required rows={3} maxLength={300} hint={`${data.ringkasan.length}/300 karakter`} value={data.ringkasan} onChange={set('ringkasan')} error={errors.ringkasan} />
                             <FormTextarea id="konten" label="Konten" required rows={14} hint="Pisahkan paragraf dengan baris kosong." value={data.konten} onChange={set('konten')} error={errors.konten} />
                         </div>
-                        <div className="mt-6 flex justify-end gap-2 border-t border-slate-100 pt-5">
+                        <div className="mt-6 flex justify-end gap-2 border-t border-slate-200 pt-5">
                             <Button variant="secondary" href={route('pemdes.berita.index')}>Batal</Button>
                             <Button type="submit" disabled={processing} loading={processing}>Simpan</Button>
                         </div>
                     </BentoCard>
 
                     <div className="space-y-5 md:col-span-6 lg:col-span-4">
-                        <BentoCard title="Gambar sampul">
+                        <BentoCard icon={Image} title="Gambar sampul">
                             <FileDropzone
                                 id="gambar_cover"
                                 accept=".jpg,.jpeg,.png,.webp"
@@ -53,7 +54,7 @@ export default function Form({ berita = null }) {
                             />
                         </BentoCard>
 
-                        <BentoCard title="Publikasi">
+                        <BentoCard icon={Globe} title="Publikasi">
                             <FormCheckbox id="is_published" label="Terbitkan di portal publik" checked={data.is_published} onChange={(e) => setData('is_published', e.target.checked)} />
                             {ubah && <p className="mt-3 break-all text-xs text-slate-500">Tautan: /berita/{berita.slug}</p>}
                         </BentoCard>

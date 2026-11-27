@@ -1,5 +1,6 @@
 import { BentoCard, BentoGrid, Button, FormInput, FormSelect, PageHeader } from '@/Components/UI';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
+import { KeyRound, UserRound } from 'lucide-react';
 import { useForm } from '@inertiajs/react';
 
 export default function Form({ user = null }) {
@@ -24,7 +25,7 @@ export default function Form({ user = null }) {
             <PageHeader back={{ href: route('admin.users.index'), label: 'Manajemen user' }} title={ubah ? 'Ubah user' : 'Tambah user'} description={ubah ? user.username : 'Buat akun baru untuk admin, Pemdes, atau pelaksana.'} />
 
             <BentoGrid stagger>
-                <BentoCard span="chart" title="Data akun">
+                <BentoCard span="chart" icon={UserRound} title="Data akun">
                     <form onSubmit={simpan} className="grid gap-5 sm:grid-cols-2">
                         <FormInput id="nama_lengkap" label="Nama lengkap" required value={data.nama_lengkap} onChange={set('nama_lengkap')} error={errors.nama_lengkap} className="sm:col-span-2" />
                         <FormInput id="username" label="Username" required value={data.username} onChange={set('username')} error={errors.username} />
@@ -38,7 +39,7 @@ export default function Form({ user = null }) {
                                 <FormInput id="password_confirmation" label="Ulangi kata sandi" type="password" value={data.password_confirmation} onChange={set('password_confirmation')} />
                             </>
                         )}
-                        <div className="flex justify-end gap-2 border-t border-slate-100 pt-5 sm:col-span-2">
+                        <div className="flex justify-end gap-2 border-t border-slate-200 pt-5 sm:col-span-2">
                             <Button variant="secondary" href={route('admin.users.index')}>Kembali</Button>
                             <Button type="submit" disabled={processing} loading={processing}>Simpan</Button>
                         </div>
@@ -46,7 +47,7 @@ export default function Form({ user = null }) {
                 </BentoCard>
 
                 {ubah && (
-                    <BentoCard span="list" title="Reset kata sandi" description="Atur kata sandi baru untuk akun ini.">
+                    <BentoCard span="list" icon={KeyRound} title="Reset kata sandi" description="Atur kata sandi baru untuk akun ini.">
                         <form
                             onSubmit={(e) => { e.preventDefault(); reset.post(route('admin.users.reset-password', user.id), { preserveScroll: true, onSuccess: () => reset.reset() }); }}
                             className="space-y-5"

@@ -39,19 +39,19 @@ export default function Login() {
             <FlashToast />
 
             <div className="mx-auto grid min-h-[calc(100vh-2rem)] max-w-6xl gap-4 md:min-h-[calc(100vh-3rem)] lg:grid-cols-12">
-                <m.aside {...masuk} className="hidden flex-col justify-between rounded-2xl bg-slate-900 p-10 lg:col-span-7 lg:flex">
+                <m.aside {...masuk} className="hidden flex-col justify-between rounded-2xl bg-red-700 p-10 lg:col-span-7 lg:flex">
                     <Logo gelap />
 
                     <div>
-                        <p className="text-xs font-semibold uppercase tracking-[0.08em] text-slate-400">Panel internal</p>
+                        <p className="text-xs font-semibold uppercase tracking-[0.08em] text-red-100">Panel internal</p>
                         <p className="mt-3 max-w-md font-display text-4xl font-semibold leading-[1.15] tracking-tight text-white">
                             Kelola pembangunan desa dengan data yang rapi.
                         </p>
-                        <p className="mt-4 max-w-md text-base leading-7 text-slate-300">Sistem Informasi Manajemen Pembangunan dan Transparansi Desa.</p>
+                        <p className="mt-4 max-w-md text-base leading-7 text-red-50">Sistem Informasi Manajemen Pembangunan dan Transparansi Desa.</p>
                         <Stagger as="ul" className="mt-8 grid gap-3 sm:grid-cols-3">
                             {FITUR.map(([Ikon, teks]) => (
-                                <Stagger.Item as="li" key={teks} className="rounded-2xl border border-white/10 bg-white/5 p-4 text-sm leading-6 text-slate-300">
-                                    <span className="mb-3 grid size-9 place-items-center rounded-xl bg-white/10 text-white">
+                                <Stagger.Item as="li" key={teks} className="rounded-2xl border border-white/15 bg-white/10 p-4 text-sm leading-6 text-red-50">
+                                    <span className="mb-3 grid size-9 place-items-center rounded-xl bg-white/15 text-white">
                                         <Ikon className="h-4 w-4" aria-hidden="true" />
                                     </span>
                                     {teks}
@@ -60,7 +60,7 @@ export default function Login() {
                         </Stagger>
                     </div>
 
-                    <Link href={route('beranda')} className="inline-flex min-h-9 items-center gap-1.5 self-start text-sm font-medium text-slate-400 transition-colors hover:text-white">
+                    <Link href={route('beranda')} className="inline-flex min-h-9 items-center gap-1.5 self-start text-sm font-medium text-red-100 transition-colors hover:text-white">
                         <ArrowLeft className="h-4 w-4" aria-hidden="true" />Kembali ke portal publik
                     </Link>
                 </m.aside>

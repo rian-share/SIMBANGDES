@@ -34,7 +34,7 @@ export default function Modal({ open, onClose, title, description, size = 'sm', 
                         initial={{ opacity: 0, scale: 0.96, y: 8 }}
                         animate={{ opacity: 1, scale: 1, y: 0, transition: { duration: DUR.slow, ease: EASE.out } }}
                         exit={{ opacity: 0, scale: 0.98, y: 4, transition: { duration: DUR.base, ease: EASE.in } }}
-                        className="max-h-[85vh] overflow-y-auto rounded-2xl border border-slate-200/80 bg-white p-6 shadow-pop max-sm:rounded-b-none"
+                        className="max-h-[85vh] overflow-y-auto rounded-2xl border border-slate-200/80 bg-white p-6 shadow-pop max-sm:rounded-b-none panel:rounded-3xl panel:bg-white/95 panel:backdrop-blur-xl"
                     >
                         {title && <h2 className="font-display text-lg font-semibold tracking-tight text-slate-900">{title}</h2>}
                         {description && <p className="mt-1.5 text-sm leading-6 text-slate-600">{description}</p>}

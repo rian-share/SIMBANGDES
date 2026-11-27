@@ -11,6 +11,8 @@
     --font-display: 'Lexend', 'Source Sans 3', ui-sans-serif, sans-serif;
     --shadow-card: 0 1px 3px rgb(15 23 42 / 0.04), 0 1px 2px rgb(15 23 42 / 0.02);
     --shadow-pop: 0 12px 32px -12px rgb(15 23 42 / 0.18);
+    /* Panel v4.1 (kaca putih): sorot tepi atas + bayang lembut berlapis (warna = white / slate-900). */
+    --shadow-raised: inset 0 1px 0 rgb(255 255 255 / 0.9), 0 1px 2px rgb(15 23 42 / 0.04), 0 16px 40px -20px rgb(15 23 42 / 0.18);
 }
 
 /* Panel internal lebih padat (DESIGN-SYSTEM v3 §3): AuthenticatedLayout menandai akarnya dengan data-surface="panel". */
@@ -157,17 +159,26 @@
         width: 16px;
         height: 16px;
         border-radius: 9999px;
-        background: var(--color-slate-900);
+        background: var(--color-red-600);
         border: 3px solid #fff;
         box-shadow: 0 1px 4px rgb(15 23 42 / 0.35);
     }
 
     .peta-marker--kritis span {
-        background: var(--color-red-600);
+        background: var(--color-red-900);
     }
 
     .peta-marker--aktif span {
         transform: scale(1.25);
         box-shadow: 0 0 0 4px rgb(220 38 38 / 0.25);
+    }
+}
+
+/* Panel v4.2 (DESIGN-SYSTEM §10): kanvas putih polos + pola titik halus, tanpa gradasi/pendar. */
+@layer components {
+    .panel-canvas {
+        background-color: var(--color-slate-50);
+        background-image: radial-gradient(rgb(15 23 42 / 0.045) 1px, transparent 1px);
+        background-size: 22px 22px;
     }
 }

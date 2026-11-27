@@ -73,7 +73,7 @@ export default function Show({ proyek, riwayat = [], galeri = {} }) {
                         <ol className="relative ml-1.5 border-l border-slate-200">
                             {riwayat.map((r) => (
                                 <li key={r.id} className="relative ml-5 pb-6 last:pb-0">
-                                    <span className="absolute -left-[26px] top-1.5 h-2.5 w-2.5 rounded-full bg-slate-900 ring-4 ring-white" aria-hidden="true" />
+                                    <span className="absolute -left-[26px] top-1.5 h-2.5 w-2.5 rounded-full bg-red-600 ring-4 ring-white" aria-hidden="true" />
                                     <p className="text-sm font-medium tabular-nums text-slate-900">{formatPersen(r.persentase_fisik)} <span className="font-normal text-slate-500">· {formatTanggal(r.tanggal_laporan)}</span></p>
                                     <p className="mt-0.5 break-words text-sm text-slate-600">{r.keterangan}</p>
                                 </li>
