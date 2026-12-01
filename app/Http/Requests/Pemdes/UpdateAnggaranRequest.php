@@ -2,7 +2,9 @@
 
 namespace App\Http\Requests\Pemdes;
 
+use App\Models\Anggaran;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class UpdateAnggaranRequest extends FormRequest
 {
@@ -10,7 +12,7 @@ class UpdateAnggaranRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'sumber_dana' => ['required', 'string', 'max:100'],
+            'sumber_dana' => ['required', Rule::in(Anggaran::SUMBER_DANA)],
             'pagu_anggaran' => ['required', 'numeric', 'min:0', 'max:9999999999999.99'],
         ];
     }

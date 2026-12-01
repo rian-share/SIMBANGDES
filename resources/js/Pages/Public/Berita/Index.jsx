@@ -88,7 +88,13 @@ export default function Index({ berita, pengumumanTerbaru = [], filter = {} }) {
                 ))}
 
                 {berita.data.length === 0 && (
-                    <BentoCard span="full"><EmptyState icon={Newspaper} title="Tidak ada berita atau pengumuman yang cocok" description="Ubah kata kunci atau kategori." /></BentoCard>
+                    <BentoCard span="full">
+                        {Object.values(filter).some(Boolean) ? (
+                            <EmptyState icon={Newspaper} title="Tidak ada berita atau pengumuman yang cocok" description="Ubah kata kunci atau kategori." />
+                        ) : (
+                            <EmptyState icon={Newspaper} title="Belum ada berita atau pengumuman" description="Kabar terbaru dari pemerintah desa akan tampil di sini." />
+                        )}
+                    </BentoCard>
                 )}
             </BentoGrid>
 

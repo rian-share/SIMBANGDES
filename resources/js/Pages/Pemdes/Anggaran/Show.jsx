@@ -1,12 +1,13 @@
 import FormTransaksi from '@/Components/FormTransaksi';
 import Selisih from '@/Components/Selisih';
-import { BentoCard, BentoGrid, Button, DataTable, FormInput, KpiCard, Money, PageHeader, ProgressBar, StatusBadge, formatPersen, formatRupiah, formatTanggal } from '@/Components/UI';
+import { BentoCard, BentoGrid, Button, DataTable, FormInput, FormSelect, KpiCard, Money, PageHeader, ProgressBar, StatusBadge, formatPersen, formatRupiah, formatTanggal } from '@/Components/UI';
+import { IKON_SUMBER_DANA } from '@/Components/UI/ikon';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { router, useForm } from '@inertiajs/react';
 import { ListChecks, ListPlus, Paperclip, Pencil, PencilLine, Receipt, Trash2, Wallet } from 'lucide-react';
 import { useState } from 'react';
 
-export default function Show({ proyek, anggaran, transaksi = [], komponen = [], rencana = { baris: [], total: { rencana: '0' } } }) {
+export default function Show({ proyek, anggaran, transaksi = [], komponen = [], rencana = { baris: [], total: { rencana: '0' } }, sumberDana = [] }) {
     const [diubah, setDiubah] = useState(null);
     const [komponenDiubah, setKomponenDiubah] = useState(null);
     const pagu = useForm({ sumber_dana: anggaran.sumber_dana, pagu_anggaran: anggaran.pagu_anggaran });
@@ -71,7 +72,10 @@ export default function Show({ proyek, anggaran, transaksi = [], komponen = [], 
 
                 <BentoCard span="highlight" icon={PencilLine} title="Ubah pagu">
                     <form onSubmit={(e) => { e.preventDefault(); pagu.patch(route('pemdes.anggaran.update', proyek.id), { preserveScroll: true }); }} className="space-y-5">
-                        <FormInput id="sumber_dana" label="Sumber dana" value={pagu.data.sumber_dana} onChange={(e) => pagu.setData('sumber_dana', e.target.value)} error={pagu.errors.sumber_dana} />
+                        <FormSelect id="sumber_dana" label="Sumber dana" value={pagu.data.sumber_dana} onChange={(e) => pagu.setData('sumber_dana', e.target.value)} error={pagu.errors.sumber_dana} ikonOpsi={IKON_SUMBER_DANA}>
+                            {!sumberDana.includes(anggaran.sumber_dana) && <option value={anggaran.sumber_dana}>{anggaran.sumber_dana} (lama)</option>}
+                            {sumberDana.map((d) => <option key={d} value={d}>{d}</option>)}
+                        </FormSelect>
                         <FormInput id="pagu_anggaran" label="Pagu anggaran" prefix="Rp" type="number" step="0.01" inputMode="decimal" value={pagu.data.pagu_anggaran} onChange={(e) => pagu.setData('pagu_anggaran', e.target.value)} error={pagu.errors.pagu_anggaran} />
                         <Button type="submit" disabled={pagu.processing} loading={pagu.processing}>Simpan pagu</Button>
                     </form>

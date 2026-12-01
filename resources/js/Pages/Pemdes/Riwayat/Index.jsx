@@ -41,7 +41,7 @@ export default function Index({ proyek = [], dipilih, riwayat }) {
                                 </li>
                             ))}
                         </ul>
-                        {daftar.length === 0 && <EmptyState title="Proyek tidak ditemukan" />}
+                        {daftar.length === 0 && <EmptyState title={proyek.length === 0 ? 'Belum ada proyek' : 'Proyek tidak ditemukan'} />}
                     </div>
                 </BentoCard>
 
@@ -52,7 +52,7 @@ export default function Index({ proyek = [], dipilih, riwayat }) {
                             {riwayat.last_page > 1 && <Pagination paginator={riwayat} className="mt-6 border-t border-slate-200 pt-4" />}
                         </>
                     ) : (
-                        <EmptyState title="Belum ada proyek" />
+                        <EmptyState title="Belum ada riwayat" description="Catatan perubahan tampil setelah proyek ditambahkan." />
                     )}
                 </BentoCard>
             </BentoGrid>

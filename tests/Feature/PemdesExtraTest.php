@@ -3,8 +3,10 @@
 namespace Tests\Feature;
 
 use App\Models\Anggaran;
+use App\Models\BeritaPengumuman;
 use App\Models\LaporanProgres;
 use App\Models\LogAktivitas;
+use App\Models\PengaduanMasyarakat;
 use App\Models\Proyek;
 use App\Models\RabKomponen;
 use App\Models\TransaksiPengeluaran;
@@ -45,7 +47,7 @@ class PemdesExtraTest extends TestCase
             'tanggal_mulai' => now()->subDays(10)->toDateString(),
             'tanggal_selesai' => now()->addDays(30)->toDateString(),
         ]);
-        $anggaran = Anggaran::create(['proyek_id' => $proyek->id, 'tahun_anggaran' => 2026, 'sumber_dana' => 'DD', 'pagu_anggaran' => $pagu]);
+        $anggaran = Anggaran::create(['proyek_id' => $proyek->id, 'tahun_anggaran' => 2026, 'sumber_dana' => 'Dana Desa', 'pagu_anggaran' => $pagu]);
         app(KalkulasiAnggaranService::class)->rekalkulasi($anggaran);
 
         return $proyek;
@@ -122,7 +124,7 @@ class PemdesExtraTest extends TestCase
             ->post(route('pemdes.komponen.store', $proyek), ['nama_komponen' => 'Peralatan', 'nominal_rencana' => '20000000'])
             ->assertSessionHasErrors('nominal_rencana');
 
-        $this->patch(route('pemdes.anggaran.update', $proyek), ['sumber_dana' => 'DD', 'pagu_anggaran' => '80000000'])
+        $this->patch(route('pemdes.anggaran.update', $proyek), ['sumber_dana' => 'Dana Desa', 'pagu_anggaran' => '80000000'])
             ->assertSessionHasErrors('pagu_anggaran');
 
         $this->post(route('pemdes.komponen.store', $proyek), ['nama_komponen' => 'Peralatan', 'nominal_rencana' => '10000000'])
@@ -168,7 +170,7 @@ class PemdesExtraTest extends TestCase
         $this->actingAs($this->pemdes);
 
         $proyek->update(['pelaksana_id' => $pelaksanaBaru->id]);
-        $this->patch(route('pemdes.anggaran.update', $proyek), ['sumber_dana' => 'DD', 'pagu_anggaran' => '160000000']);
+        $this->patch(route('pemdes.anggaran.update', $proyek), ['sumber_dana' => 'Dana Desa', 'pagu_anggaran' => '160000000']);
         $this->post(route('pemdes.transaksi.store', $proyek), ['tanggal_transaksi' => now()->toDateString(), 'uraian' => 'Semen', 'nominal' => '2000000']);
 
         $log = LogAktivitas::where('proyek_id', $proyek->id)->pluck('aktivitas');
@@ -258,18 +260,14 @@ class PemdesExtraTest extends TestCase
         $this->get(route('pemdes.riwayat.index'))->assertRedirect(route('login'));
     }
 
-    public function test_seeder_menghasilkan_komponen_transaksi_dan_riwayat(): void
+    public function test_seeder_hanya_membuat_akun_tanpa_data_contoh(): void
     {
         $this->seed(DatabaseSeeder::class);
 
-        $anggaran = Anggaran::orderBy('id')->first();
-        $baris = collect(app(KalkulasiAnggaranService::class)->rencanaVsRealisasi($anggaran)['baris'])->keyBy('komponen');
-
-        $this->assertCount(5, $baris);
-        $this->assertSame('45000000.00', $baris['Material']['realisasi']);
-        $this->assertSame('-2000000.00', $baris['Tenaga Kerja']['selisih']);
-        $this->assertGreaterThan(0, LogAktivitas::whereNotNull('proyek_id')->count());
-        $this->assertTrue(LogAktivitas::where('proyek_id', $anggaran->proyek_id)->get()->contains(fn ($l) => $l->uraian['judul'] === 'membuat proyek'));
+        $this->assertSame(5, User::where('email', 'like', '%@simbangdes.test')->count());
+        $this->assertSame(0, Proyek::count());
+        $this->assertSame(0, PengaduanMasyarakat::count());
+        $this->assertSame(0, BeritaPengumuman::count());
     }
 
     /** Helper: pelaksana mengirim laporan lewat endpoint nyata (dengan foto minimal). */

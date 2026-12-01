@@ -45,7 +45,11 @@ export default function Index({ laporan, filter }) {
             />
 
             <BentoGrid stagger>
-                {laporan.data.length === 0 && <BentoCard span="full"><EmptyState title="Tidak ada laporan" description="Ubah filter status untuk melihat laporan lain." /></BentoCard>}
+                {laporan.data.length === 0 && <BentoCard span="full">{filter?.status ? (
+                    <EmptyState title="Tidak ada laporan" description="Ubah filter status untuk melihat laporan lain." />
+                ) : (
+                    <EmptyState title="Belum ada laporan" description="Laporan progres dari pelaksana akan tampil di sini untuk diverifikasi." />
+                )}</BentoCard>}
 
                 {laporan.data.map((l) => (
                     <BentoCard key={l.id} span="full">

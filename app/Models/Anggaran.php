@@ -14,6 +14,12 @@ class Anggaran extends Model
 {
     protected $table = 'anggaran';
 
+    /** Daftar sumber dana yang sah (dropdown form & validasi). */
+    public const SUMBER_DANA = [
+        'Dana Desa', 'Alokasi Dana Desa', 'Bagi Hasil Pajak & Retribusi', 'Bantuan Keuangan Provinsi',
+        'Bantuan Keuangan Kabupaten', 'Pendapatan Asli Desa', 'Swadaya Masyarakat', 'Lainnya',
+    ];
+
     protected function casts(): array
     {
         return [

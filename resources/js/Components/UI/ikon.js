@@ -1,4 +1,6 @@
 import {
+    Building, Building2, CircleEllipsis, Construction, Droplets, GraduationCap, HandCoins, HandHeart, HeartPulse,
+    PiggyBank, Shapes, Sprout, Store, Trees, Users,
     Activity, AlignLeft, AtSign, Banknote, Calendar, CalendarDays, CircleDot, Clock, Crosshair, FileBox, FileText, FolderKanban, Gauge, HardDrive,
     HardHat, KeyRound, Landmark, Layers, LockKeyhole, Mail, MapPin, MessageSquareReply, MessageSquareText, Network, Newspaper, NotebookPen,
     Percent, Receipt, Scale, ShieldCheck, Tag, Target, Ticket, TrendingUp, TriangleAlert, UserRound, Wallet,
@@ -32,4 +34,30 @@ export const IKON_DATA = {
     judul: Newspaper, ringkasan: AlignLeft, konten: FileText,
     // lain-lain
     ukuran: HardDrive, nama: FileBox, kode_tiket: Ticket, ip_address: Network,
+};
+
+/** Ikon per kategori proyek (nilai = Proyek::KATEGORI). */
+export const IKON_KATEGORI = {
+    Infrastruktur: Construction,
+    'Air Bersih & Sanitasi': Droplets,
+    Kesehatan: HeartPulse,
+    Pendidikan: GraduationCap,
+    'Fasilitas Umum': Landmark,
+    Pertanian: Sprout,
+    'Ekonomi Desa': Store,
+    Lingkungan: Trees,
+    Sosial: HandHeart,
+    Lainnya: Shapes,
+};
+
+/** Ikon per sumber dana (nilai = Anggaran::SUMBER_DANA). */
+export const IKON_SUMBER_DANA = {
+    'Dana Desa': Banknote,
+    'Alokasi Dana Desa': HandCoins,
+    'Bagi Hasil Pajak & Retribusi': Receipt,
+    'Bantuan Keuangan Provinsi': Building2,
+    'Bantuan Keuangan Kabupaten': Building,
+    'Pendapatan Asli Desa': PiggyBank,
+    'Swadaya Masyarakat': Users,
+    Lainnya: CircleEllipsis,
 };

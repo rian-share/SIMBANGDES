@@ -2,6 +2,8 @@
 
 namespace App\Http\Requests\Pemdes;
 
+use App\Models\Anggaran;
+use App\Models\Proyek;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -12,7 +14,7 @@ class StoreProyekRequest extends FormRequest
     {
         return [
             'nama_proyek' => ['required', 'string', 'max:150'],
-            'kategori' => ['nullable', 'string', 'max:100'],
+            'kategori' => ['nullable', Rule::in(Proyek::KATEGORI)],
             'lokasi' => ['required', 'string', 'max:200'],
             'latitude' => ['nullable', 'numeric', 'between:-90,90'],
             'longitude' => ['nullable', 'numeric', 'between:-180,180'],
@@ -23,7 +25,7 @@ class StoreProyekRequest extends FormRequest
             'is_public' => ['required', 'boolean'],
             'deskripsi' => ['nullable', 'string'],
             'tahun_anggaran' => ['required', 'integer', 'between:2000,2100'],
-            'sumber_dana' => ['required', 'string', 'max:100'],
+            'sumber_dana' => ['required', Rule::in(Anggaran::SUMBER_DANA)],
             'pagu_anggaran' => ['required', 'numeric', 'min:0', 'max:9999999999999.99'],
         ];
     }

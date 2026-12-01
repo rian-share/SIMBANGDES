@@ -1,4 +1,4 @@
-import { BentoGrid, ChartCard, DataTable, KpiCard, Money, PageHeader, ProgressBar, StatusBadge, formatPersen, formatRupiah } from '@/Components/UI';
+import { BentoGrid, ChartCard, DataTable, EmptyState, KpiCard, Money, PageHeader, ProgressBar, StatusBadge, formatPersen, formatRupiah } from '@/Components/UI';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { WARNA_CHART } from '@/chartSetup';
 import { Link } from '@inertiajs/react';
@@ -62,9 +62,11 @@ export default function Anggaran({ anggaran, ringkasan }) {
                     description="Realisasi dibanding sisa pagu"
                     height="h-64"
                     label={`Serapan keseluruhan ${formatPersen(serapan)}`}
-                    center={<span className="font-display text-3xl font-semibold tabular-nums tracking-tight text-slate-900">{formatPersen(serapan)}</span>}
+                    center={pagu > 0 && <span className="font-display text-3xl font-semibold tabular-nums tracking-tight text-slate-900">{formatPersen(serapan)}</span>}
                 >
-                    <Doughnut data={{ labels: ['Realisasi', 'Sisa'], datasets: [{ data: [Number(ringkasan.realisasi), Number(ringkasan.sisa)], backgroundColor: [WARNA_CHART.gelap, WARNA_CHART.muda] }] }} />
+                    {pagu === 0 ? <EmptyState title="Belum ada data anggaran" /> : (
+                        <Doughnut data={{ labels: ['Realisasi', 'Sisa'], datasets: [{ data: [Number(ringkasan.realisasi), Number(ringkasan.sisa)], backgroundColor: [WARNA_CHART.gelap, WARNA_CHART.muda] }] }} />
+                    )}
                 </ChartCard>
             </BentoGrid>
         </AuthenticatedLayout>

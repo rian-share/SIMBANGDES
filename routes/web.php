@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\DashboardAdminController;
 use App\Http\Controllers\Admin\UserManagementController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\LogoutController;
+use App\Http\Controllers\NotifikasiController;
 use App\Http\Controllers\Pelaksana\DashboardPelaksanaController;
 use App\Http\Controllers\Pelaksana\LaporanProgresController;
 use App\Http\Controllers\Pelaksana\ProyekTugasController;
@@ -40,7 +41,7 @@ Route::get('/transparansi', TransparansiController::class)->name('transparansi')
 Route::get('/statistik', StatistikController::class)->name('statistik');
 Route::get('/berita', [BeritaPublikController::class, 'index'])->name('berita.index');
 Route::get('/berita/{berita:slug}', [BeritaPublikController::class, 'show'])->name('berita.show');
-Route::get('/galeri', GaleriController::class)->name('galeri');
+Route::get('/galeri', [GaleriController::class, 'index'])->name('galeri');
 Route::get('/pengaduan', [PengaduanPublikController::class, 'create'])->name('pengaduan.create');
 Route::post('/pengaduan', [PengaduanPublikController::class, 'store'])->middleware('throttle:3,1,pengaduan')->name('pengaduan.store');
 // Parameter ke-3 = prefix kunci; tanpa itu semua throttle tamu berbagi satu counter per IP.
@@ -55,6 +56,8 @@ Route::middleware(['auth', 'active'])->group(function () {
     Route::post('/logout', LogoutController::class)->name('logout');
     Route::get('/profil', [ProfileController::class, 'edit'])->name('profil.edit');
     Route::patch('/profil', [ProfileController::class, 'update'])->name('profil.update');
+    Route::post('/notifikasi/baca-semua', [NotifikasiController::class, 'bacaSemua'])->name('notifikasi.baca-semua');
+    Route::post('/notifikasi/{id}/baca', [NotifikasiController::class, 'baca'])->name('notifikasi.baca');
 });
 
 Route::middleware(['auth', 'active', 'role:pemdes'])->prefix('pemdes')->name('pemdes.')->group(function () {

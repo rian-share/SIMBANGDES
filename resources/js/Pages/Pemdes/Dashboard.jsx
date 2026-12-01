@@ -22,29 +22,33 @@ export default function Dashboard({ kpi, statusProyek = [], anggaranPerProyek = 
             </PageHeader>
 
             <BentoGrid stagger>
-                <ChartCard span="chart" icon={ChartColumn} title="Pagu vs realisasi" description="10 proyek dengan pagu terbesar" label="Grafik batang pagu dan realisasi per proyek">
-                    <Bar
-                        data={{
-                            labels: anggaranPerProyek.map((a) => a.nama),
-                            datasets: [
-                                { label: 'Pagu', data: anggaranPerProyek.map((a) => Number(a.pagu)), backgroundColor: WARNA_CHART.muda },
-                                { label: 'Realisasi', data: anggaranPerProyek.map((a) => Number(a.realisasi)), backgroundColor: anggaranPerProyek.map((a) => (Number(a.pagu) > 0 && Number(a.realisasi) >= Number(a.pagu) ? WARNA_CHART.merah : WARNA_CHART.gelap)) },
-                            ],
-                        }}
-                        options={{
-                            scales: { x: { ticks: { callback(v) { return potongLabel(this.getLabelForValue(v)); } } }, y: { beginAtZero: true, ticks: { callback: tickRupiah } } },
-                            plugins: { tooltip: { callbacks: { label: (c) => `${c.dataset.label}: ${formatRupiah(c.parsed.y)}` } } },
-                        }}
-                    />
+                <ChartCard span="chart" icon={ChartColumn} title="Pagu vs realisasi" description={anggaranPerProyek.length > 0 ? '10 proyek dengan pagu terbesar' : undefined} label="Grafik batang pagu dan realisasi per proyek">
+                    {anggaranPerProyek.length === 0 ? <EmptyState title="Belum ada data anggaran" description="Grafik tampil setelah ada proyek beranggaran." /> : (
+                        <Bar
+                            data={{
+                                labels: anggaranPerProyek.map((a) => a.nama),
+                                datasets: [
+                                    { label: 'Pagu', data: anggaranPerProyek.map((a) => Number(a.pagu)), backgroundColor: WARNA_CHART.muda },
+                                    { label: 'Realisasi', data: anggaranPerProyek.map((a) => Number(a.realisasi)), backgroundColor: anggaranPerProyek.map((a) => (Number(a.pagu) > 0 && Number(a.realisasi) >= Number(a.pagu) ? WARNA_CHART.merah : WARNA_CHART.gelap)) },
+                                ],
+                            }}
+                            options={{
+                                scales: { x: { ticks: { callback(v) { return potongLabel(this.getLabelForValue(v)); } } }, y: { beginAtZero: true, ticks: { callback: tickRupiah } } },
+                                plugins: { tooltip: { callbacks: { label: (c) => `${c.dataset.label}: ${formatRupiah(c.parsed.y)}` } } },
+                            }}
+                        />
+                    )}
                 </ChartCard>
 
                 <ChartCard
                     span="list"
                     icon={ChartPie} title="Status proyek"
                     label={`Status ${kpi.total} proyek`}
-                    center={<span className="text-center"><AnimatedNumber value={kpi.total} className="block font-display text-3xl font-semibold tracking-tight text-slate-900" /><span className="text-[13px] text-slate-500">proyek</span></span>}
+                    center={Number(kpi.total) > 0 && <span className="text-center"><AnimatedNumber value={kpi.total} className="block font-display text-3xl font-semibold tracking-tight text-slate-900" /><span className="text-[13px] text-slate-500">proyek</span></span>}
                 >
-                    <Doughnut data={{ labels: statusProyek.map((s) => s.status), datasets: [{ data: statusProyek.map((s) => s.jumlah), backgroundColor: statusProyek.map((s) => WARNA_STATUS[s.status] ?? WARNA_CHART.tengah) }] }} />
+                    {Number(kpi.total) === 0 ? <EmptyState title="Belum ada proyek" description="Distribusi status tampil setelah proyek ditambahkan." /> : (
+                        <Doughnut data={{ labels: statusProyek.map((s) => s.status), datasets: [{ data: statusProyek.map((s) => s.jumlah), backgroundColor: statusProyek.map((s) => WARNA_STATUS[s.status] ?? WARNA_CHART.tengah) }] }} />
+                    )}
                 </ChartCard>
 
                 <BentoCard

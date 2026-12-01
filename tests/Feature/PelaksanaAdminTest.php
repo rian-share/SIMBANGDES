@@ -43,7 +43,7 @@ class PelaksanaAdminTest extends TestCase
             'tanggal_mulai' => now()->subDays(5)->toDateString(), 'tanggal_selesai' => now()->addDays(30)->toDateString(),
             'progres_aktual' => $progres, 'status_proyek' => 'Berjalan',
         ]);
-        Anggaran::create(['proyek_id' => $proyek->id, 'tahun_anggaran' => 2026, 'sumber_dana' => 'DD', 'pagu_anggaran' => 1000]);
+        Anggaran::create(['proyek_id' => $proyek->id, 'tahun_anggaran' => 2026, 'sumber_dana' => 'Dana Desa', 'pagu_anggaran' => 1000]);
 
         return $proyek;
     }

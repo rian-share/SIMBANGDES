@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Pemdes;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Pemdes\TransaksiRequest;
 use App\Http\Requests\Pemdes\UpdateAnggaranRequest;
+use App\Models\Anggaran;
 use App\Models\Proyek;
 use App\Models\TransaksiPengeluaran;
 use App\Services\KalkulasiAnggaranService;
@@ -31,6 +32,7 @@ class AnggaranController extends Controller
             'transaksi' => $anggaran->transaksi()->with('komponen:id,nama_komponen')->orderByDesc('tanggal_transaksi')->orderByDesc('id')->get(),
             'komponen' => $anggaran->komponen()->orderBy('nama_komponen')->get(),
             'rencana' => $this->service->rencanaVsRealisasi($anggaran),
+            'sumberDana' => Anggaran::SUMBER_DANA,
         ]);
     }
 

@@ -41,7 +41,11 @@ export default function Index({ proyek, filter = {}, opsi = { kategori: [], tahu
 
                 {proyek.data.length === 0 && (
                     <BentoCard span="full">
-                        <EmptyState icon={Search} title="Tidak ada proyek yang cocok" description="Ubah kata kunci atau filter pencarian." />
+                        {Object.values(filter).some(Boolean) ? (
+                            <EmptyState icon={Search} title="Tidak ada proyek yang cocok" description="Ubah kata kunci atau filter pencarian." />
+                        ) : (
+                            <EmptyState title="Belum ada proyek" description="Proyek pembangunan desa akan tampil di sini setelah dipublikasikan." />
+                        )}
                     </BentoCard>
                 )}
 

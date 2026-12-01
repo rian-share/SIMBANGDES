@@ -373,3 +373,32 @@ Permintaan pemilik: perubahan §10.6 diterapkan juga di halaman publik. Teks gel
 - **Komponen bersama (publik & panel):** `BentoCard variant="inverse"` = `bg-red-700` + teks `red-50/100`; titik status Berjalan/Diproses `red-600`; `ProgressBar` normal `red-600` / terlambat `red-900`; pagination aktif `red-600`; `Callout` info garis `red-300` + ikon `red-600` (kritis tetap garis `red-600`).
 - **Halaman publik:** hero beranda merah tua (tombol utama di dalamnya dibalik `bg-white text-red-700`, sekunder pil `white/10`); footer `bg-red-700` (teks `red-50/100/200`); stepper cek tiket selesai `red-600`, kritis `red-900`; titik timeline detail proyek `red-600`; penanda & legenda peta normal `red-600`, terlambat `red-900`.
 - **Login:** panel kiri `bg-red-700` + kartu fitur `white/10`; field `login` mendapat ikon (`IKON_DATA.login`).
+
+
+### 10.8 Notifikasi (Sesi 27)
+- **Lonceng** di topbar merah: tombol pil `bg-white/10 ring-white/25`; lencana jumlah belum dibaca `bg-white text-red-700 ring-red-600` muncul dengan pegas (`SPRING.snappy`), maks. "99+".
+- **Overlay `PanelNotifikasi`:** scrim `slate-900/40` + blur memudar; panel `rounded-[28px]` putih meluncur dari kanan (`x: 100% → 0`, `SPRING.soft`; keluar `DUR.base`, `EASE.in`); kepala `bg-red-600` dengan ikon lonceng; item stagger (`STAGGER`, maks. `MAX_STAGGER`); belum dibaca = latar `red-50/50` + ikon `bg-red-600` + titik merah; sudah dibaca = ikon `slate-100`; waktu relatif `Intl.RelativeTimeFormat('id')`.
+- Aksesibilitas: `role="dialog"` + `aria-modal`, fokus ke panel, Esc/klik scrim menutup, scroll body dikunci, label lonceng menyebut jumlah belum dibaca.
+- **Email** (`resources/views/mail/notifikasi.blade.php`): tabel + inline style, pita kepala `#dc2626`, badge jenis `#fef2f2/#b91c1c`, tabel rincian `#f8fafc`, tombol pil `#dc2626`; tanpa gradasi. Logo: `public/icon/desa_bonde.png` (ekspor PNG transparan dari `desa_bonde.svg` asli, karena Gmail tidak menampilkan SVG) disematkan inline (`cid:`) di kotak putih membulat pada pita merah, 158×46.
+
+### 10.9 Alert SweetAlert2 (Sesi 28)
+- Modul `resources/js/alert.js` (SweetAlert2 dimuat *lazy*, chunk terpisah). Gaya `.swal-sbd-*` di `app.css`, **di luar `@layer`** dengan selektor ganda (CSS SweetAlert2 disisipkan saat runtime tanpa layer).
+- Flash `success` → toast kanan atas (ikon hijau `#059669`), `warning` → toast (ikon merah), `error` → popup "Terjadi kesalahan" + tombol "Mengerti". Galat validasi server → toast "Periksa kembali isian yang ditandai." (detail tetap di bawah tiap kolom).
+- Toast: `rounded-2xl` putih, border `slate-200`, bilah waktu merah, 4 dtk (jeda saat di-hover), diturunkan `4.75rem` agar tidak menutupi topbar.
+- Konfirmasi (`useConfirm` → `konfirmasi()`): popup `rounded-[1.75rem]`, ikon peringatan merah, tombol pil "Hapus" `red-600` + "Batal" putih; fokus awal di Batal.
+- `prefers-reduced-motion` → tanpa animasi muncul/hilang.
+
+### 10.10 Indikator muat (Sesi 28)
+- `Components/IndikatorMuat.jsx`, dipasang sekali di `app.jsx` (progress bawaan Inertia dimatikan). Tampil setelah 250 ms; prefetch & partial reload (`only`) diabaikan.
+- **Pindah halaman (GET):** garis `h-1` `red-600` di atas `red-100`, tepat di bawah topbar (`top-16`), maju 5 % → 90 % lalu memudar; tidak menghalangi klik.
+- **Request (POST/PUT/PATCH/DELETE):** lapisan `white/60` + blur tipis yang memblokir klik ganda, kartu putih `rounded-3xl` berisi cincin berputar merah + "Memproses permintaan… / Mohon tunggu sebentar." (`role="status"`).
+
+### 10.11 Dropdown berikon (Sesi 28)
+- `FormSelect` menerima `ikonOpsi` (peta nilai → ikon lucide) — ikon `h-4 w-4 text-red-600` di tombol dan tiap opsi.
+- Kategori proyek: `IKON_KATEGORI` (10, `Proyek::KATEGORI`); sumber dana: `IKON_SUMBER_DANA` (8, `Anggaran::SUMBER_DANA`) di form proyek dan kartu "Ubah pagu". Nilai lama di luar daftar ditampilkan sebagai "<nilai> (lama)".
+- Tombol Batal/Simpan form proyek berada di kartu penuh terakhir (setelah Pelaksanaan & Anggaran awal).
+
+### 10.12 Data kosong & peta (Sesi 29)
+- Setiap grafik/daftar yang bisa kosong memakai `EmptyState` (bukan kanvas grafik kosong); teks tengah donat & subjudul jumlah disembunyikan saat kosong.
+- "Belum ada …" (+ keterangan kapan data muncul) bila memang belum ada data; "Tidak ada … yang cocok" + "Ubah filter" hanya bila filter/pencarian aktif.
+- Peta: default citra satelit, pengalih layer bawaan Leaflet di kanan atas (Satelit / Peta jalan), pusat desa zoom 15.

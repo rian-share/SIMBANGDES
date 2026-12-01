@@ -229,3 +229,15 @@ Rincian komponen rencana anggaran per proyek (satu `anggaran` per proyek). Migra
 Kolom tambahan K-4 pada tabel lain:
 - `transaksi_pengeluaran.rab_komponen_id` — `BIGINT UNSIGNED NULL`, FK -> `rab_komponen(id)` (`ON DELETE SET NULL`). `NULL` = "Tanpa Komponen". Migration `2026_11_22_000002_*`.
 - `log_aktivitas.proyek_id` — `BIGINT UNSIGNED NULL`, `INDEX (proyek_id, id)`, **tanpa FK** (agar audit trail tetap append-only). Migration `2026_11_22_000003_*`.
+
+### 4.11 Tabel `notifications` (tambahan K-5, 2026-11-28)
+Notifikasi database bawaan Laravel (`php artisan make:notifications-table`), disetujui pemilik proyek. Migration: `2026_11_28_005101_create_notifications_table.php`. Diisi oleh `App\Notifications\ProyekDitugaskan` (ke pelaksana) dan `App\Notifications\LaporanProgresMasuk` (ke seluruh Pemdes aktif); dikirim sinkron bersama email.
+
+| Nama Kolom | Tipe Data | Constraint & Index | Default | Keterangan |
+| :--- | :--- | :--- | :--- | :--- |
+| `id` | `CHAR(36)` (UUID) | `PRIMARY KEY` | - | ID notifikasi |
+| `type` | `VARCHAR(255)` | `NOT NULL` | - | Nama kelas notifikasi |
+| `notifiable_type`, `notifiable_id` | `VARCHAR(255)`, `BIGINT UNSIGNED` | `NOT NULL`, `INDEX` (morphs) | - | Penerima (`App\Models\User`) |
+| `data` | `TEXT` (JSON) | `NOT NULL` | - | `{ tipe: proyek\|laporan, judul, pesan, url }`; `url` berupa **path relatif** internal |
+| `read_at` | `TIMESTAMP` | `NULL` | `NULL` | Diisi saat dibaca |
+| `created_at`, `updated_at` | `TIMESTAMP` | `NULL` | `NULL` | Standar Laravel |

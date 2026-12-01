@@ -59,6 +59,8 @@ export function FormInput({ id, label, hint, error, required, prefix, suffix, cl
     );
 }
 
+const IkonOpsi = ({ ikon: Ikon, className }) => (Ikon ? <Ikon className={className} aria-hidden="true" /> : null);
+
 const teksOpsi = (anak) => Children.toArray(anak).join('');
 
 /**
@@ -66,7 +68,7 @@ const teksOpsi = (anak) => Children.toArray(anak).join('');
  * onChange menerima { target: { value } } dengan value string. <select> asli disembunyikan
  * agar validasi `required` bawaan browser tetap berjalan.
  */
-export function FormSelect({ id, label, hint, error, required, className = '', children, value, onChange, disabled, ...props }) {
+export function FormSelect({ id, label, hint, error, required, className = '', children, value, onChange, disabled, ikonOpsi, ...props }) {
     const otomatis = useId();
     const kunci = id ?? otomatis;
     const tombolRef = useRef(null);
@@ -196,6 +198,8 @@ export function FormSelect({ id, label, hint, error, required, className = '', c
                     {...aria(kunci, error, hint)}
                     {...props}
                 >
+                    {/* ikonOpsi: peta nilai opsi → ikon lucide (mis. kategori proyek). */}
+                    <IkonOpsi ikon={dipilih && ikonOpsi?.[dipilih.value]} className="mr-2 h-4 w-4 shrink-0 text-red-600" />
                     <span className="truncate">{dipilih?.label ?? ''}</span>
                 </button>
                 <m.span
@@ -240,6 +244,7 @@ export function FormSelect({ id, label, hint, error, required, className = '', c
                                             o.disabled ? 'cursor-not-allowed text-slate-400' : terpilih ? 'font-medium text-red-700' : 'text-slate-700'
                                         } ${i === aktif && !o.disabled ? 'bg-slate-100' : terpilih ? 'bg-red-50' : ''}`}
                                     >
+                                        <IkonOpsi ikon={ikonOpsi?.[o.value]} className="h-4 w-4 shrink-0 text-red-600" />
                                         <span className="min-w-0 flex-1 truncate">{o.label}</span>
                                         {terpilih && <Check className="h-4 w-4 shrink-0 text-red-600" aria-hidden="true" />}
                                     </li>

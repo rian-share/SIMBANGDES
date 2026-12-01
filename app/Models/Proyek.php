@@ -18,6 +18,12 @@ class Proyek extends Model
 {
     protected $table = 'proyek';
 
+    /** Daftar kategori proyek yang sah (dropdown form & validasi). */
+    public const KATEGORI = [
+        'Infrastruktur', 'Air Bersih & Sanitasi', 'Kesehatan', 'Pendidikan', 'Fasilitas Umum',
+        'Pertanian', 'Ekonomi Desa', 'Lingkungan', 'Sosial', 'Lainnya',
+    ];
+
     protected function casts(): array
     {
         return [

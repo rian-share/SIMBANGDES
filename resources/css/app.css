@@ -182,3 +182,99 @@
         background-size: 22px 22px;
     }
 }
+
+/* SweetAlert2 bertema SIMBANGDES (DESIGN-SYSTEM §10.9): putih, pil merah, tanpa gradasi.
+   Sengaja di luar @layer & berselektor ganda: CSS SweetAlert2 disisipkan saat runtime tanpa layer, jadi gaya ber-layer selalu kalah. */
+.swal2-container.swal2-backdrop-show:has(.swal-sbd) {
+    background: rgb(15 23 42 / 0.4);
+    backdrop-filter: blur(4px);
+}
+
+/* Toast di bawah topbar/navbar (h-16) agar tidak menutupi lonceng & avatar; tanpa latar/blur. */
+.swal2-container.swal2-top-end:has(.swal-sbd-toast) {
+    padding-top: 4.75rem;
+    background: transparent;
+    backdrop-filter: none;
+}
+
+.swal2-container .swal2-popup.swal-sbd {
+    border-radius: 1.75rem;
+    padding: 1.75rem 1.5rem 1.5rem;
+    font-family: var(--font-sans);
+    border: 1px solid var(--color-slate-200);
+    box-shadow: var(--shadow-pop);
+}
+
+.swal2-popup.swal-sbd .swal2-title.swal-sbd-judul {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--color-slate-900);
+    padding-top: 0.25rem;
+}
+
+.swal2-popup.swal-sbd .swal2-html-container.swal-sbd-isi {
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: var(--color-slate-600);
+}
+
+.swal2-popup.swal-sbd .swal2-actions.swal-sbd-aksi {
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+}
+
+.swal2-popup .swal-sbd-tombol {
+    min-height: 2.75rem;
+    padding: 0 1.25rem;
+    border-radius: 9999px;
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 150ms, border-color 150ms;
+}
+
+.swal2-popup .swal-sbd-utama {
+    background: var(--color-red-600);
+    color: #fff;
+}
+
+.swal2-popup .swal-sbd-utama:hover {
+    background: var(--color-red-700);
+}
+
+.swal2-popup .swal-sbd-batal {
+    background: #fff;
+    color: var(--color-slate-700);
+    border: 1px solid var(--color-slate-200);
+}
+
+.swal2-popup .swal-sbd-batal:hover {
+    background: var(--color-slate-50);
+    border-color: var(--color-slate-300);
+}
+
+.swal2-popup .swal-sbd-tombol:focus-visible {
+    outline: 2px solid var(--color-red-600);
+    outline-offset: 2px;
+}
+
+.swal2-container .swal2-popup.swal-sbd-toast {
+    border-radius: 1rem;
+    border: 1px solid var(--color-slate-200);
+    box-shadow: var(--shadow-pop);
+    font-family: var(--font-sans);
+    padding: 0.75rem 1rem;
+}
+
+.swal2-popup.swal-sbd-toast .swal2-title.swal-sbd-toast-judul {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-slate-800);
+}
+
+.swal2-popup.swal-sbd-toast .swal2-timer-progress-bar {
+    background: var(--color-red-600);
+}

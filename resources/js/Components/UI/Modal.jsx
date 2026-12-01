@@ -1,6 +1,6 @@
 import { AnimatePresence, m } from 'framer-motion';
-import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
-import Button from '@/Components/UI/Button';
+import { konfirmasi } from '@/alert';
+import { createContext, useContext, useEffect, useRef } from 'react';
 import { DUR, EASE } from './motion';
 
 const UKURAN = { sm: 'sm:max-w-md', md: 'sm:max-w-xl', lg: 'sm:max-w-3xl' };
@@ -49,33 +49,9 @@ export default function Modal({ open, onClose, title, description, size = 'sm', 
 
 const KonfirmasiContext = createContext(null);
 
-/** Pasang sekali di layout. Dialog konfirmasi: `const ok = await confirm({ title, description })`. */
+/** Pasang sekali di layout. Dialog konfirmasi SweetAlert2: `const ok = await confirm({ title, description, confirmLabel })`. */
 export function ConfirmProvider({ children }) {
-    const [state, setState] = useState({ open: false });
-
-    const confirm = useCallback((opsi) => new Promise((resolve) => setState({ open: true, resolve, ...opsi })), []);
-    const tutup = (hasil) => {
-        state.resolve?.(hasil);
-        setState((s) => ({ ...s, open: false }));
-    };
-
-    return (
-        <KonfirmasiContext.Provider value={confirm}>
-            {children}
-            <Modal
-                open={state.open}
-                onClose={() => tutup(false)}
-                title={state.title ?? 'Konfirmasi'}
-                description={state.description}
-                footer={(
-                    <>
-                        <Button variant="secondary" onClick={() => tutup(false)}>Batal</Button>
-                        <Button variant="primary" onClick={() => tutup(true)}>{state.confirmLabel ?? 'Hapus'}</Button>
-                    </>
-                )}
-            />
-        </KonfirmasiContext.Provider>
-    );
+    return <KonfirmasiContext.Provider value={konfirmasi}>{children}</KonfirmasiContext.Provider>;
 }
 
 export function useConfirm() {

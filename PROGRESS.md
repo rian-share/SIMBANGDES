@@ -4,10 +4,10 @@
 
 | Atribut | Isi |
 | :--- | :--- |
-| **Tanggal / Sesi** | 2026-11-26 — Sesi 16 + 16b (Pengujian menyeluruh + perbaikan bug) |
-| **Selesai** | Smoke & E2E browser semua peran; uji CAPTCHA asli, navigasi klien, drawer mobile, mode kurangi gerak; 9 bug diperbaiki (lihat Log Sesi 16 & 16b) |
-| **Verifikasi** | `php artisan test` 91/91; `npm run build` tanpa warning; smoke Chrome headless 72 URL × 1280/375px; E2E 40+ langkah form; CAPTCHA asli (kode dibaca dari cache DB uji); navigasi klien 25 menu panel + publik, Back, drawer 375px, `prefers-reduced-motion` — 0 elemen macet, 0 error JS |
-| **Langkah Selanjutnya (*Next Step*)** | Uji di perangkat fisik (HP Android/iOS: sentuh, animasi, upload kamera), commit perubahan, `.env` produksi dari `.env.example`, lalu rilis |
+| **Tanggal / Sesi** | 2026-11-30 — Sesi 29 (peta satelit di titik desa, seeder hanya akun, tampilan data kosong) |
+| **Selesai** | Lihat Log Sesi 29 |
+| **Verifikasi** | `php artisan test` 105/105; `npm run build` tanpa warning; penelusuran browser 24 halaman dengan DB kosong (0 error JS); uji layer peta & teks kosong 12/12 |
+| **Langkah Selanjutnya (*Next Step*)** | Isi `MAIL_USERNAME`/`MAIL_PASSWORD` (Gmail App Password) lalu uji kirim email nyata; patch keamanan Symfony 7.4.24 (butuh persetujuan); commit; uji di perangkat fisik |
 
 ---
 
@@ -25,6 +25,9 @@ Membalik keputusan K-1 yang men-*skip* kategori belanja. Rencana: `FEATURE-PEMDE
 - **`log_aktivitas.proyek_id`** nullable + index `(proyek_id, id)`, **tanpa FK** agar audit trail tetap append-only (cascade/null-on-delete akan mengubah/menghapus log).
 - Total `nominal_rencana` per anggaran ≤ pagu; pagu tidak boleh di bawah total rencana. Realisasi per komponen boleh melebihi rencana (selisih merah); batas keras tetap total realisasi ≤ pagu.
 - Format log `"{Aksi} {Entitas} #{id}: {label}"` tidak berubah; hanya label diperkaya (`— pelaksana: …`, `— pagu Rp … → Rp …`, `— Disetujui`). Uraian timeline diturunkan lewat accessor `LogAktivitas::uraian` (hanya baca).
+
+### K-5 — Tabel ke-11 `notifications` (Sesi 27, persetujuan pemilik proyek)
+Tabel standar Laravel untuk notifikasi database (`docs/DATABASE.md §4.11`). Pemicu: Pemdes membuat proyek → pelaksana; Pemdes mengganti pelaksana → pelaksana baru; pelaksana mengirim laporan atau revisinya → seluruh Pemdes aktif. Dikirim **sinkron** (tanpa queue) lewat `database` + `mail` (Gmail SMTP). Kegagalan email dicatat di log, tidak menggagalkan aksi; email dilewati selama SMTP belum berkredensial.
 
 ### K-1 — 4 Kolom Tambahan (Perbaikan Teknis #5 di `DATABASE.md`)
 `BUSINESS-RULES.md` dan `PRD.md` memakai kolom yang tidak ada di `DATABASE.md`. Disetujui menambah **tepat 4 kolom** berikut:
@@ -551,3 +554,31 @@ Hanya `resources/js/**` dan `resources/css/app.css`; props Inertia, rute, dan va
 
 - Permintaan pemilik: terapkan perubahan Sesi 25 ke halaman publik. Aturan: `DESIGN-SYSTEM.md` §10.7.
 - `chartSetup.js`: `WARNA_CHART` kini skala merah untuk semua halaman, `WARNA_PANEL` dihapus (pemakai panel dikembalikan ke `WARNA_CHART`), tooltip merah tua. Komponen: `BentoCard` (inverse merah tua), `StatusBadge` (titik Berjalan merah), `ProgressBar`, `Pagination`, `Callout` (info). Halaman: `Public/Home.jsx`, `Public/Pengaduan/Cek.jsx`, `Public/Proyek/Show.jsx`, `Public/Peta.jsx`, `Layouts/PublicLayout.jsx` (footer), `Auth/Login.jsx`; `app.css` (penanda peta); `ikon.js` (`login`).
+
+
+### Log Sesi 27 — Notifikasi Email & Database (2026-11-28)
+
+- Keputusan **K-5** (tabel `notifications`), semua saran disetujui pemilik. Migrasi dijalankan di DB dev.
+- Backend: `User` memakai `Notifiable`; `app/Notifications/{ProyekDitugaskan,LaporanProgresMasuk}.php` (via `NotifikasiService::saluran()` → `database` lalu `mail`); `app/Services/NotifikasiService.php` (kirim sinkron per penerima + `Log::warning` bila gagal, penerima = Pemdes aktif, email dilewati bila SMTP tanpa kredensial); pemicu di `Pemdes/ProyekController@store/update` & `Pelaksana/LaporanProgresController@store/update` (setelah commit); `NotifikasiController` (`notifikasi.baca` hanya path internal → anti open redirect, `notifikasi.baca-semua`); props bersama `notifikasi` di `HandleInertiaRequests`.
+- Email: `resources/views/mail/notifikasi.blade.php` (+ `notifikasi-teks`) bertema merah/putih, tabel + inline style; logo SVG tidak dipakai karena tidak didukung Gmail.
+- UI: lonceng + lencana beranimasi di topbar, `Components/PanelNotifikasi.jsx` (overlay meluncur dari kanan, scrim, stagger, Esc, kunci scroll, `role="dialog"`).
+- Konfigurasi: `.env`/`.env.example` Gmail SMTP (`smtp.gmail.com:587`, `MAIL_USERNAME`/`MAIL_PASSWORD` **kosong, diisi pemilik**), `config/mail.php` timeout `MAIL_TIMEOUT` (10 dtk), `phpunit.xml` `MAIL_FROM_ADDRESS` uji.
+- Bug ditemukan saat uji browser & diperbaiki: URL notifikasi absolut (APP_URL) ditolak pengaman redirect bila aplikasi dibuka lewat host lain → disimpan sebagai path relatif.
+- Verifikasi: `tests/Feature/NotifikasiTest.php` 11 test; suite 102/102; E2E browser 12/12 (lonceng, overlay, Esc, klik → tujuan, tandai semua, laporan via form → Pemdes menerima, 375px).
+
+### Log Sesi 28 — Logo Email, SweetAlert2, Indikator Muat, Dropdown Berikon (2026-11-29)
+
+- Semua saran disetujui pemilik (ikon dari `lucide-react`). Dependensi baru disetujui: `sweetalert2`. Aturan UI: `DESIGN-SYSTEM.md` §10.8–10.11.
+- Email: `public/icon/desa_bonde.png` (ekspor dari SVG asli, disetujui) disematkan inline di `resources/views/mail/notifikasi.blade.php`.
+- Alert: `resources/js/alert.js` (baru), `Components/FlashToast.jsx` (→ SweetAlert2), `Components/UI/Modal.jsx` (`ConfirmProvider` → `konfirmasi()`), `app.jsx` (`router.on('error')` → toast validasi), `app.css` (tema `.swal-sbd-*`).
+- Loading: `Components/IndikatorMuat.jsx` (baru; GET = garis di bawah topbar, non-GET = overlay "Memproses"), `app.jsx` (`progress: false`).
+- Form proyek: tombol pindah ke kartu terakhir; `kategori` & `sumber_dana` jadi dropdown berikon (`FormSelect` prop `ikonOpsi`, `ikon.js` `IKON_KATEGORI`/`IKON_SUMBER_DANA`); `Pemdes/Anggaran/Show.jsx` (dropdown sumber dana). Backend: `Proyek::KATEGORI`, `Anggaran::SUMBER_DANA`, `Rule::in` di `StoreProyekRequest` & `UpdateAnggaranRequest`, `ProyekController`/`AnggaranController` mengirim daftar opsi. Migrasi data `2026_11_29_022337_normalisasi_kategori_dan_sumber_dana` (Sanitasi/ADD/DD → nama baku); seeder & test disesuaikan.
+- Bug ditemukan saat uji browser & diperbaiki: (1) tema SweetAlert kalah oleh CSS bawaan (layer) → dipindah keluar `@layer`; (2) simpan proyek menunggu ~40 dtk saat SMTP Gmail tak terjangkau → `NotifikasiService` kini menjeda email 5 menit setelah satu kegagalan (cache `notifikasi:email-dijeda`), notifikasi database tetap; (3) garis loading tak terlihat di atas topbar merah → dipindah ke bawah topbar.
+- Verifikasi: `NotifikasiTest` 13 test (+ logo inline, + jeda email), `PemdesTest` (+ validasi daftar kategori/sumber dana); suite 105/105; E2E 15/15.
+
+### Log Sesi 29 — Peta Satelit, Seeder Akun Saja, Tampilan Data Kosong (2026-11-30)
+
+- Peta (`Components/PetaProyek.jsx`): pusat Desa Bonde `-3.4775977976689942, 119.14081324675855`, zoom 15; `LayersControl` dengan **Satelit** (Esri World Imagery, tanpa kunci API) sebagai default dan **Peta jalan** (OSM). Bila ada proyek bertitik koordinat, peta tetap menyesuaikan ke penanda.
+- Seeder: `DatabaseSeeder` kini hanya membuat 5 akun (admin, pemdes, pelaksana, pelaksana2, nonaktif); `BeritaSeeder.php` dihapus. Tes seeder diganti `test_seeder_hanya_membuat_akun_tanpa_data_contoh`.
+- DB dev dikosongkan atas permintaan pemilik (`migrate:fresh --seed`); foto contoh di `storage/app/public/{berita,dokumentasi}` dihapus.
+- Tampilan kosong: grafik kosong kini `EmptyState` (Dashboard Pemdes ×2, `Public/Transparansi` ×2, `Pemdes/Keuangan/Anggaran` donat); pesan "belum ada" dibedakan dari "tidak cocok dengan filter" di `Public/{Galeri,Proyek/Index,Berita/Index,Peta}`, `Pemdes/{Laporan,Riwayat}/Index`.

@@ -1,4 +1,5 @@
 import FlashToast from '@/Components/FlashToast';
+import PanelNotifikasi from '@/Components/PanelNotifikasi';
 import { IconButton } from '@/Components/UI/Button';
 import { ConfirmProvider } from '@/Components/UI/Modal';
 import { DUR, EASE, SPRING } from '@/Components/UI/motion';
@@ -6,7 +7,7 @@ import PageHeader, { IkonHalaman } from '@/Components/UI/PageHeader';
 import { Head, Link, router, usePage } from '@inertiajs/react';
 import { AnimatePresence, m } from 'framer-motion';
 import {
-    Activity, ChevronDown, ClipboardCheck, DatabaseBackup, ExternalLink, FileText, FolderKanban, History, LayoutDashboard,
+    Activity, Bell, ChevronDown, ClipboardCheck, DatabaseBackup, ExternalLink, FileText, FolderKanban, History, LayoutDashboard,
     LogOut, Megaphone, Menu, Newspaper, ScrollText, UserCog, Users, Wallet, X,
 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
@@ -55,7 +56,9 @@ function PilAktif({ id }) {
 
 /** hideTitle: halaman yang sudah memakai <PageHeader> sendiri menonaktifkan judul bawaan layout. */
 export default function AuthenticatedLayout({ title, hideTitle = false, children }) {
-    const { user } = usePage().props.auth;
+    const { auth: { user }, notifikasi } = usePage().props;
+    const [notifTerbuka, setNotifTerbuka] = useState(false);
+    const belumDibaca = notifikasi?.belum_dibaca ?? 0;
     const [terbuka, setTerbuka] = useState(false);
     const [grupTerbuka, setGrupTerbuka] = useState({});
     const [menuAvatar, setMenuAvatar] = useState(false);
@@ -195,6 +198,7 @@ export default function AuthenticatedLayout({ title, hideTitle = false, children
             <div data-surface="panel" className="panel-canvas min-h-screen">
                 <Head title={title} />
                 <FlashToast />
+                <PanelNotifikasi open={notifTerbuka} onClose={() => setNotifTerbuka(false)} data={notifikasi} />
 
                 <aside className="fixed inset-y-3 left-3 z-30 hidden w-64 lg:block">{sidebar('sidebar-active')}</aside>
 
@@ -225,6 +229,31 @@ export default function AuthenticatedLayout({ title, hideTitle = false, children
                         <IconButton icon={terbuka ? X : Menu} label={terbuka ? 'Tutup menu' : 'Buka menu'} onClick={() => setTerbuka((s) => !s)} className="-ml-1 !size-10 bg-white/10 !text-white ring-1 ring-inset ring-white/25 hover:!bg-white/20 lg:hidden" />
 
                         <div className="flex-1" />
+
+                        {/* Lonceng notifikasi: membuka overlay PanelNotifikasi (§10.8). */}
+                        <button
+                            type="button"
+                            onClick={() => setNotifTerbuka(true)}
+                            aria-label={belumDibaca > 0 ? `Notifikasi, ${belumDibaca} belum dibaca` : 'Notifikasi'}
+                            aria-haspopup="dialog"
+                            className="relative grid size-10 place-items-center rounded-full bg-white/10 text-white ring-1 ring-inset ring-white/25 transition-colors hover:bg-white/20"
+                        >
+                            <Bell className="h-5 w-5" aria-hidden="true" />
+                            <AnimatePresence>
+                                {belumDibaca > 0 && (
+                                    <m.span
+                                        key={belumDibaca}
+                                        initial={{ scale: 0 }}
+                                        animate={{ scale: 1, transition: SPRING.snappy }}
+                                        exit={{ scale: 0 }}
+                                        className="absolute -right-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full bg-white px-1 text-[11px] font-bold tabular-nums text-red-700 ring-2 ring-red-600"
+                                        aria-hidden="true"
+                                    >
+                                        {belumDibaca > 99 ? '99+' : belumDibaca}
+                                    </m.span>
+                                )}
+                            </AnimatePresence>
+                        </button>
 
                         <Link href={route('beranda')} className="hidden h-10 items-center gap-2 rounded-full bg-white/10 px-4 text-sm font-medium text-white ring-1 ring-inset ring-white/25 transition-colors hover:bg-white/20 sm:inline-flex">
                             <ExternalLink className="h-4 w-4" aria-hidden="true" />

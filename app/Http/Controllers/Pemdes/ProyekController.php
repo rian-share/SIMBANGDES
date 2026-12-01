@@ -8,8 +8,10 @@ use App\Http\Requests\Pemdes\UpdateProyekRequest;
 use App\Models\Anggaran;
 use App\Models\Proyek;
 use App\Models\User;
+use App\Notifications\ProyekDitugaskan;
 use App\Services\AnalisisRisikoService;
 use App\Services\KalkulasiAnggaranService;
+use App\Services\NotifikasiService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -68,14 +70,14 @@ class ProyekController extends Controller
 
     public function create(): Response
     {
-        return Inertia::render('Pemdes/Proyek/Form', ['pelaksana' => $this->daftarPelaksana()]);
+        return Inertia::render('Pemdes/Proyek/Form', ['pelaksana' => $this->daftarPelaksana(), 'opsi' => $this->opsiForm()]);
     }
 
-    public function store(StoreProyekRequest $request, KalkulasiAnggaranService $anggaranService): RedirectResponse
+    public function store(StoreProyekRequest $request, KalkulasiAnggaranService $anggaranService, NotifikasiService $notifikasi): RedirectResponse
     {
         $data = $request->validated();
 
-        DB::transaction(function () use ($data, $anggaranService) {
+        $proyek = DB::transaction(function () use ($data, $anggaranService) {
             $proyek = Proyek::create(array_intersect_key($data, array_flip(self::FIELD_PROYEK)));
             $anggaran = Anggaran::create([
                 'proyek_id' => $proyek->id,
@@ -84,7 +86,12 @@ class ProyekController extends Controller
                 'pagu_anggaran' => $data['pagu_anggaran'],
             ]);
             $anggaranService->rekalkulasi($anggaran);
+
+            return $proyek;
         });
+
+        // Setelah commit: email & notifikasi database ke pelaksana yang ditugaskan.
+        $notifikasi->kirim($proyek->pelaksana, new ProyekDitugaskan($proyek));
 
         return redirect()->route('pemdes.proyek.index')->with('success', 'Proyek berhasil dibuat.');
     }
@@ -94,10 +101,11 @@ class ProyekController extends Controller
         return Inertia::render('Pemdes/Proyek/Form', [
             'proyek' => $proyek,
             'pelaksana' => $this->daftarPelaksana(),
+            'opsi' => $this->opsiForm(),
         ]);
     }
 
-    public function update(UpdateProyekRequest $request, Proyek $proyek): RedirectResponse
+    public function update(UpdateProyekRequest $request, Proyek $proyek, NotifikasiService $notifikasi): RedirectResponse
     {
         $proyek->fill($request->validated());
 
@@ -106,6 +114,10 @@ class ProyekController extends Controller
             $proyek->status_proyek = 'Berjalan';
         }
         $proyek->save();
+
+        if ($proyek->wasChanged('pelaksana_id')) {
+            $notifikasi->kirim($proyek->pelaksana, new ProyekDitugaskan($proyek, dialihkan: true));
+        }
 
         return redirect()->route('pemdes.proyek.index')->with('success', 'Proyek berhasil diperbarui.');
     }
@@ -127,5 +139,11 @@ class ProyekController extends Controller
     private function daftarPelaksana()
     {
         return User::where('role', 'pelaksana')->where('status_aktif', 1)->orderBy('nama_lengkap')->get(['id', 'nama_lengkap']);
+    }
+
+    /** @return array{kategori: list<string>, sumberDana: list<string>} */
+    private function opsiForm(): array
+    {
+        return ['kategori' => Proyek::KATEGORI, 'sumberDana' => Anggaran::SUMBER_DANA];
     }
 }

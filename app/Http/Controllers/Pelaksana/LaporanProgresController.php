@@ -7,7 +7,9 @@ use App\Http\Requests\Pelaksana\StoreLaporanRequest;
 use App\Http\Requests\Pelaksana\UpdateLaporanRequest;
 use App\Models\LaporanProgres;
 use App\Models\Proyek;
+use App\Notifications\LaporanProgresMasuk;
 use App\Services\ImageCompressionService;
+use App\Services\NotifikasiService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
@@ -19,7 +21,7 @@ use Inertia\Response;
 
 class LaporanProgresController extends Controller
 {
-    public function __construct(private ImageCompressionService $gambar) {}
+    public function __construct(private ImageCompressionService $gambar, private NotifikasiService $notifikasi) {}
 
     public function index(Request $request): Response
     {
@@ -40,8 +42,9 @@ class LaporanProgresController extends Controller
         $this->milikSendiri($request, $proyek);
 
         $disimpan = [];
+        $laporan = null;
         try {
-            DB::transaction(function () use ($request, $proyek, &$disimpan) {
+            DB::transaction(function () use ($request, $proyek, &$disimpan, &$laporan) {
                 Proyek::whereKey($proyek->id)->lockForUpdate()->firstOrFail();
 
                 // V-10: maksimal 1 laporan Menunggu per proyek.
@@ -61,6 +64,9 @@ class LaporanProgresController extends Controller
             Storage::disk('public')->delete($disimpan);
             throw $e;
         }
+
+        // Setelah commit: email & notifikasi database ke seluruh Pemdes aktif.
+        $this->notifikasi->kirim($this->notifikasi->pemdesAktif(), new LaporanProgresMasuk($laporan));
 
         return redirect()->route('pelaksana.proyek.show', $proyek)->with('success', 'Laporan terkirim, menunggu verifikasi Pemdes.');
     }
@@ -102,6 +108,7 @@ class LaporanProgresController extends Controller
         }
 
         Storage::disk('public')->delete($hapus->pluck('file_path')->all());
+        $this->notifikasi->kirim($this->notifikasi->pemdesAktif(), new LaporanProgresMasuk($laporan, revisi: true));
 
         return redirect()->route('pelaksana.proyek.show', $laporan->proyek_id)->with('success', 'Revisi dikirim ulang.');
     }

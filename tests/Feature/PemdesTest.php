@@ -42,7 +42,7 @@ class PemdesTest extends TestCase
             'tanggal_mulai' => now()->subDays(10)->toDateString(),
             'tanggal_selesai' => now()->addDays(30)->toDateString(),
         ]);
-        $anggaran = Anggaran::create(['proyek_id' => $proyek->id, 'tahun_anggaran' => 2026, 'sumber_dana' => 'DD', 'pagu_anggaran' => $pagu]);
+        $anggaran = Anggaran::create(['proyek_id' => $proyek->id, 'tahun_anggaran' => 2026, 'sumber_dana' => 'Dana Desa', 'pagu_anggaran' => $pagu]);
         app(KalkulasiAnggaranService::class)->rekalkulasi($anggaran);
 
         return $proyek;
@@ -166,8 +166,8 @@ class PemdesTest extends TestCase
         $proyek = $this->buatProyek('1000.00');
         $this->actingAs($this->pemdes)->post(route('pemdes.transaksi.store', $proyek), ['tanggal_transaksi' => today()->toDateString(), 'uraian' => 'x', 'nominal' => 600]);
 
-        $this->patch(route('pemdes.anggaran.update', $proyek), ['sumber_dana' => 'DD', 'pagu_anggaran' => 500])->assertSessionHasErrors('pagu_anggaran');
-        $this->patch(route('pemdes.anggaran.update', $proyek), ['sumber_dana' => 'DD', 'pagu_anggaran' => 800])->assertSessionHasNoErrors();
+        $this->patch(route('pemdes.anggaran.update', $proyek), ['sumber_dana' => 'Dana Desa', 'pagu_anggaran' => 500])->assertSessionHasErrors('pagu_anggaran');
+        $this->patch(route('pemdes.anggaran.update', $proyek), ['sumber_dana' => 'Dana Desa', 'pagu_anggaran' => 800])->assertSessionHasNoErrors();
 
         $this->assertSame('200.00', $proyek->anggaran->fresh()->sisa_anggaran);
     }
@@ -248,5 +248,20 @@ class PemdesTest extends TestCase
 
         $this->assertSame('Berjalan', $mulai->fresh()->status_proyek);
         $this->assertSame('Terlambat', $lewat->fresh()->status_proyek);
+    }
+
+    public function test_kategori_dan_sumber_dana_harus_dari_daftar_pilihan(): void
+    {
+        $this->actingAs($this->pemdes)->get(route('pemdes.proyek.create'))
+            ->assertInertia(fn (Assert $p) => $p->where('opsi.kategori', Proyek::KATEGORI)->where('opsi.sumberDana', Anggaran::SUMBER_DANA));
+
+        $this->post(route('pemdes.proyek.store'), $this->dataProyek(['kategori' => 'Profil', 'sumber_dana' => 'DD']))
+            ->assertSessionHasErrors(['kategori', 'sumber_dana']);
+        $this->post(route('pemdes.proyek.store'), $this->dataProyek(['kategori' => 'Air Bersih & Sanitasi', 'sumber_dana' => 'Alokasi Dana Desa']))
+            ->assertSessionHasNoErrors();
+
+        $proyek = Proyek::firstOrFail();
+        $this->patch(route('pemdes.anggaran.update', $proyek), ['sumber_dana' => 'Dana Hibah', 'pagu_anggaran' => 5000000])->assertSessionHasErrors('sumber_dana');
+        $this->get(route('pemdes.anggaran.show', $proyek))->assertInertia(fn (Assert $p) => $p->where('sumberDana', Anggaran::SUMBER_DANA));
     }
 }

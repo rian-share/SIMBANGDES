@@ -1,5 +1,7 @@
 import '../css/app.css';
-import { createInertiaApp } from '@inertiajs/react';
+import { tampilkanGalatValidasi } from './alert';
+import IndikatorMuat from './Components/IndikatorMuat';
+import { createInertiaApp, router } from '@inertiajs/react';
 import { LazyMotion, MotionConfig } from 'framer-motion';
 import { LucideProvider } from 'lucide-react';
 import { createRoot } from 'react-dom/client';
@@ -9,6 +11,8 @@ const pages = import.meta.glob('./Pages/**/*.jsx');
 const loadMotionFeatures = () => import('./motionFeatures').then((mod) => mod.default);
 
 createInertiaApp({
+    // Indikator muat bawaan Inertia diganti IndikatorMuat (beda animasi pindah halaman vs request).
+    progress: false,
     title: (title) => (title ? `${title} - SIMBANGDES` : 'SIMBANGDES'),
     resolve: (name) => {
         const page = pages[`./Pages/${name}.jsx`];
@@ -23,9 +27,13 @@ createInertiaApp({
                 <LazyMotion features={loadMotionFeatures} strict>
                     <LucideProvider strokeWidth={1.75}>
                         <App {...props} />
+                        <IndikatorMuat />
                     </LucideProvider>
                 </LazyMotion>
             </MotionConfig>,
         );
     },
 });
+
+// Isian ditolak validasi server: toast SweetAlert, detail tetap di bawah tiap kolom.
+router.on('error', tampilkanGalatValidasi);

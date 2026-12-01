@@ -53,7 +53,7 @@ export default function Peta({ proyek = [] }) {
                                             />
                                         </div>
                                         {daftar.length === 0 ? (
-                                            <EmptyState icon={MapPin} title="Proyek tidak ditemukan" />
+                                            <EmptyState icon={MapPin} title={proyek.length === 0 ? 'Belum ada proyek bertitik koordinat' : 'Proyek tidak ditemukan'} />
                                         ) : (
                                             <ul className="max-h-56 space-y-0.5 overflow-y-auto px-2 pb-2 lg:max-h-[380px]">
                                                 {daftar.map((p) => (

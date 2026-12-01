@@ -40,6 +40,18 @@ class HandleInertiaRequests extends Middleware
             'auth' => [
                 'user' => fn () => $request->user()?->only(['id', 'nama_lengkap', 'username', 'email', 'role']),
             ],
+            // Lonceng & overlay notifikasi panel: jumlah belum dibaca + 15 terbaru.
+            'notifikasi' => fn () => $request->user() ? [
+                'belum_dibaca' => $request->user()->unreadNotifications()->count(),
+                'daftar' => $request->user()->notifications()->latest()->limit(15)->get()->map(fn ($n) => [
+                    'id' => $n->id,
+                    'tipe' => $n->data['tipe'] ?? null,
+                    'judul' => $n->data['judul'] ?? '',
+                    'pesan' => $n->data['pesan'] ?? '',
+                    'dibaca' => $n->read_at !== null,
+                    'waktu' => $n->created_at->toIso8601String(),
+                ]),
+            ] : null,
             'flash' => [
                 'success' => fn () => $request->session()->get('success'),
                 'error' => fn () => $request->session()->get('error'),

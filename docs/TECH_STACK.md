@@ -32,6 +32,7 @@ Dokumen ini menetapkan versi perangkat lunak, pustaka pihak ketiga, konfigurasi 
 * **`leaflet` & `react-leaflet`:** Menampilkan peta geografis interaktif untuk sebaran titik koordinat proyek desa menggunakan *tile* gratis dari **OpenStreetMap** (tanpa ketergantungan kunci API berbayar).
 * **`chart.js` & `react-chartjs-2` (atau `recharts`):** Merender grafik batang (*bar chart*) perbandingan pagu vs. realisasi anggaran serta grafik donat (*doughnut chart*) status proyek pada *Dashboard* dan *Portal Transparansi*.
 * **`lucide-react`:** Pustaka ikon vektor ringan dan konsisten untuk navigasi sidebar, kartu metrik, serta indikator status.
+* **`sweetalert2`:** Toast pemberitahuan hasil request dan dialog konfirmasi bertema merah/putih (dimuat *lazy*; disetujui pemilik proyek, Sesi 28).
 
 ---
 

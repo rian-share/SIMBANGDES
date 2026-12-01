@@ -41,7 +41,7 @@ class PublikTest extends TestCase
             'latitude' => -5.1, 'longitude' => 119.4, 'status_proyek' => 'Berjalan',
             'tanggal_mulai' => now()->subDays(5)->toDateString(), 'tanggal_selesai' => now()->addDays(30)->toDateString(),
         ]);
-        Anggaran::create(['proyek_id' => $proyek->id, 'tahun_anggaran' => 2026, 'sumber_dana' => 'DD', 'pagu_anggaran' => 1000]);
+        Anggaran::create(['proyek_id' => $proyek->id, 'tahun_anggaran' => 2026, 'sumber_dana' => 'Dana Desa', 'pagu_anggaran' => 1000]);
 
         return $proyek;
     }

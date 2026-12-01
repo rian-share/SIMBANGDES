@@ -4,7 +4,11 @@ import { Link } from '@inertiajs/react';
 import L from 'leaflet';
 import { ArrowRight } from 'lucide-react';
 import { useEffect, useMemo } from 'react';
-import { MapContainer, Marker, Popup, TileLayer, ZoomControl, useMap } from 'react-leaflet';
+import { LayersControl, MapContainer, Marker, Popup, TileLayer, ZoomControl, useMap } from 'react-leaflet';
+
+/** Titik tengah Desa Bonde: tampilan awal & saat belum ada proyek bertitik koordinat. */
+const PUSAT_DESA = [-3.4775977976689942, 119.14081324675855];
+const ZOOM_DESA = 15;
 
 // Marker memakai divIcon (gaya di app.css): tidak bergantung pada aset PNG Leaflet yang rusak setelah bundling Vite.
 const buatIkon = (p, aktif) =>
@@ -33,7 +37,7 @@ function PasDenganData({ titik, fokus, proyek }) {
 
     useEffect(() => {
         if (titik.length === 1) {
-            map.setView(titik[0], 14);
+            map.setView(titik[0], ZOOM_DESA);
         } else if (titik.length > 1) {
             map.fitBounds(titik, { padding: [40, 40], maxZoom: 15 });
         }
@@ -74,11 +78,25 @@ export default function PetaProyek({ proyek, fokus = null, className = '' }) {
     const ikon = useMemo(() => proyek.map((p) => buatIkon(p, p.id === fokus)), [proyek, fokus]);
 
     return (
-        <MapContainer center={[-2.5, 118]} zoom={5} scrollWheelZoom={false} zoomControl={false} className={`h-[60vh] min-h-[360px] w-full ${className}`}>
-            <TileLayer
-                attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-                url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
-            />
+        <MapContainer center={PUSAT_DESA} zoom={ZOOM_DESA} scrollWheelZoom={false} zoomControl={false} className={`h-[60vh] min-h-[360px] w-full ${className}`}>
+            {/* Tile gratis tanpa kunci API; satelit = default, pengguna bisa beralih lewat kontrol layer. */}
+            <LayersControl position="topright">
+                <LayersControl.BaseLayer checked name="Satelit">
+                    <TileLayer
+                        attribution='Citra &copy; <a href="https://www.esri.com/">Esri</a>, Maxar, Earthstar Geographics'
+                        url="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
+                        maxNativeZoom={18}
+                        maxZoom={19}
+                    />
+                </LayersControl.BaseLayer>
+                <LayersControl.BaseLayer name="Peta jalan">
+                    <TileLayer
+                        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+                        url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+                        maxZoom={19}
+                    />
+                </LayersControl.BaseLayer>
+            </LayersControl>
             <ZoomControl position="bottomright" />
             <RodaSetelahKlik />
             <PasDenganData titik={titik} fokus={fokus} proyek={proyek} />

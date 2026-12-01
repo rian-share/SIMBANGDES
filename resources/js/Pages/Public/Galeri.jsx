@@ -48,7 +48,11 @@ export default function Galeri({ foto, filter = {}, perTahap = {}, opsi = { proy
 
                 <BentoCard span="full" flush>
                     {foto.data.length === 0 ? (
-                        <EmptyState icon={IkonGambar} title="Belum ada foto dokumentasi yang cocok" description="Ubah filter untuk melihat foto lain." />
+                        Object.values(filter).some(Boolean) ? (
+                            <EmptyState icon={IkonGambar} title="Belum ada foto dokumentasi yang cocok" description="Ubah filter untuk melihat foto lain." />
+                        ) : (
+                            <EmptyState icon={IkonGambar} title="Belum ada foto dokumentasi" description="Foto tampil setelah laporan progres disetujui pemerintah desa." />
+                        )
                     ) : (
                         <div className="grid grid-cols-2 gap-4 p-4 md:grid-cols-3 md:p-5 lg:grid-cols-4">
                             {foto.data.map((f, i) => (

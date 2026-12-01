@@ -1,10 +1,13 @@
 import { BentoCard, BentoGrid, Button, FormCheckbox, FormInput, FormSelect, FormTextarea, PageHeader } from '@/Components/UI';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
+import { IKON_KATEGORI, IKON_SUMBER_DANA } from '@/Components/UI/ikon';
 import { FolderKanban, HardHat, Wallet } from 'lucide-react';
 import { useForm } from '@inertiajs/react';
 
-export default function Form({ proyek = null, pelaksana }) {
+export default function Form({ proyek = null, pelaksana, opsi }) {
     const ubah = proyek !== null;
+    // Kategori lama di luar daftar tetap tampil agar nilai tersimpan tidak hilang saat form dibuka.
+    const kategoriLama = proyek?.kategori && !opsi.kategori.includes(proyek.kategori) ? proyek.kategori : null;
     const { data, setData, post, put, processing, errors } = useForm({
         nama_proyek: proyek?.nama_proyek ?? '',
         kategori: proyek?.kategori ?? '',
@@ -40,17 +43,17 @@ export default function Form({ proyek = null, pelaksana }) {
                     <BentoCard span="hero" icon={FolderKanban} title="Data proyek">
                         <div className="grid gap-5 sm:grid-cols-2">
                             <FormInput id="nama_proyek" label="Nama proyek" required value={data.nama_proyek} onChange={set('nama_proyek')} error={errors.nama_proyek} className="sm:col-span-2" />
-                            <FormInput id="kategori" label="Kategori" value={data.kategori} onChange={set('kategori')} error={errors.kategori} />
+                            <FormSelect id="kategori" label="Kategori" value={data.kategori} onChange={set('kategori')} error={errors.kategori} ikonOpsi={IKON_KATEGORI}>
+                                <option value="">Pilih kategori</option>
+                                {kategoriLama && <option value={kategoriLama}>{kategoriLama} (lama)</option>}
+                                {opsi.kategori.map((k) => <option key={k} value={k}>{k}</option>)}
+                            </FormSelect>
                             <FormInput id="lokasi" label="Lokasi" required value={data.lokasi} onChange={set('lokasi')} error={errors.lokasi} />
                             <FormInput id="latitude" label="Latitude" type="number" step="any" value={data.latitude} onChange={set('latitude')} error={errors.latitude} />
                             <FormInput id="longitude" label="Longitude" type="number" step="any" value={data.longitude} onChange={set('longitude')} error={errors.longitude} />
                             <FormInput id="tanggal_mulai" label="Tanggal mulai" type="date" required value={data.tanggal_mulai} onChange={set('tanggal_mulai')} error={errors.tanggal_mulai} />
                             <FormInput id="tanggal_selesai" label="Tanggal selesai" type="date" required value={data.tanggal_selesai} onChange={set('tanggal_selesai')} error={errors.tanggal_selesai} />
                             <FormTextarea id="deskripsi" label="Deskripsi" rows={4} value={data.deskripsi} onChange={set('deskripsi')} error={errors.deskripsi} className="sm:col-span-2" />
-                        </div>
-                        <div className="mt-6 flex justify-end gap-2 border-t border-slate-200 pt-5">
-                            <Button variant="secondary" href={route('pemdes.proyek.index')}>Batal</Button>
-                            <Button type="submit" disabled={processing} loading={processing}>Simpan proyek</Button>
                         </div>
                     </BentoCard>
 
@@ -70,12 +73,21 @@ export default function Form({ proyek = null, pelaksana }) {
                             <BentoCard icon={Wallet} title="Anggaran awal">
                                 <div className="space-y-5">
                                     <FormInput id="tahun_anggaran" label="Tahun anggaran" type="number" value={data.tahun_anggaran} onChange={set('tahun_anggaran')} error={errors.tahun_anggaran} />
-                                    <FormInput id="sumber_dana" label="Sumber dana" value={data.sumber_dana} onChange={set('sumber_dana')} error={errors.sumber_dana} />
+                                    <FormSelect id="sumber_dana" label="Sumber dana" required value={data.sumber_dana} onChange={set('sumber_dana')} error={errors.sumber_dana} ikonOpsi={IKON_SUMBER_DANA}>
+                                        <option value="">Pilih sumber dana</option>
+                                        {opsi.sumberDana.map((d) => <option key={d} value={d}>{d}</option>)}
+                                    </FormSelect>
                                     <FormInput id="pagu_anggaran" label="Pagu anggaran" prefix="Rp" type="number" step="0.01" inputMode="decimal" value={data.pagu_anggaran} onChange={set('pagu_anggaran')} error={errors.pagu_anggaran} />
                                 </div>
                             </BentoCard>
                         )}
                     </div>
+
+                    {/* Aksi di baris tersendiri setelah semua kartu (sebelumnya di kartu pertama: muncul sebelum isian pelaksana & anggaran). */}
+                    <BentoCard span="full" className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+                        <Button variant="secondary" href={route('pemdes.proyek.index')}>Batal</Button>
+                        <Button type="submit" disabled={processing} loading={processing}>{ubah ? 'Simpan perubahan' : 'Simpan proyek'}</Button>
+                    </BentoCard>
                 </BentoGrid>
             </form>
         </AuthenticatedLayout>

@@ -13,7 +13,7 @@ use Inertia\Response;
 
 class GaleriController extends Controller
 {
-    public function __invoke(Request $request): Response
+    public function index(Request $request): Response
     {
         $filter = $request->validate([
             'proyek' => ['nullable', 'integer'],
