@@ -1,0 +1,280 @@
+@import 'tailwindcss';
+/* Layer components: utilitas Tailwind tetap menang atas gaya Leaflet, aturan !important Leaflet tetap berlaku. */
+@import 'leaflet/dist/leaflet.css' layer(components);
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../js/**/*.jsx';
+
+@theme {
+    --font-sans: 'Source Sans 3', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Lexend', 'Source Sans 3', ui-sans-serif, sans-serif;
+    --shadow-card: 0 1px 3px rgb(15 23 42 / 0.04), 0 1px 2px rgb(15 23 42 / 0.02);
+    --shadow-pop: 0 12px 32px -12px rgb(15 23 42 / 0.18);
+    /* Panel v4.1 (kaca putih): sorot tepi atas + bayang lembut berlapis (warna = white / slate-900). */
+    --shadow-raised: inset 0 1px 0 rgb(255 255 255 / 0.9), 0 1px 2px rgb(15 23 42 / 0.04), 0 16px 40px -20px rgb(15 23 42 / 0.18);
+}
+
+/* Panel internal lebih padat (DESIGN-SYSTEM v3 §3): AuthenticatedLayout menandai akarnya dengan data-surface="panel". */
+@custom-variant panel (&:where([data-surface="panel"], [data-surface="panel"] *));
+
+@layer base {
+    html {
+        -webkit-tap-highlight-color: transparent;
+        scrollbar-gutter: stable;
+    }
+
+    /* Tailwind v4: border default = currentColor; samakan dengan garis desain. */
+    *,
+    ::before,
+    ::after {
+        border-color: var(--color-slate-200);
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--color-red-600);
+        outline-offset: 2px;
+    }
+
+    /* Angka rata dan konsisten untuk data tabular. */
+    table,
+    input[type='number'],
+    input[type='date'] {
+        font-variant-numeric: tabular-nums;
+    }
+
+    /* Spinner angka bawaan browser terlalu bising di input rupiah. */
+    input[type='number']::-webkit-outer-spin-button,
+    input[type='number']::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+    }
+
+    input[type='number'] {
+        -moz-appearance: textfield;
+    }
+
+    /* Scrollbar halus (Firefox + WebKit). */
+    * {
+        scrollbar-width: thin;
+        scrollbar-color: var(--color-slate-300) transparent;
+    }
+
+    *::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+    }
+
+    *::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    *::-webkit-scrollbar-thumb {
+        background: var(--color-slate-300);
+        border-radius: 9999px;
+        border: 2px solid transparent;
+        background-clip: content-box;
+    }
+
+    *::-webkit-scrollbar-thumb:hover {
+        background: var(--color-slate-400);
+        background-clip: content-box;
+    }
+
+    ::selection {
+        background: rgb(220 38 38 / 0.15);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        *,
+        ::before,
+        ::after {
+            animation-duration: 0.01ms !important;
+            transition-duration: 0.01ms !important;
+            scroll-behavior: auto !important;
+        }
+    }
+}
+
+@layer components {
+    /* Jaring pengaman preflight Tailwind v4 (img { max-width: 100% }) agar ubin & marker tidak terpotong. */
+    .leaflet-container img,
+    .leaflet-tile {
+        max-width: none !important;
+        max-height: none !important;
+    }
+
+    /* Stacking context sendiri: z-index internal Leaflet (400–1000) tidak menembus navbar/sidebar/toast. */
+    .leaflet-container {
+        z-index: 0;
+        isolation: isolate;
+        font-family: var(--font-sans);
+        background: var(--color-slate-100);
+    }
+
+    .leaflet-container a {
+        color: inherit;
+    }
+
+    .leaflet-control-zoom {
+        border: 0 !important;
+        box-shadow: var(--shadow-card) !important;
+        border-radius: 0.75rem;
+        overflow: hidden;
+    }
+
+    .leaflet-control-zoom a {
+        width: 2rem !important;
+        height: 2rem !important;
+        line-height: 2rem !important;
+        color: var(--color-slate-700) !important;
+        border-color: var(--color-slate-200) !important;
+    }
+
+    .leaflet-control-attribution {
+        font-size: 10px;
+        background: rgb(255 255 255 / 0.8) !important;
+        border-top-left-radius: 0.5rem;
+    }
+
+    .leaflet-popup-content-wrapper {
+        border-radius: 0.875rem;
+        box-shadow: var(--shadow-pop);
+        border: 1px solid var(--color-slate-200);
+    }
+
+    .leaflet-popup-content {
+        margin: 0.875rem 1rem;
+        font-size: 0.875rem;
+        line-height: 1.4;
+    }
+
+    .leaflet-popup-tip {
+        box-shadow: none;
+        border: 1px solid var(--color-slate-200);
+    }
+
+    .peta-marker span {
+        display: block;
+        width: 16px;
+        height: 16px;
+        border-radius: 9999px;
+        background: var(--color-red-600);
+        border: 3px solid #fff;
+        box-shadow: 0 1px 4px rgb(15 23 42 / 0.35);
+    }
+
+    .peta-marker--kritis span {
+        background: var(--color-red-900);
+    }
+
+    .peta-marker--aktif span {
+        transform: scale(1.25);
+        box-shadow: 0 0 0 4px rgb(220 38 38 / 0.25);
+    }
+}
+
+/* Panel v4.2 (DESIGN-SYSTEM §10): kanvas putih polos + pola titik halus, tanpa gradasi/pendar. */
+@layer components {
+    .panel-canvas {
+        background-color: var(--color-slate-50);
+        background-image: radial-gradient(rgb(15 23 42 / 0.045) 1px, transparent 1px);
+        background-size: 22px 22px;
+    }
+}
+
+/* SweetAlert2 bertema SIMBANGDES (DESIGN-SYSTEM §10.9): putih, pil merah, tanpa gradasi.
+   Sengaja di luar @layer & berselektor ganda: CSS SweetAlert2 disisipkan saat runtime tanpa layer, jadi gaya ber-layer selalu kalah. */
+.swal2-container.swal2-backdrop-show:has(.swal-sbd) {
+    background: rgb(15 23 42 / 0.4);
+    backdrop-filter: blur(4px);
+}
+
+/* Toast di bawah topbar/navbar (h-16) agar tidak menutupi lonceng & avatar; tanpa latar/blur. */
+.swal2-container.swal2-top-end:has(.swal-sbd-toast) {
+    padding-top: 4.75rem;
+    background: transparent;
+    backdrop-filter: none;
+}
+
+.swal2-container .swal2-popup.swal-sbd {
+    border-radius: 1.75rem;
+    padding: 1.75rem 1.5rem 1.5rem;
+    font-family: var(--font-sans);
+    border: 1px solid var(--color-slate-200);
+    box-shadow: var(--shadow-pop);
+}
+
+.swal2-popup.swal-sbd .swal2-title.swal-sbd-judul {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--color-slate-900);
+    padding-top: 0.25rem;
+}
+
+.swal2-popup.swal-sbd .swal2-html-container.swal-sbd-isi {
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: var(--color-slate-600);
+}
+
+.swal2-popup.swal-sbd .swal2-actions.swal-sbd-aksi {
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+}
+
+.swal2-popup .swal-sbd-tombol {
+    min-height: 2.75rem;
+    padding: 0 1.25rem;
+    border-radius: 9999px;
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 150ms, border-color 150ms;
+}
+
+.swal2-popup .swal-sbd-utama {
+    background: var(--color-red-600);
+    color: #fff;
+}
+
+.swal2-popup .swal-sbd-utama:hover {
+    background: var(--color-red-700);
+}
+
+.swal2-popup .swal-sbd-batal {
+    background: #fff;
+    color: var(--color-slate-700);
+    border: 1px solid var(--color-slate-200);
+}
+
+.swal2-popup .swal-sbd-batal:hover {
+    background: var(--color-slate-50);
+    border-color: var(--color-slate-300);
+}
+
+.swal2-popup .swal-sbd-tombol:focus-visible {
+    outline: 2px solid var(--color-red-600);
+    outline-offset: 2px;
+}
+
+.swal2-container .swal2-popup.swal-sbd-toast {
+    border-radius: 1rem;
+    border: 1px solid var(--color-slate-200);
+    box-shadow: var(--shadow-pop);
+    font-family: var(--font-sans);
+    padding: 0.75rem 1rem;
+}
+
+.swal2-popup.swal-sbd-toast .swal2-title.swal-sbd-toast-judul {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-slate-800);
+}
+
+.swal2-popup.swal-sbd-toast .swal2-timer-progress-bar {
+    background: var(--color-red-600);
+}
