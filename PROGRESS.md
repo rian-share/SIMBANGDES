@@ -4,10 +4,10 @@
 
 | Atribut | Isi |
 | :--- | :--- |
-| **Tanggal / Sesi** | 2026-11-30 — Sesi 29 (peta satelit di titik desa, seeder hanya akun, tampilan data kosong) |
-| **Selesai** | Lihat Log Sesi 29 |
-| **Verifikasi** | `php artisan test` 105/105; `npm run build` tanpa warning; penelusuran browser 24 halaman dengan DB kosong (0 error JS); uji layer peta & teks kosong 12/12 |
-| **Langkah Selanjutnya (*Next Step*)** | Isi `MAIL_USERNAME`/`MAIL_PASSWORD` (Gmail App Password) lalu uji kirim email nyata; patch keamanan Symfony 7.4.24 (butuh persetujuan); commit; uji di perangkat fisik |
+| **Tanggal / Sesi** | 2026-12-04 — Sesi 30 (isi controller dikosongkan atas permintaan pemilik) |
+| **Selesai** | Lihat Log Sesi 30 |
+| **Verifikasi** | 30 halaman GET merespons 200 (uji sementara, sudah dihapus); `php artisan test` 33/105 lulus, 62 gagal + sisanya error karena logika controller memang dikosongkan (dibiarkan atas keputusan pemilik) |
+| **Langkah Selanjutnya (*Next Step*)** | Menunggu arahan pemilik: isi ulang logika controller (versi lengkap ada di commit `7f8fc76`) |
 
 ---
 
@@ -582,3 +582,12 @@ Hanya `resources/js/**` dan `resources/css/app.css`; props Inertia, rute, dan va
 - Seeder: `DatabaseSeeder` kini hanya membuat 5 akun (admin, pemdes, pelaksana, pelaksana2, nonaktif); `BeritaSeeder.php` dihapus. Tes seeder diganti `test_seeder_hanya_membuat_akun_tanpa_data_contoh`.
 - DB dev dikosongkan atas permintaan pemilik (`migrate:fresh --seed`); foto contoh di `storage/app/public/{berita,dokumentasi}` dihapus.
 - Tampilan kosong: grafik kosong kini `EmptyState` (Dashboard Pemdes ×2, `Public/Transparansi` ×2, `Pemdes/Keuangan/Anggaran` donat); pesan "belum ada" dibedakan dari "tidak cocok dengan filter" di `Public/{Galeri,Proyek/Index,Berita/Index,Peta}`, `Pemdes/{Laporan,Riwayat}/Index`.
+
+### Log Sesi 30 — Pengosongan Isi Controller (2026-12-04)
+
+- Atas permintaan pemilik: seluruh logika di `app/Http/Controllers/**` dihapus **kecuali** `Admin/UserManagementController.php`; `DatabaseSeeder.php` tidak diubah.
+- Method & route tetap ada. Method tampilan tetap `Inertia::render` halaman yang sama dengan props berbentuk sama tetapi kosong (`[]`, `LengthAwarePaginator` kosong, angka `0`) agar React tidak crash. Method aksi (store/update/destroy/approve/reject/backup/PDF/notifikasi) hanya `return back();`.
+- `LoginController@store` & `LogoutController` ikut dikosongkan (keputusan pemilik) → **login tidak berfungsi**; halaman login tetap tampil.
+- Halaman edit (`Pemdes/Proyek`, `Pemdes/Berita`, `Pelaksana/Laporan`) dirender seperti mode tambah; halaman detail menerima objek kosong ber-`id`.
+- Test tidak disesuaikan (keputusan pemilik). Versi lengkap controller: commit `7f8fc76`.
+

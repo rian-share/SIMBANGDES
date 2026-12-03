@@ -3,18 +3,12 @@
 namespace App\Http\Controllers\Pemdes;
 
 use App\Http\Controllers\Controller;
-use App\Models\Proyek;
-use Barryvdh\DomPDF\Facade\Pdf;
-use Illuminate\Http\Response;
+use Illuminate\Http\RedirectResponse;
 
 class LaporanPdfController extends Controller
 {
-    public function __invoke(): Response
+    public function __invoke(): RedirectResponse
     {
-        $proyek = Proyek::with('pelaksana:id,nama_lengkap', 'anggaran')->orderBy('nama_proyek')->get();
-
-        return Pdf::setOption(['isRemoteEnabled' => false])
-            ->loadView('pdf.rekap_proyek', ['proyek' => $proyek, 'dicetak' => now()])
-            ->download('rekap-pembangunan-'.now()->format('Ymd').'.pdf');
+        return back();
     }
 }
